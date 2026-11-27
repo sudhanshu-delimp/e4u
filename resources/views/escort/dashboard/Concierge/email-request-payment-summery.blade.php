@@ -21,8 +21,7 @@
 <div class="d-flex justify-content-between align-items-center fw-bold">
     <span>Wallet Used:</span>
     <span id="walletUsed" class="{{ $type == 'apply_wallet' ? 'text-danger' : '' }}">
-
-        {{ $type == 'apply_wallet' ? '(-' . formatCurrency($walletAmount) . ')' : formatCurrency($walletAmount) }}
+        {{ $type == 'apply_wallet' ? '(' . formatCurrency($walletAmount) . ')' : formatCurrency($walletAmount) }}
     </span>
 </div>
 

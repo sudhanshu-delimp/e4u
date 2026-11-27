@@ -15,7 +15,12 @@ class CreateEmailHostingRequestsTable extends Migration
       $table->unsignedBigInteger('user_id')->nullable();
       $table->string('user_type')->nullable()
         ->comment('Requesting user type: escort, massage_center etc.');
+      $table->unsignedBigInteger('created_by')->nullable();
+      $table->unsignedBigInteger('updated_by')->nullable();
 
+      // Optional foreign keys
+      $table->foreign('created_by')->references('id')->on('users')->nullOnDelete();
+      $table->foreign('updated_by')->references('id')->on('users')->nullOnDelete();
       // Contact details
       $table->string('email');
       $table->string('first_name');
@@ -53,7 +58,7 @@ class CreateEmailHostingRequestsTable extends Migration
       $table->string('gateway_customer_id')->nullable();
       $table->string('payment_method_id')->nullable();
       $table->string('payment_transaction_id')->nullable()->comment('Payment Intent ID or gateway transaction ID');
-      $table->string('payment_reference')->nullable() ->comment('Internal or external payment reference');
+      $table->string('payment_reference')->nullable()->comment('Internal or external payment reference');
 
       // Payment failure / refund information
       $table->text('payment_error_message')->nullable();

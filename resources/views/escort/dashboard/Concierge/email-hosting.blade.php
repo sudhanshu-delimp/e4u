@@ -838,7 +838,7 @@
             let form = document.getElementById("emailServiceOrderForm");
 
             let requestData = new FormData(form);
-            requestData.append('total_amount', $("#amountDueToday").val());
+            requestData.append('total_amount', $("#amountDue").val());
             requestData.append('total_gst_amount', $("#totalGstAmount").val());
             requestData.append('wallet_used_amount', $("#walletUsedAmount").val());
             requestData.append('user_type', "escort");
@@ -873,6 +873,7 @@
                         $("body").removeClass("modal-open");
                         $(".modal-backdrop").remove();
                         displaySwal(xhr);
+                        // window.location.reload(true);
                     } else {
                         displaySwal(xhr);
                     }
@@ -924,20 +925,23 @@
             let button = $(this);
             let form = $("#adjustment-form");
             let action = $(this).val(); // Gets "apply" or "reset"
-
+            let dueAmount = $("#amountDue").val();
+            let walletAmount = parseFloat(form.find('input[name="wallet_amount"]').val()) || 0;
+            let accountWalletAmount = parseFloat("{{ Auth::user()->wallet->balance ?? 0 }}") || 0;
 
             if (action === "apply") {
                 type = "apply_wallet";
             } else if (action === "reset") {
                 type = "payment_details";
+                form.find('input[name="wallet_amount"]').val('');
+                $("#walletAmount").text("$" + Number(accountWalletAmount)
+                    .toFixed(2));
             }
             // Prevent multiple submissions
             if (button.prop("disabled")) {
                 return;
             }
-            let dueAmount = $("#amountDueToday").val();
-            let walletAmount = parseFloat(form.find('input[name="wallet_amount"]').val()) || 0;
-            let accountWalletAmount = parseFloat("{{ Auth::user()->wallet->balance ?? 0 }}") || 0;
+
 
             // Validation
             if (walletAmount <= 0) {
@@ -991,7 +995,8 @@
                             text: response.message || "Wallet amount applied successfully.",
                             icon: "success"
                         });
-
+                        if (type == "apply_wallet")
+                            $("#walletAmount").text("$" + Number(accountWalletAmount - walletAmount).toFixed(2));
 
                     } else {
                         Swal.fire(

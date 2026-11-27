@@ -27,7 +27,7 @@ class EmailAccountRequestController extends Controller
   {
     return view('escort.dashboard.Concierge.email-hosting');
   }
-  public function emailHostingRequestPayment(EmailHostingRequest $request, EmailHostingService $emailHostingService)
+  public function emailHostingRequestPayment(EmailHostingRequest $request)
   {
     try {
 

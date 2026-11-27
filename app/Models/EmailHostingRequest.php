@@ -13,6 +13,8 @@ class EmailHostingRequest extends Model
     // User details
     'user_id',
     'user_type',
+    'created_by',
+    'updated_by',
 
     // Contact details
     'email',
@@ -68,4 +70,17 @@ class EmailHostingRequest extends Model
     'start_date' => 'date',
     'end_date' => 'date',
   ];
+
+  public function createdBy()
+  {
+    return $this->belongsTo('App\Models\User', 'created_by');
+  }
+
+  /**
+   * Get the updated by that owns the details.
+   */
+  public function updatedBy()
+  {
+    return $this->belongsTo('App\Models\User', 'updated_by');
+  }
 }

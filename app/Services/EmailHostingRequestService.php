@@ -6,7 +6,9 @@ use App\Models\EmailHostingRequest;
 use App\Models\EmailHostingSubscriptionPayment;
 use App\Models\FeesConciergeService;
 use App\Models\PaymentHistory;
+use App\Models\Wallet;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -15,10 +17,13 @@ use Throwable;
 class EmailHostingRequestService
 {
   protected PinPaymentService $pinPayments;
+  protected $emailHostingService;
 
-  public function __construct(PinPaymentService $pinPayments)
+  public function __construct(PinPaymentService $pinPayments,EmailHostingService $emailHostingService)
   {
     $this->pinPayments = $pinPayments;
+    $this->emailHostingService = $emailHostingService;
+    
   }
 
   // public function createRequest(array $data): array
@@ -145,7 +150,6 @@ class EmailHostingRequestService
       return ['status' => false, 'message' => 'Email hosting price is not configured.'];
 
 
-
     // Pricing calculations
     $duration = max(1, (int) $data['period_required']);
     $gstRate = (float) config('app.payment.gst_percentage', 0);
@@ -162,7 +166,6 @@ class EmailHostingRequestService
     $frontendAmount = (float) ($data['total_amount'] ?? 0);
     $frontendGstAmount = (float) ($data['total_gst_amount'] ?? 0);
 
-
     if ($frontendAmount === null || $frontendAmount <= 0) {
       return ['status' => false, 'message' =>  'Invalid payment amount. Please refresh and try again.'];
     }
@@ -176,40 +179,50 @@ class EmailHostingRequestService
     }
 
     $today = Carbon::today();
-    
-    $request = EmailHostingRequest::create([
-      'user_id'              => auth()->user()->id ?? null,
-      'user_type'             => $data['user_type'],
-      'email'                 => $data['email'],
-      'first_name'            => $data['first_name'],
-      'last_name'             => $data['last_name'],
-      'mobile'                => $data['mobile'] ?? null,
-      'contact_preference'     => $data['contact_pref'] ?? [],
-      'term_condition' => filter_var($data['term_condition'] ?? false, FILTER_VALIDATE_BOOLEAN),
-      'auth'          => filter_var($data['auth'] ?? false, FILTER_VALIDATE_BOOLEAN),
-      'period_required'        => $duration,
+    try {
+      $request = EmailHostingRequest::create([  
+        'user_id'              => auth()->user()->id ?? null,
+        'user_type'             => $data['user_type'],
+        'email'                 => $data['email'],
+        'first_name'            => $data['first_name'],
+        'last_name'             => $data['last_name'],
+        'mobile'                => $data['mobile'] ?? null,
+        'contact_preference'     => $data['contact_pref'] ?? [],
+        'term_condition' => filter_var($data['term_condition'] ?? false, FILTER_VALIDATE_BOOLEAN),
+        'auth'          => filter_var($data['auth'] ?? false, FILTER_VALIDATE_BOOLEAN),
+        'period_required'        => $duration,
 
-      // Request status
-      'request_status'         => 'pending',
-      // Payment / pricing details
-      'payment_status'         => 'pending',
-      'monthly_fee'            => $monthlyFee,
-      'gst_rate'                => $gstRate,
-      'amount_paid'              => 0,
-      'currency'                  => 'AUD',
-      // Service dates - set once payment succeeds
-      'start_date'              => null,
-      'end_date'                => null,
+        // Request status
+        'request_status'         => 'pending',
+        // Payment / pricing details
+        'payment_status'         => 'pending',
+        'monthly_fee'            => $monthlyFee,
+        'gst_rate'                => $gstRate,
+        'amount_paid'              => 0,
+        'currency'                  => 'AUD',
+        // Service dates - set once payment succeeds
+        'start_date'              => null,
+        'end_date'                => null,
+        // Gateway
+        'payment_gateway'          => 'pinpayments',
 
-      // Gateway
-      'payment_gateway'          => 'pinpayments',
+        // Optional gateway customer/card references
+        'gateway_customer_id'      => $data['pin_customer_token'] ?? null,
+        'payment_method_id'         => $data['card_token'] ?? null,
+        'comments'                  => $data['comments'] ?? null,
+      ]);
+    } catch (\Throwable $e) {
 
-      // Optional gateway customer/card references
-      'gateway_customer_id'      => $data['pin_customer_token'] ?? null,
-      'payment_method_id'         => $data['card_token'] ?? null,
-      'comments'                  => $data['comments'] ?? null,
-    ]);
+      // Request creation failed - payment should NOT start
+      Log::error('Email hosting request creation failed', [
+        'error' => $e->getMessage(),'file'=>$e->getFile(),'line'=>$e->getLine()
+      ]);
 
+      return [
+        'status'  => false,
+        'message' => 'Unable to create your request. Please try again.',
+      ];
+    }
 
 
     try {
@@ -226,7 +239,6 @@ class EmailHostingRequestService
 
       $response = $this->pinPayments->charge($data['card_token'], $totalAmount, $data['email'], $description, $metadata);
 
-
       if ($response['status'] == false) {
         $errorMessage = $response['error'] ?? $response['message'] ?? 'Pin Payments charge failed.';
         $request->update(['payment_status' => 'failed', 'payment_error_message' => $errorMessage,]);
@@ -242,7 +254,6 @@ class EmailHostingRequestService
         $request->update(['payment_status' => 'processing', 'payment_error_message' =>  'Payment reported successful but transaction details are missing. Reconciliation required.',]);
         return ['status' => false,  'request' => $request->fresh(),  'message' => 'Payment requires verification. The request has been saved.',];
       }
-
 
       $transactionId = $chargeData['token'] ?? $chargeData['id']  ?? $chargeData['transaction_id']  ?? null;
 
@@ -265,11 +276,12 @@ class EmailHostingRequestService
           'start_date'             => $today,
           'end_date'               => $today->copy()->addMonths($duration),
         ]);
+        $completedBy =  $request->isImpersonated ? $request->impersonatedId : auth()->user()->id;
 
         PaymentHistory::create([
-          'user_id'              => auth()->id(),
-          'completed_by'         => auth()->id(),
-          'ref_no'               => now()->format('Ymd') . rand(100, 999),
+          'user_id'              => auth()->user()->id,
+          'completed_by'         => $completedBy,
+          'ref_no'               => generateReferenceNo(PaymentHistory::class),
           // Pricing details
           'amount'               => $totalBaseAmount,
           'gst_amount'           => $totalGst,
@@ -286,7 +298,17 @@ class EmailHostingRequestService
           'card' => $chargeData['card']['display_number'] ?? null,
           'meta' => json_encode($metadata),
         ]);
+
+        $wallet = Wallet::where('user_id', auth()->id())->first();
+        $wallet->decrement('balance', $walletUsedAmount);
       });
+      $mailData['ref'] = $request->id;
+      $mailData['member_id'] = Auth::user()->member_id;
+      $mailData['member_name'] = !empty($created->first_name) ? $created->first_name . " " . $created->last_name : Auth::user()->name;
+      $mailData['console'] = "EC";
+
+      $this->emailHostingService->sendEmailHostingMail($request, $mailData);
+
 
       return [
         'status' => true,
