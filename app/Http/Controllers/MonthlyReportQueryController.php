@@ -95,6 +95,7 @@ class MonthlyReportQueryController extends BaseController
 
                 $queryData = $queryObj->with('submittedBy')
                     ->where('fee_report_id', $id)
+                    ->where('fee_report_type', $feeReportType)
                     ->where('status', 'query')
                     ->where('notes', '!=', "")
                     ->orderBy("created_at", "ASC")
