@@ -50,6 +50,11 @@ class AgentCommission extends Model
         return $this->hasOne(PaymentItem::class, 'payment_history_id', 'commissionable_id')->select(['id', 'payment_history_id', 'item_type', 'item_id', 'amount']);
     }
 
+    public function itemsMany()
+    {
+        return $this->hasMany(PaymentItem::class, 'payment_history_id', 'commissionable_id')->select(['id', 'payment_history_id', 'item_type', 'item_id', 'amount']);
+    }
+
     /**
      * Find the assigned agent detail to the mc or escort
      * 
