@@ -102,7 +102,6 @@
     padding: 12px 20px;
     border: none;
     border-radius: 7px;
-    background: #ff841c !important; 
     color: #fff !important;
     font-size: 15px;
     font-weight: 600;
@@ -110,7 +109,6 @@
 }
 
 #submitQuery:hover {
-    background: #e96e08 !important;
     transform: translateY(-1px);
 }
 
