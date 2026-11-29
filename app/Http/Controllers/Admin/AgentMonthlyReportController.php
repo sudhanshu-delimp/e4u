@@ -198,8 +198,8 @@ class AgentMonthlyReportController extends BaseController
       } else if ($item->status == 'approved') {
         //Query
         if ($this->editAccessEnabled) {
-         /*  $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayAgentreport"><i class="fa fa-star"></i>Pay</a>';
-          $divider = '<div class="dropdown-divider"></div>'; */
+           $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayAgentreport"><i class="fa fa-star"></i>Pay</a><div class="dropdown-divider"></div>';
+          $divider = '<div class="dropdown-divider"></div>';
         }
       } else if ($item->status == 'paid') {
         //Query
@@ -231,7 +231,6 @@ class AgentMonthlyReportController extends BaseController
 
       //  View Detail
       $dropDown .= $divider . '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-agent_id="' . $item->agent_id . '" id="getMontlyViewReportPage"> <i class="fa fa-eye"></i> View Report</a>';
-
 
       $dropDown .= '</div></div>';
 
