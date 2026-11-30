@@ -895,8 +895,6 @@
                                         </div>
                                     </div>
                                 </div>
-
-                            </div>
                             <div>
                                 <h5 class="sec-head">
                                     Edit
@@ -960,6 +958,7 @@
                                     of the
                                     Profile. You can view all the components to the Profile.</p>
                             </div>
+                        </div>
                         </div>
                     </div>
 
