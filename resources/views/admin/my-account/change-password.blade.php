@@ -58,7 +58,7 @@
     </style>
 @stop
 @section('content')
-    <div class="container-fluid  pl-3 pl-lg-5 pr-3 pr-lg-5 change-pass-sec">
+    <div class="container-fluid  pl-3 pl-lg-4 pr-3 pr-lg-4 change-pass-sec">
         <!--middle content start here-->
         <div class="row">
             <div class="custom-heading-wrapper col-md-12">
@@ -76,7 +76,7 @@
                 </div>
             </div>
             <!-- ALERT MESSAGE -->
-            <div class="col-md-12 mb-3">
+            <div class="col-md-12">
                 <div id="profileAlert" class="alert d-none rounded" role="alert"></div>
             </div>
                 <div class="col-md-12">
@@ -254,26 +254,22 @@
                                     </div>
                                 </div>
                                 <div class="radio-options">
-                                    <div class="form-check m-0">
-                                        <input class="form-check-input" name="is_text_notificaion_on"
-                                            type="checkbox" id="Text_Us" value="1"
+                                    <div class="custom-switch m-0">
+                                        <input class="custom-control-input" name="is_text_notificaion_on"
+                                            type="checkbox" id="Text_Us" value="1" 
                                             @if ($user->account_setting && $user->account_setting->is_text_notificaion_on == '1') {{ 'checked' }} @endif>
-                                        <label class="form-check-label" for="Text_Us">Text</label>
+                                        <label class="custom-control-label" for="Text_Us">Text</label>
                                     </div>
-                                    <div class="form-check m-0">
-                                        <input class="form-check-input" name="is_email_notificaion_on"
+                                    <div class="custom-switch m-0">
+                                        <input class="custom-control-input" name="is_email_notificaion_on"
                                             type="checkbox" id="Email_Us" value="1"
                                             @if ($user->account_setting && $user->account_setting->is_email_notificaion_on == '1') {{ 'checked' }} @endif>
-                                        <label class="form-check-label" for="Email_Us">Email</label>
+                                        <label class="custom-control-label" for="Email_Us">Email</label>
                                     </div>
-
                                 </div>
                                 <div class="card-note">
                                     <span class="note-icon">i</span>
-                                    <p> <i>If you select to be notified of your impending password
-                                            expiry by
-                                            Text or Email, you will receive a notification 24 hours prior to expiry
-                                            date.</i></p>
+                                    <p> <i>You will receive your selected means of notification for your impending password expiry, when selected, 24 hours prior to the expiry date.</i></p>
                                 </div>
 
                             </div>

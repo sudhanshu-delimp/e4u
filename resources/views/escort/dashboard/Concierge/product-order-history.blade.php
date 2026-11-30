@@ -18,7 +18,7 @@
     </style>
 @endsection
 @section('content')
-    <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5 add-punterbox-report">
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4 add-punterbox-report">
         <div class="row">
             <div class="d-flex justify-content-between align-items-center flex-wrap col-md-12">
                 <div class="custom-heading-wrapper">
@@ -28,7 +28,7 @@
             </div>
 
             <div class="col-md-12">
-                <div class="card collapse" id="notes" style="">
+                <div class="card collapse" id="notes">
                     <div class="card-body">
                         <h3 class="NotesHeader"><b>Notes:</b></h3>
                         <ol>
@@ -66,7 +66,8 @@
                     </table>
                 </div>
             </div>
-        </div>    
+        </div> 
+    </div>   
         <div class="modal fade upload-modal" id="view-details" tabindex="-1" data-backdrop="static" data-keyboard="false">
             <div class="modal-dialog modal-xl modal-dialog-centered">
                 <div class="modal-content basic-modal">

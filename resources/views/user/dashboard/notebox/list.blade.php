@@ -15,13 +15,13 @@
 
         .table.num_view_table th {
             font-weight: bold;
-            color: var(--blue--text);
+            color: var(--primary-color);
             padding: 5px !important;
         }
     </style>
 @endsection
 @section('content')
-    <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
         <!--middle content start here-->
 
         <!-- Page Heading -->

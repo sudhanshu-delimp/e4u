@@ -25,7 +25,7 @@ $editAccessEnabled = isset($editAccess['yesNo']) && $editAccess['yesNo'] == 'yes
 $addAccess = staffPageAccessPermission($securityLevel, 'add');
 $addAccessEnabled = isset($addAccess['yesNo']) && $addAccess['yesNo'] == 'yes';
 @endphp
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
     <div class="row">
         <div class="custom-heading-wrapper col-md-12">
             <h1 class="h1">Blog</h1>
@@ -112,7 +112,7 @@ $addAccessEnabled = isset($addAccess['yesNo']) && $addAccess['yesNo'] == 'yes';
                                             onchange="handleFiles(this.files)" hidden>
                                         <img src="{{ asset('assets/dashboard/img/cloud-image.png') }}" width="50" />
                                         <p class="mb-1 font-weight-bold">Drop your image here, or <span
-                                                style="color: var(--peach)">browse</span></p>
+                                                style="color: var(--secondary-color)">browse</span></p>
                                         <small class="text-muted">Supports: JPG, JPEG, PNG</small>
                                     </div>
                                     <div id="preview" class="mt-3"></div>

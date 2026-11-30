@@ -1,5 +1,5 @@
 <!-- Topbar -->
-                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 shadow-sm pl-3 pl-lg-5 pr-3 pr-lg-5 justify-navbar db-custom-topbar">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 shadow-sm pl-3 pl-lg-4 pr-3 pr-lg-4 justify-navbar db-custom-topbar">
 
                    
                     {{-- logged in user data --}}
@@ -284,15 +284,15 @@
                                             
                                             @if(auth()->user()->my_agent)
                                             <span class="user-values" title="My Agent : {{ (!empty(auth()->user()->my_agent->business_name)) ? auth()->user()->my_agent->business_name : (!empty(auth()->user()->my_agent->name))}}">
-                                            My Agent ID :  {{ auth()->user()->my_agent->member_id }}</span>
+                                            Our Agent ID :  {{ auth()->user()->my_agent->member_id }}</span>
                                             @else
-                                            My Agent : <span style="color:var(--peach)" class="request-active req"> Request one</span>
+                                            Our Agent : <span style="color:var(--secondary-color)" class="request-active req"> Request one</span>
                                             @endif
                                             
                                     </a>
                                 </div>
                                 <div class="dropdown-item account-toggle d-flex justify-content-between align-items-center">
-                                    <span>My account
+                                    <span>Our account
                                     </span>
                                     <i class="fas fa-chevron-down chevron-icon"></i>
                                 </div>
@@ -300,7 +300,7 @@
 
                                     <a class="dropdown-item" href="{{ route('center.account.edit')}}">
                                         <img class="profile_icons" src="{{ asset('assets/dashboard/img/profile-icons/edit-account.png') }}">
-                                        Edit my account
+                                        Edit our account
                                     </a>
 
                                     <a class="dropdown-item" href="{{ route('center.change.password')}}">

@@ -15,7 +15,7 @@
     </style>
 @stop
 @section('content')
-    <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
         <div class="row">
             <div class="custom-heading-wrapper col-md-12">
                 <h1 class="h1">Notifications & Features</h1>
@@ -76,7 +76,7 @@
                                     </div>
 
                                     <div class="option-list">
-                                        <div class="custom-control custom-switch">
+                                        <div class="custom-switch">
                                             <input type="checkbox" class="custom-control-input"
                                                 name="features_viewer_notifications_forward_v_alerts" id="features1"
                                                 value="1"
@@ -86,7 +86,7 @@
                                                 forward V-Alerts</label>
                                         </div>
 
-                                        <div class="custom-control custom-switch">
+                                        <div class="custom-switch">
                                             <input type="checkbox" class="custom-control-input"
                                                 name="features_allow_viewers_to_ask_you_a_question" id="features2"
                                                 value="1"
@@ -95,7 +95,7 @@
                                                 you a question</label>
                                         </div>
 
-                                        <div class="custom-control custom-switch">
+                                        <div class="custom-switch">
                                             <input type="checkbox" class="custom-control-input"
                                                 name="features_allow_viewers_to_send_you_a_text_message"
                                                 id="features3" value="1"
@@ -132,7 +132,7 @@
                                         </div>
                                     </div>
                                     <div class="option-list">
-                                        <div class="custom-control custom-switch">
+                                        <div class="custom-switch">
                                             <input type="checkbox" class="custom-control-input"
                                                 name="agent_receive_communications" id="agent1" value="1"
                                                 {{ old('agent_receive_communications', $setting->agent_receive_communications ?? 0) ? 'checked' : '' }}>
@@ -140,7 +140,7 @@
                                                 communications</label>
                                         </div>
 
-                                        <div class="custom-control custom-switch">
+                                        <div class="custom-switch">
                                             <input type="checkbox" class="custom-control-input"
                                                 name="agent_send_communications" id="agent2" value="1"
                                                 {{ old('agent_send_communications', $setting->agent_send_communications ?? 0) ? 'checked' : '' }}>
@@ -177,7 +177,7 @@
                                     </div>
                                     <div class="option-list">
 
-                                        <div class="custom-control custom-switch">
+                                        <div class="custom-switch">
                                             <input type="checkbox" class="custom-control-input"
                                                 name="alert_notification_email" id="alert_email" value="1"
                                                 {{ old('alert_notification_email', $setting->alert_notification_email ?? 0) ? 'checked' : '' }}>
@@ -185,7 +185,7 @@
                                                 (A-Alert)</label>
                                         </div>
 
-                                        <div class="custom-control custom-switch">
+                                        <div class="custom-switch">
                                             <input type="checkbox" class="custom-control-input"
                                                 name="alert_notification_text" id="alert_text" value="1"
                                                 {{ old('alert_notification_text', $setting->alert_notification_text ?? 0) ? 'checked' : '' }}>

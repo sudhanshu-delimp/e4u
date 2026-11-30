@@ -7,7 +7,7 @@
 
 @endsection
 @section('content')
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
    <div class="row">
       <div class="col-md-12">
          @if(request()->segment(2) != "list-tour")
@@ -207,6 +207,7 @@
             },
             drawCallback: function(settings) {
                let records = settings.json;
+               console.log(records.recordsFiltered);
                let $checkoutSelect = $('#escort_tour_id');
                $checkoutSelect.empty();
 
@@ -245,7 +246,7 @@
                      }
                   });
                }
-               if ($checkoutSelect.find('option').length === 1 && $checkoutSelect.find('option:first').val() === '') {
+               if (records.recordsFiltered == 0 || ($checkoutSelect.find('option').length === 1 && $checkoutSelect.find('option:first').val() === '')) {
                   tourCheckoutButton.prop('disabled', true);
                }
             },

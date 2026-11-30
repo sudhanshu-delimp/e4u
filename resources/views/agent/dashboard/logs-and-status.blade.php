@@ -1,6 +1,6 @@
 @extends('layouts.agent')
 @section('content')
-    <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
         <!-- Page Heading -->
         <div class="row">
             <!-- Page Heading -->
@@ -81,7 +81,7 @@
                 </div>
                 <!-- Monitoring -->
                 <div class="col-md-6 mb-4">
-                    {{-- <h4 class="font-weight-bold" style="color: var(--blue--text);">Monitoring
+                    {{-- <h4 class="font-weight-bold" style="color: var(--primary-color);">Monitoring
                             </h4> --}}
                     <div class="table-responsive common-card">
                         <table class="table table-bordered">

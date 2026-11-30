@@ -86,7 +86,7 @@
    }
 
    .summary-header {
-      background: var(--blue--text);
+      background: var(--primary-color);
       color: white;
       padding: 15px 20px;
       font-size: 20px;
@@ -106,7 +106,7 @@
    }
 
    .summary-table th {
-      background: var(--blue--text);
+      background: var(--primary-color);
       color: white;
       padding: 12px;
       border: 1px solid #cfd6e0;
@@ -164,7 +164,7 @@
 @stop
 @section('content')
 
-<div class="container-fluid  pl-3 pl-lg-5 pr-3 pr-lg-5">
+<div class="container-fluid  pl-3 pl-lg-4 pr-3 pr-lg-4">
    <div class="row">
       <div class="custom-heading-wrapper col-md-12">
          <h1 class="h1">Our Profiles</h1>
@@ -487,10 +487,13 @@
             visible: false
          },
          {
-            data: 'id',
-            name: 'id',
-            visible: false
+            data: 'slug',
+            name: 'slug',
+            searchable: true,
+            orderable: true,
+            defaultContent: 'NA'
          },
+         
          {
             data: 'profile_name',
             name: 'profile_name',

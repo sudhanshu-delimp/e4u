@@ -29,6 +29,7 @@ use App\Models\MasseurVerification;
 use App\Models\MediaVerification;
 use App\Repositories\MassageProfile\MassageProfileInterface;
 use App\Repositories\MassageProfile\MassageAvailabilityInterface;
+use Illuminate\Support\Facades\Artisan;
 
 class MasseurController extends AppController
 {
@@ -432,6 +433,7 @@ class MasseurController extends AppController
                 'submited_by' => $masseur_profile_id,
                 'type' => $verification_type,
             ]);
+            Artisan::queue('profile:sync-status'); // update profile verification status
             $masseur_token_id = MasseurGallery::where('masseur_profile_id', $verification->masseur_id)->value('masseur_token_id'); 
               
             // Reset all media to pending
