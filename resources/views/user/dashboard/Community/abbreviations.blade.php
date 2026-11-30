@@ -6,14 +6,13 @@
 @section('content')
 
 <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-   <!--middle content end here-->
    <div class="row">
       <div class="custom-heading-wrapper col-md-12">
          <h1 class="h1">Abbreviations, Icons & Lingo</h1>
             <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"><b>Help?</b> </span>
       </div>
-      <div class="col-md-12 mb-4">
-         <div class="card collapse" id="notes" style="">
+      <div class="col-md-12">
+         <div class="card collapse" id="notes">
             <div class="card-body">
               <h3 class="NotesHeader"><b>Notes:</b></h3>
                <ol>
@@ -26,7 +25,7 @@
    </div>    
    
    <div class="row">
-      <div class="col-md-12 mb-5">
+      <div class="col-md-12">
          <div id="accordion" class="myacording-design">
             <!-- Introduction -->
             <div class="card common-card">
@@ -989,7 +988,7 @@
       </div>
    </div>
 </div>
-</div>
+
 @endsection
 @push('script')
 <!-- file upload plugin start here -->

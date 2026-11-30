@@ -15,6 +15,7 @@
                 @include('partials.user.dashboard.navigation')
 
                 @yield('content')
+                @include('partials.common.db_footer')
 
             </div>
             <div class="modal upload-modal fade" id="comman_modal" style="display: none">
