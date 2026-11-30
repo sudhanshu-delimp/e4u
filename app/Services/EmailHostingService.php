@@ -15,35 +15,5 @@ use Illuminate\Support\Facades\Mail;
 class EmailHostingService
 {
 
-  public function sendEmailHostingMail(object $emailHosting, array $mailData)
-  {
-    try {
-
-      // Mail::to($emailHosting->email)->send(new EmailHostingRequestMail($mailData));
-      $contactPreferences = $emailHosting->contact_preference;
-      $preferredContactMethod = collect($contactPreferences)->map(fn($method) => ucfirst($method))->implode(' and ');
-      
-      $mailData['preferred_contact_method'] = $preferredContactMethod;
-      $mailData['email'] = $emailHosting->email;
-
-      $mailData['mobile'] =   preg_replace('/\s+/', '', $emailHosting->mobile);;
-      $mailData['comments'] = $emailHosting->comments;
-      $mailData['period_required'] = $emailHosting->period_required;
-      $mailData['auth'] = $emailHosting->auth;
-
-      if ($mailData['console'] == 'EC') {
-        $mailData['first_name'] = $emailHosting->first_name;
-        $mailData['last_name'] = $emailHosting->last_name;
-      }
-
-      $e4uEmail = config('app.e4u_mail') ? [config('app.e4u_mail')] : [];
-      // $e4uEmail = "ashish.kumar@delimp.com";
-
-      Mail::to($e4uEmail)->send(new EmailHostingRequestMailToE4U($mailData));
-      return true;
-    } catch (Exception $e) {
-      Log::info("visa migration service " . $e->getMessage());
-      return false;
-    }
-  }
+  
 }

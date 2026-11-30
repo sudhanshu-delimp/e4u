@@ -2,28 +2,31 @@
 
 namespace App\Services;
 
+use App\Mail\EmailHostingRequestMail;
+use App\Mail\EmailHostingRequestMailToE4U;
 use App\Models\EmailHostingRequest;
 use App\Models\EmailHostingSubscriptionPayment;
 use App\Models\FeesConciergeService;
 use App\Models\PaymentHistory;
+use App\Models\User;
 use App\Models\Wallet;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Throwable;
 
 class EmailHostingRequestService
 {
   protected PinPaymentService $pinPayments;
-  protected $emailHostingService;
 
-  public function __construct(PinPaymentService $pinPayments,EmailHostingService $emailHostingService)
+  public function __construct(PinPaymentService $pinPayments)
   {
     $this->pinPayments = $pinPayments;
-    $this->emailHostingService = $emailHostingService;
-    
   }
 
   // public function createRequest(array $data): array
@@ -178,11 +181,9 @@ class EmailHostingRequestService
       return ['status' => false, 'message' => "Payment amount verification failed. Please refresh the page and try again.",];
     }
 
-    $today = Carbon::today();
     try {
-      $request = EmailHostingRequest::create([  
+      $request = EmailHostingRequest::create([
         'user_id'              => auth()->user()->id ?? null,
-        'user_type'             => $data['user_type'],
         'email'                 => $data['email'],
         'first_name'            => $data['first_name'],
         'last_name'             => $data['last_name'],
@@ -215,7 +216,9 @@ class EmailHostingRequestService
 
       // Request creation failed - payment should NOT start
       Log::error('Email hosting request creation failed', [
-        'error' => $e->getMessage(),'file'=>$e->getFile(),'line'=>$e->getLine()
+        'error' => $e->getMessage(),
+        'file' => $e->getFile(),
+        'line' => $e->getLine()
       ]);
 
       return [
@@ -229,13 +232,30 @@ class EmailHostingRequestService
 
       $description = 'Email Hosting - One-Time Payment';
 
+
+      $completedBy =  $request->isImpersonated ? $request->impersonatedId : auth()->user()->id;
+
       $metadata = [
+        'user_id'              => auth()->user()->id,
+        'completed_by'         => $completedBy,
+        'ref_no'               => generateReferenceNo(PaymentHistory::class),
+        // Pricing details
+        'amount'               => $totalBaseAmount,
+        'gst_amount'           => $totalGst,
+        'paid_amount'          => $payableAmount,
+        'wallet_amount'        => $walletUsedAmount,
+        'net_amount'           => $payableAmount,
+        'total_payable_amount' => $totalAmount,
+        'currency'             => 'AUD',
+        // Transaction details
+        'service'              => 'Email Hosting',
         'email_hosting_request_id' => (string) $request->id,
         'period_required'            => (string) $duration,
         'payment_type'               => 'one_time',
         'type' => 'email-hosting',
         'console' => 'EC',
       ];
+
 
       $response = $this->pinPayments->charge($data['card_token'], $totalAmount, $data['email'], $description, $metadata);
 
@@ -255,60 +275,7 @@ class EmailHostingRequestService
         return ['status' => false,  'request' => $request->fresh(),  'message' => 'Payment requires verification. The request has been saved.',];
       }
 
-      $transactionId = $chargeData['token'] ?? $chargeData['id']  ?? $chargeData['transaction_id']  ?? null;
-
-      /*
-        |--------------------------------------------------------------------------
-        | STEP 6: Update request after successful charge
-        |--------------------------------------------------------------------------
-        */
-
-      DB::transaction(function () use ($request, $totalAmount, $totalBaseAmount, $walletUsedAmount, $payableAmount, $totalGst, $transactionId, $today, $duration, $metadata, $chargeData) {
-
-        $request->update([
-          'request_status'         => 'active',
-          'payment_status'         => 'paid',
-          'amount_paid'            => $totalAmount,
-          'payment_transaction_id' => $transactionId,
-          'payment_reference'      => $transactionId,
-          'payment_date'           => now(),
-          'payment_error_message'  => null,
-          'start_date'             => $today,
-          'end_date'               => $today->copy()->addMonths($duration),
-        ]);
-        $completedBy =  $request->isImpersonated ? $request->impersonatedId : auth()->user()->id;
-
-        PaymentHistory::create([
-          'user_id'              => auth()->user()->id,
-          'completed_by'         => $completedBy,
-          'ref_no'               => generateReferenceNo(PaymentHistory::class),
-          // Pricing details
-          'amount'               => $totalBaseAmount,
-          'gst_amount'           => $totalGst,
-          'paid_amount'          => $payableAmount,
-          'wallet_amount'        => $walletUsedAmount,
-          'net_amount'           => $payableAmount,
-          'total_payable_amount' => $totalAmount,
-          'currency'             => 'AUD',
-          // Transaction details
-          'transaction_id'       => $transactionId,
-          'service'              => 'Email Hosting',
-          'status'               => 'success',
-          'paid_at'              => now(),
-          'card' => $chargeData['card']['display_number'] ?? null,
-          'meta' => json_encode($metadata),
-        ]);
-
-        $wallet = Wallet::where('user_id', auth()->id())->first();
-        $wallet->decrement('balance', $walletUsedAmount);
-      });
-      $mailData['ref'] = $request->id;
-      $mailData['member_id'] = Auth::user()->member_id;
-      $mailData['member_name'] = !empty($created->first_name) ? $created->first_name . " " . $created->last_name : Auth::user()->name;
-      $mailData['console'] = "EC";
-
-      $this->emailHostingService->sendEmailHostingMail($request, $mailData);
-
+      // $this->handleSuccessfulEmailHostingPayment($chargeData);
 
       return [
         'status' => true,
@@ -327,6 +294,120 @@ class EmailHostingRequestService
         'message' => $e->getMessage(),
         'error' => $e->getMessage(),
       ];
+    }
+  }
+
+
+  public function handleSuccessfulEmailHostingPayment(array $chargeData): void
+  {
+    $metadata = $chargeData['metadata'] ?? [];
+
+    DB::transaction(function () use ($chargeData, $metadata) {
+
+      $today = now();
+      $duration = (int) ($metadata['period_required'] ?? 1);
+      $requestId = (int) ($metadata['email_hosting_request_id'] ?? 1);
+
+      $transactionId = $chargeData['token'] ?? $chargeData['id']  ?? $chargeData['transaction_id']  ?? null;
+      $user = User::where('id', $metadata['user_id'])->first();
+      $request = EmailHostingRequest::where('id', $requestId)->first();
+      $request->update([
+        'request_status'         => 'active',
+        'payment_status'         => 'paid',
+        'amount_paid'            => (float) ($metadata['paid_amount'] ?? 0),
+        'payment_transaction_id' => $transactionId ?? null,
+        'payment_reference'      => $transactionId ?? null,
+        'payment_date'           => $today,
+        'payment_error_message'  => null,
+        'start_date'             => $today,
+        'end_date'               => $today->copy()->addMonths($duration),
+      ]);
+
+      $paymentHistory = PaymentHistory::create([
+        'user_id'        => $metadata['user_id'],
+        'completed_by'   => $metadata['completed_by'] ?? null,
+        'created_at'   => $metadata['user_id'] ?? null,
+        'updated_at'   => $metadata['user_id'] ?? null,
+        'ref_no'         => $metadata['ref_no'] ?? null,
+        'amount'         => (float) ($metadata['amount'] ?? 0),
+        'gst_amount'     => (float) ($metadata['gst_amount'] ?? 0),
+        'paid_amount'    => (float) ($metadata['paid_amount'] ?? 0),
+        'wallet_amount'  => (float) ($metadata['wallet_amount'] ?? 0),
+        'total_payable_amount'  => (float) ($metadata['total_payable_amount'] ?? 0),
+        'net_amount'     => (float) ($metadata['net_amount'] ?? 0),
+        'currency'       => $metadata['currency'] ?? 'AUD',
+        'service'        => $metadata['service'] ?? 'Email Hosting',
+        'transaction_id' => $transactionId,
+        'status'         => 'success',
+        'paid_at'        => $today,
+        'card'           => $chargeData['card']['display_number'] ?? null,
+        'meta'           => json_encode($metadata),
+      ]);
+
+      // Deduct wallet amount
+      $walletUsedAmount = (float) ($metadata['wallet_amount'] ?? 0);
+      $wallet = Wallet::where('user_id',  $metadata['user_id'])->first();
+      $wallet->decrement('balance', $walletUsedAmount);
+
+
+      // Create payment item
+      $request->paymentItems()->create([
+        'payment_history_id' => $paymentHistory->id,
+        'amount'             => $paymentHistory->amount,
+      ]);
+
+      // Send confirmation email
+      $mailData = [
+        'ref'         => $request->id,
+        'member_id'   => $user->member_id,
+        'member_name' => $user->name,
+        'console'     => $metadata['console'] ?? 'EC',
+      ];
+
+      $invoicePdf = Pdf::loadView('emails.escort.email-hosting-invoice', [
+        'metadata'    => $metadata,
+        'chargeData'  => $chargeData,
+        'paymentHistory'  => $paymentHistory,
+        'user' => $user,
+        'paymentDate' => now()->format('d-m-Y'),
+      ])->output();
+
+
+      $this->sendEmailHostingMail($request, $mailData, $invoicePdf);
+    });
+  }
+  
+
+  public function sendEmailHostingMail(object $emailHosting, array $mailData, $invoicePdf)
+  {
+    try {
+
+
+      Mail::to($emailHosting->email)->send(new EmailHostingRequestMail($mailData, $invoicePdf));
+      $contactPreferences = $emailHosting->contact_preference;
+      $preferredContactMethod = collect($contactPreferences)->map(fn($method) => ucfirst($method))->implode(' and ');
+
+      $mailData['preferred_contact_method'] = $preferredContactMethod;
+      $mailData['email'] = $emailHosting->email;
+
+      $mailData['mobile'] =   preg_replace('/\s+/', '', $emailHosting->mobile);;
+      $mailData['comments'] = $emailHosting->comments;
+      $mailData['period_required'] = $emailHosting->period_required;
+      $mailData['auth'] = $emailHosting->auth;
+
+      if ($mailData['console'] == 'EC') {
+        $mailData['first_name'] = $emailHosting->first_name;
+        $mailData['last_name'] = $emailHosting->last_name;
+      }
+
+      $e4uEmail = config('app.e4u_mail') ? [config('app.e4u_mail')] : [];
+      // $e4uEmail = "ashish.kumar@delimp.com";
+
+      Mail::to($e4uEmail)->send(new EmailHostingRequestMailToE4U($mailData));
+      return true;
+    } catch (Exception $e) {
+      Log::info("visa migration service " . $e->getMessage());
+      return false;
     }
   }
 }

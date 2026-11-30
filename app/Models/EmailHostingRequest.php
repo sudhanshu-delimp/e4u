@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+// use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class EmailHostingRequest extends Model
 {
@@ -12,7 +14,6 @@ class EmailHostingRequest extends Model
   protected $fillable = [
     // User details
     'user_id',
-    'user_type',
     'created_by',
     'updated_by',
 
@@ -71,16 +72,30 @@ class EmailHostingRequest extends Model
     'end_date' => 'date',
   ];
 
-  public function createdBy()
-  {
-    return $this->belongsTo('App\Models\User', 'created_by');
-  }
+  
+    /**
+     * Indicates if the model should have created_by and updated_by fields.
+     *
+     * @var bool
+     */
+    public $createdUpdatedBy = true;
 
-  /**
-   * Get the updated by that owns the details.
-   */
-  public function updatedBy()
+    /**
+     * Get the created by that owns the details.
+     */
+    public function createdBy()
+    {
+        return $this->belongsTo('App\Models\User', 'created_by');
+    }
+
+    public function updatedBy()
+    {
+        return $this->belongsTo(User::class, 'updated_by')
+            ->select('id', 'member_id', 'name', 'business_name');
+    }
+
+  public function paymentItems(): MorphMany
   {
-    return $this->belongsTo('App\Models\User', 'updated_by');
+    return $this->morphMany(PaymentItem::class, 'item');
   }
 }

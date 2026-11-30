@@ -41,45 +41,36 @@
                             <p style="margin: 15px 0; text-align: justify;">
                                 A request for an Email Account has been requested by:
                             </p>
-
-                            <div style="margin: 20px 0;">
-
-                                <p style="margin: 8px 0;">
-                                    <strong>Member Name:</strong>
-                                    {{ $data['first_name'] ?? '' }} {{ $data['last_name'] ?? '' }}
-                                </p>
-
-                                <p style="margin: 8px 0;">
-                                    <strong>Member ID:</strong>
-                                    {{ $data['member_id'] ?? 'N/A' }}
-                                </p>
-
-                                <p style="margin: 8px 0;">
-                                    <strong>Email:</strong>
-                                    {{ $data['email'] ?? 'N/A' }}
-                                </p>
-
-                                <p style="margin: 8px 0;">
-                                    <strong>Mobile:</strong>
-                                    {{ $data['mobile'] ?? 'N/A' }}
-                                </p>
-
-                                <p style="margin: 8px 0;">
-                                    <strong>Period Required:</strong>
-                                    {{ $data['period_required'] ?? 'N/A' }} Months
-                                </p>
-
-                                <p style="margin: 8px 0;">
-                                    <strong>Payment Authorised:</strong>
-                                    {{ !empty($data['auth']) ? 'Yes' : 'No' }}
-                                </p>
-
-                                <p style="margin: 8px 0;">
-                                    <strong>Comments (by Escort):</strong>
-                                    {{ $data['comments'] ?? 'N/A' }}
-                                </p>
-
-                            </div>
+                            <table>
+                                <tr>
+                                    <th style="text-align: left">Member name: </th>
+                                    <td style="padding:5px 10px;"> {{ $data['first_name'] ?? '' }} {{ $data['last_name'] ?? '' }}</td>
+                                </tr>
+                                <tr>
+                                    <th style="text-align: left">Member ID: </th>
+                                    <td style="padding:5px 10px;"> {{ $data['member_id'] ?? 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <th style="text-align: left">Email: </th>
+                                    <td style="padding:5px 10px;"> {{ $data['email'] ?? 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <th style="text-align: left">Mobile: </th>
+                                    <td style="padding:5px 10px;"> {{ $data['mobile'] ?? 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <th style="text-align: left">Period Required: </th>
+                                    <td style="padding:5px 10px;"> {{ $data['period_required'] ?? 'N/A' }} Months</td>
+                                </tr>
+                                <tr>
+                                    <th style="text-align: left">Payment Authorised: </th>
+                                    <td style="padding:5px 10px;"> {{ !empty($data['auth']) ? 'Yes' : 'No' }}</td>
+                                </tr>
+                                <tr>
+                                    <th style="text-align: left">Comments (by Escort): </th>
+                                    <td style="padding:5px 10px;"> {{ $data['comments'] ?? 'N/A' }}</td>
+                                </tr>
+                            </table>
 
 
                             <!-- email info -->

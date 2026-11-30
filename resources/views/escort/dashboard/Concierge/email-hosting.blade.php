@@ -873,7 +873,9 @@
                         $("body").removeClass("modal-open");
                         $(".modal-backdrop").remove();
                         displaySwal(xhr);
-                        // window.location.reload(true);
+                        setTimeout(function() {
+                            window.location.reload(true);
+                        }, 1000);
                     } else {
                         displaySwal(xhr);
                     }
@@ -996,7 +998,8 @@
                             icon: "success"
                         });
                         if (type == "apply_wallet")
-                            $("#walletAmount").text("$" + Number(accountWalletAmount - walletAmount).toFixed(2));
+                            $("#walletAmount").text("$" + Number(accountWalletAmount - walletAmount)
+                                .toFixed(2));
 
                     } else {
                         Swal.fire(
