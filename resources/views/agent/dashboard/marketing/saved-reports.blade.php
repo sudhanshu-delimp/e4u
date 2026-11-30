@@ -171,14 +171,13 @@
 @endsection
 @section('content')
     <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-        <!--middle content end here-->{{-- Page Heading   --}}
         <div class="row">
             <div class="custom-heading-wrapper col-md-12">
                 <h1 class="h1">Saved Reports</h1>
                 <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" aria-expanded="true"><b>Help?</b></span>
             </div>
-            <div class="col-md-12 mb-4">
-                <div class="card collapse" id="notes" style="">
+            <div class="col-md-12">
+                <div class="card collapse" id="notes" >
                     <div class="card-body">
                        <h3 class="NotesHeader"><b>Notes:</b></h3>
                         <ol>
@@ -196,13 +195,9 @@
                 </div>
             </div>
         </div>
-        {{-- end --}}
-
-        <!-- Trigger Button -->
-
         <!-- Main DataTable (Your Reports Table) -->
-        <div class="table-responsive-xl common-card">
-            <table class="table mb-3" id="save_report_table">
+        <div class="table-responsive common-card">
+            <table class="table mb-3 w-100" id="save_report_table">
                 <thead class="table-bg">
                     <tr>
                         <th>ID</th>

@@ -43,7 +43,7 @@
 
         <div class="col-md-12 commanAlert"></div>
         <div class="col-lg-12">
-            <div id="accordion" class="myacording-design mb-5">
+            <div id="accordion" class="myacording-design">
                 <div class="card common-card">
                     <div class="card-header">
                         <a class="collapsed card-link" data-toggle="collapse" href="#about_me">

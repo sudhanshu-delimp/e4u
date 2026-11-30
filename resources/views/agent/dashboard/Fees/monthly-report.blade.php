@@ -10,14 +10,11 @@
         }
     </style>
     <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-        <!--middle content end here-->
-
         <div class="row">
-            {{-- Page Heading   --}}
             <div class="d-flex align-items-center justify-content-between col-md-12">
                     <div class="custom-heading-wrapper">
-                    <h1 class="h1">Monthly Fee Reports</h1>
-                    <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" aria-expanded="true"><b>Help?</b></span>
+                        <h1 class="h1">Monthly Fee Reports</h1>
+                        <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" aria-expanded="true"><b>Help?</b></span>
                     </div>                    
                     @if (request('from') == 'dashboard')
                         <div class="back-to-dashboard">
@@ -27,8 +24,8 @@
                         </div>
                     @endif
             </div>
-            <div class="col-md-12 mb-4">
-                <div class="card collapse" id="notes" style="">
+            <div class="col-md-12">
+                <div class="card collapse" id="notes">
                     <div class="card-body">
                        <h3 class="NotesHeader"><b>Notes:</b></h3>
                         <ol>
@@ -62,18 +59,16 @@
                 </div>
             </div>
         </div>
-        {{-- end --}}
         <div class="row">
             <div class="col-md-12">
-
-                <div class="table-responsive-xl common-card">
-                    <table class="table " id="commissionStatementTable">
+                <div class="table-responsive common-card">
+                    <table class="table w-100" id="commissionStatementTable">
                         <thead class="table-bg">
                             <tr>
                                 <th>Report Date</th>
                                 <th>Billing Period</th>
                                 {{-- <th>Agent ID</th>
-                     <th>Territory</th> --}}
+                                <th>Territory</th> --}}
                                 <th>Spend</th>
                                 <th>Fees</th>
                                 <th>Status</th>
@@ -82,14 +77,12 @@
                             </tr>
                         </thead>
                         <tbody class="table-content"></tbody>
-
                     </table>
-
                 </div>
             </div>
         </div>
-
-        {{-- View Report --}}
+    </div>
+        <!-- View Report -->
         <div class="modal fade upload-modal" id="viewMonthlyReportModel" tabindex="-1" role="dialog"
             aria-labelledby="viewMonthlyReportModelLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
             <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable" role="document">
@@ -121,7 +114,7 @@
             </div>
         </div>
 
-
+    
      @include('modal.monthly_report_query', ['console'=>'agent', 'reportFor' => 'agent', 'dataTableId' => "commissionStatementTable"])
     @endsection
     @push('script')

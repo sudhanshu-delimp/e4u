@@ -6,15 +6,13 @@
 @section('content')
 
 <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-   <!--middle content end here-->
-    {{-- Page Heading   --}}
     <div class="row">
       <div class="custom-heading-wrapper col-lg-12">
          <h1 class="h1">Abbreviations, Icons & Lingo</h1>
          <span class="helpNoteLink font-weight-bold" data-toggle="collapse" data-target="#notes" aria-expanded="true">Help?</span>
       </div>
-      <div class="col-md-12 mb-4">
-         <div class="card collapse" id="notes" style="">
+      <div class="col-md-12">
+         <div class="card collapse" id="notes">
             <div class="card-body">
               <h3 class="NotesHeader"><b>Notes:</b></h3>
                <ol>
@@ -25,10 +23,9 @@
          </div>
       </div>
    </div>
-   {{-- end --}}
-   
+    
    <div class="row">
-      <div class="col-md-12 mb-5">
+      <div class="col-md-12">
          <div id="accordion" class="myacording-design">
             <!-- Introduction -->
             <div class="card common-card">
