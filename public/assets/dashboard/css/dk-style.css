@@ -3769,6 +3769,7 @@ button.btn:focus {
     height: 100%;
     object-fit: cover;
     border-radius: 100%;
+    margin-right: 0px !important;
 }
 .viewThumbnailEnlarge{
     width: 100%;
