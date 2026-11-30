@@ -34,8 +34,8 @@
         </div>
 
         <div class="row">
-            <div class="col-md-12 mb-4">
-                <div class="card collapse" id="notes" style="">
+            <div class="col-md-12">
+                <div class="card collapse" id="notes">
                     <div class="card-body">
                         <h3 class="NotesHeader"><b>Notes:</b></h3>
                         <ol>
@@ -47,7 +47,6 @@
                 </div>
             </div>
         </div>
-        {{-- end --}}
           <div class="row">
             <div class="col-lg-12 mb-3">
                 <div class="common-grid">
@@ -260,7 +259,7 @@
                 </div>
             </div>
           </div> 
-        {{-- end --}}
+    </div>
     @endsection
     @section('script')
         <script type="text/javascript" src="{{ asset('assets/plugins/parsley/parsley.min.js') }}"></script>

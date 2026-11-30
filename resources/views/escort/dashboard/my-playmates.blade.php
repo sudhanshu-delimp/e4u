@@ -16,7 +16,7 @@
 
         <div class="row">
             <div class="col-md-12 ">
-                <div class="card collapse" id="notes" style="">
+                <div class="card collapse" id="notes">
                     <div class="card-body">
                         <h3 class="NotesHeader"><b>Notes:</b></h3>
 
@@ -39,9 +39,10 @@
                 </div>
             </div>
         </div>
-            <!-- My Playmates -->
-            <div class="col-md-12 mb-4 common-card">
-                <div class="table-responsive">
+        <!-- My Playmates -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="table-responsive common-card">
                     <table class="table w-100" id="playmateListTable" style="border: none;">
                         <thead style="background-color: #0C223D; color: #ffffff;">
                             <tr>
@@ -57,52 +58,54 @@
                     </table>
                 </div>
             </div>
-        <div class="modal fade upload-modal" id="playmates_listings" tabindex="-1" role="dialog"
-            aria-labelledby="extendProfileTitle" aria-hidden="true" data-keyboard="false" data-backdrop="static"
-            aria-modal="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content" style="width: 800px;position: absolute;top: 30px;">
-                    <div class="modal-header">
-                        <h5 class="modal-title">
-                            <img src="{{ asset('assets/app/img/playmate-30.png') }}" class="custompopicon" alt="extend"
-                                style="margin-right: 10px;">
-                            Playmates List
-                        </h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">
-                                <img id="modal_close_extend" src="{{ asset('assets/app/img/newcross.png') }}"
-                                    class="img-fluid img_resize_in_smscreen">
-                            </span>
-                        </button>
-                    </div>
+        </div>
+    </div>
 
-                    <div class="modal-body">
-                        <div class="row">
-                            <div class="col-md-12 ">
-                                <div class="table-responsive">
-                                    <table class="table w-100" id="playmateListModalTable" style="border: none;">
-                                        <thead style="background-color: #0C223D; color: #ffffff;">
-                                            <tr>
-                                                <th class="text-left">Playmates</th>
-                                                <th class="text-center">Current Location</th>
-                                                <th class="text-center">Status</th>
-                                                <th class="text-center">Action</th>
-                                            </tr>
-                                        </thead>
+    <div class="modal fade upload-modal" id="playmates_listings" tabindex="-1" role="dialog"
+        aria-labelledby="extendProfileTitle" aria-hidden="true" data-keyboard="false" data-backdrop="static"
+        aria-modal="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content" style="width: 800px;position: absolute;top: 30px;">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <img src="{{ asset('assets/app/img/playmate-30.png') }}" class="custompopicon" alt="extend"
+                            style="margin-right: 10px;">
+                        Playmates List
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            <img id="modal_close_extend" src="{{ asset('assets/app/img/newcross.png') }}"
+                                class="img-fluid img_resize_in_smscreen">
+                        </span>
+                    </button>
+                </div>
 
-                                        <body>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 ">
+                            <div class="table-responsive">
+                                <table class="table w-100" id="playmateListModalTable" style="border: none;">
+                                    <thead style="background-color: #0C223D; color: #ffffff;">
+                                        <tr>
+                                            <th class="text-left">Playmates</th>
+                                            <th class="text-center">Current Location</th>
+                                            <th class="text-center">Status</th>
+                                            <th class="text-center">Action</th>
+                                        </tr>
+                                    </thead>
 
-                                        </body>
-                                    </table>
-                                </div>
+                                    <body>
+
+                                    </body>
+                                </table>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer" style="text-align: center; display: block;"></div>
             </div>
+            <div class="modal-footer" style="text-align: center; display: block;"></div>
         </div>
-    </div>
+    </div>   
 
     <div class="modal fade upload-modal" id="playmates_operations" tabindex="-1" role="dialog"
         aria-labelledby="extendProfileTitle" aria-hidden="true" data-keyboard="false" data-backdrop="static"
@@ -153,8 +156,7 @@
 
         </div>
     </div>
-    </div>
-    </div>
+    
 @endsection
 @section('style')
 @endsection
