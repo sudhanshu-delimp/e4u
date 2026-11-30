@@ -246,6 +246,7 @@ class MassageController extends Controller
                 'business_no' => $row->business_no,
                 'phone' => $row->phone ?? null,
                 'created_at' => date('d M Y', strtotime($row->created_at)),
+                'thumbnail' => "<a href='' class='ec_listing_thumb' data-target='#viewThumbnail' data-toggle='modal'><img src='https://e4u.com.au/avatars/default/default_massage.png' alt='Thumbnail'></a>",
                 'status' => "<span class='custom_badge {$listingStatusClass}'>{$listingStatus}</span>",
                 'action' => $action
 
