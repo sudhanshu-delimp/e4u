@@ -61,7 +61,7 @@ class OperatorMonthlyReportController extends BaseController
   public function monthlyReport()
   {
     //$calculateServiceObj = (new CalculateOperatorFeeService);
-    //$feeData = $calculateServiceObj->getOperatorFeeDetails(3);
+    //$feeData = $calculateServiceObj->getOperatorFeeDetails(1);
     //dd($feeData);
     return view('admin.management.operator.fees.monthly-fee-reports');
   }
@@ -175,7 +175,7 @@ class OperatorMonthlyReportController extends BaseController
       if ($item->status == 'pending') {
         //Approve
         if ($this->editAccessEnabled) {
-          $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Approve</a>';
+          $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Approve</a><div class="dropdown-divider"></div>';
           $divider = '<div class="dropdown-divider"></div>';
 
 
@@ -188,7 +188,7 @@ class OperatorMonthlyReportController extends BaseController
         if ($this->editAccessEnabled) {
           $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayOperatorRreport"><i class="fa fa-star"></i>Pay</a>';
 
-          $dropDown .= '<div class="dropdown-divider"></div><a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="pending"  id="updateMonthlyReportStatus"><i class="fa fa-search-minus"></i>Pending</a>';
+          $dropDown .= '<div class="dropdown-divider"></div><a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="pending"  id="updateMonthlyReportStatus"><i class="fa fa-search-minus"></i>Pending</a><div class="dropdown-divider"></div>';
           $divider = '<div class="dropdown-divider"></div>';
         }
       } else if ($item->status == 'paid') {

@@ -32,7 +32,7 @@ class CalculateAgentFeeService
                 $billingStartDate = Carbon::parse($billingStartDate)->format('Y-m-d');
                 $billingEndDate = Carbon::parse($billingEndDate)->format('Y-m-d');
                 $agentId = $report->agent_id;
-                $commissions = AgentCommission::select(['id', 'agent_id', 'user_id', 'user_type', 'commissionable_id', 'purchase_amount', 'total_commission_amount', 'commission_date'])
+                $commissions = AgentCommission::select(['id', 'agent_id', 'user_id', 'user_type', 'commissionable_id', 'purchase_amount', 'total_commission_amount', 'commission_date', 'commission_amount'])
                     ->with([
 
                         'user' => function ($query) {
@@ -160,6 +160,7 @@ class CalculateAgentFeeService
         if ($result->isNotEmpty()) {
 
             $result = $result->groupBy('user_type');
+            //$feeDetails = $this->calculateFeeDetails($commissions);
             $feeDetails = $this->calculateFeeDetailsMany($commissions);
             foreach ($result as $userType => $rows) {
                 foreach ($rows as $index => $row) {
@@ -316,9 +317,10 @@ class CalculateAgentFeeService
     }
 
 
-    private function calculateFeeDetailsMany($reports, $commissionPercent = 5)
+    private function calculateFeeDetailsMany($reports)
     {
-        $result = $reports->groupBy('user_id')->map(function ($rows) use ($commissionPercent) {
+
+        $result = $reports->groupBy('user_id')->map(function ($rows) {
 
             $summary = [
                 'P'   => ['days' => 0, 'purchase' => 0, 'commission' => 0],
@@ -330,8 +332,9 @@ class CalculateAgentFeeService
             ];
 
             foreach ($rows as $row) {
-
-                // Get multiple items, otherwise use the single item
+                
+                $commissionPercent = $row->commission_amount;
+                //Get multiple items, otherwise use the single item
                 $items = collect($row->itemsMany ?? []);
 
                 if ($items->isEmpty() && $row->items) {
