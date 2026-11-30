@@ -3,7 +3,7 @@
     <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
         <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between">
             <div class="copyright-text text-center text-sm-left my-1">
-                <span>Copyright &copy; {{ date('Y') }} <strong>{{ config('app.name', 'Your Website') }}</strong>. All Rights Reserved.</span>
+                <span>Copyright &copy; {{ date('Y') }} <strong>E4U</strong>. All Rights Reserved.</span>
             </div>
         </div>
     </div>
