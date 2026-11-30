@@ -10,16 +10,13 @@
         }
     </style>
     <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-        <!--middle content end here-->
-
-        {{-- Page Heading --}}
         <div class="row">
             <div class="col-md-12 custom-heading-wrapper">
                 <h1 class="h1">Monthly Report - Agents</h1>
                 <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" aria-expanded="true"><b>Help?</b></span>
             </div>
             <div class="col-md-12">
-                <div class="card collapse" id="notes" style="">
+                <div class="card collapse" id="notes">
                     <div class="card-body">
                         <p class="notes"><b>Notes:</b> </p>
                         
@@ -48,11 +45,11 @@
                 </div>
             </div>
         </div>
-        {{-- end --}}
+      
         <div class="row">
             <div class="col-md-12">
 
-                <div class="table-responsive-xl">
+                <div class="table-responsive common-card">
                     <table class="table " id="commissionStatementTable">
                         <thead class="table-bg">
                             <tr>
@@ -74,7 +71,7 @@
                 </div>
             </div>
         </div>
-
+    </div>
         {{-- View Report --}}
         <div class="modal fade upload-modal" id="viewMonthlyReportModel" tabindex="-1" role="dialog"
             aria-labelledby="viewMonthlyReportModelLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
