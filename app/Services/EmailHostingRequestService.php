@@ -182,8 +182,27 @@ class EmailHostingRequestService
     }
 
     try {
+
+      $stateId = auth()->user()->current_state_id ? auth()->user()->current_state_id : auth()->user()->state_id;
+
+      $currentLocationId = "";
+      $locationPrefix = "";
+      if ($stateId) {
+        $stateName  = config("escorts.profile.states.$stateId.stateName");
+        $currentLocationId  = config("escorts.profile.statesName.$stateName");
+      }
+
+      $nextNumber = sprintf('%04d', EmailHostingRequest::max('id') + 1);
+
+      if (!empty($currentLocationId))
+        $locationPrefix = sprintf('%02d', $currentLocationId);
+
+      $orderId = auth()->user()->member_id . " " . date('dmY') . " " . $locationPrefix . " " . $nextNumber;
+
+
       $request = EmailHostingRequest::create([
         'user_id'              => auth()->user()->id ?? null,
+        'order_id'              => $orderId ?? null,
         'email'                 => $data['email'],
         'first_name'            => $data['first_name'],
         'last_name'             => $data['last_name'],
@@ -358,7 +377,7 @@ class EmailHostingRequestService
 
       // Send confirmation email
       $mailData = [
-        'ref'         => $request->id,
+        'ref'         => $request->ref_number,
         'member_id'   => $user->member_id,
         'member_name' => $user->name,
         'console'     => $metadata['console'] ?? 'EC',
@@ -376,7 +395,7 @@ class EmailHostingRequestService
       $this->sendEmailHostingMail($request, $mailData, $invoicePdf);
     });
   }
-  
+
 
   public function sendEmailHostingMail(object $emailHosting, array $mailData, $invoicePdf)
   {

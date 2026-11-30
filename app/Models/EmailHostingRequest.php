@@ -14,8 +14,10 @@ class EmailHostingRequest extends Model
   protected $fillable = [
     // User details
     'user_id',
+    'order_id',
     'created_by',
     'updated_by',
+    'ref_number',
 
     // Contact details
     'email',
@@ -86,6 +88,10 @@ class EmailHostingRequest extends Model
     public function createdBy()
     {
         return $this->belongsTo('App\Models\User', 'created_by');
+    }
+    public function user()
+    {
+        return $this->belongsTo('App\Models\User', 'user_id');
     }
 
     public function updatedBy()

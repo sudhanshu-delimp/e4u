@@ -13,6 +13,9 @@ class CreateEmailHostingRequestsTable extends Migration
 
       // User details
       $table->unsignedBigInteger('user_id')->nullable();
+      $table->string('order_id')->nullable();
+      $table->string('ref_number')->nullable();
+
       // $table->string('user_type')->nullable()
       //   ->comment('Requesting user type: escort, massage_center etc.');
       $table->unsignedBigInteger('created_by')->nullable();
@@ -69,7 +72,6 @@ class CreateEmailHostingRequestsTable extends Migration
       $table->text('comments')->nullable();
 
       // Indexes
-      $table->index('user_type');
       $table->index('status');
       $table->index('payment_status');
       $table->index('user_id');
