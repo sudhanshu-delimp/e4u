@@ -3762,6 +3762,7 @@ button.btn:focus {
     object-fit: cover;
     border-radius: var(--radius-full);
     background-color: var(--border-color);
+    margin: 0 auto;
 }
 .ec_listing_thumb img{
     width: 100%;
