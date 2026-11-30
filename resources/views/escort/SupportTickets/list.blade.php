@@ -49,7 +49,7 @@
      <div class="row">
         <div class="col-md-12 ">
             <div class="box-body table-responsive common-card">
-                <table class="table" id="supportTicketsTable">
+                <table class="table w-100" id="supportTicketsTable">
                     <thead id="table-sec" class="table-bg">
                         <tr>
                             <th>Ticket ID </th>
