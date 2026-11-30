@@ -42,7 +42,7 @@
 @endsection
 
 @section('content')
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
     <div class="row">
         <div class="col-md-12 custom-heading-wrapper">
             <h1 class="h1">Dashboard</h1>
@@ -75,8 +75,10 @@
     </div>
 
     <!-- DataTable -->
-    <div class="col-md-12 common-card">
-        <div class="table-responsive">
+
+    <div class="row">
+    <div class="col-md-12">
+        <div class="table-responsive common-card">
             <table id="myReportTable" class="table display nowrap num_table" width="100%">
                 <thead class="bg-first">
                     <tr>

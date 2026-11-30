@@ -24,7 +24,7 @@
 @stop
 
 @section('content')
-            <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5 change-pass-sec">
+            <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4 change-pass-sec">
                 <div class="row">
                     <div class="custom-heading-wrapper col-md-12">
                         <h1 class="h1">Change Password</h1>
@@ -213,17 +213,17 @@
 
                                             <div class="form-group">
                                                 <div class="radio-options">
-                                                    <div class="form-check m-0">
-                                                        <input class="form-check-input" name="is_text_notificaion_on"
-                                                            type="checkbox" id="Text_Us" value="1" checked
+                                                    <div class="custom-control custom-switch m-0">
+                                                        <input class="custom-control-input" name="is_text_notificaion_on"
+                                                            type="checkbox" id="Text_Us" value="1" 
                                                             @if ($user->account_setting && $user->account_setting->is_text_notificaion_on == '1') {{ 'checked' }} @endif>
-                                                        <label class="form-check-label" for="Text_Us">Text</label>
+                                                        <label class="custom-control-label" for="Text_Us">Text</label>
                                                     </div>
-                                                    <div class="form-check m-0">
-                                                        <input class="form-check-input" name="is_email_notificaion_on"
+                                                    <div class="custom-control custom-switch m-0">
+                                                        <input class="custom-control-input" name="is_email_notificaion_on"
                                                             type="checkbox" id="Email_Us" value="1"
                                                             @if ($user->account_setting && $user->account_setting->is_email_notificaion_on == '1') {{ 'checked' }} @endif>
-                                                        <label class="form-check-label" for="Email_Us">Email</label>
+                                                        <label class="custom-control-label" for="Email_Us">Email</label>
                                                     </div>
                                                 </div>
                                             </div>

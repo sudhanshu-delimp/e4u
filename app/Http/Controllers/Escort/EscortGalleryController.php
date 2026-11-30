@@ -32,7 +32,7 @@ use Intervention\Image\ImageManager;
 use Intervention\Image\Drivers\Gd\Driver as GdDriver;
 use Illuminate\Support\Facades\DB;
 use App\Models\MediaVerification;
-
+use Illuminate\Support\Facades\Artisan;
 use App\Models\EscortCovidReport;
 //use Illuminate\Http\Request;
 
@@ -58,8 +58,6 @@ class EscortGalleryController extends AppController
 
     public function photoGalleries()
     {
-        echo phpinfo();
-        die;
         $media = $this->media->with_Or_withoutPosition(auth()->user()->id, []);
         $path = $this->media;
         $verification = MediaVerification::where('user_id', auth()->id())->where('status' , '0')->first();
@@ -706,6 +704,7 @@ class EscortGalleryController extends AppController
                 'submited_by' => $user->id,
                 'user_type' => '1',
             ]);
+            Artisan::queue('profile:sync-status'); // update profile verification status
             EscortMedia::where('user_id', $user->id)
                 ->whereIn('varified', ['0', '2'])
                 ->whereNull('media_verification_id')
