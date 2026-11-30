@@ -359,7 +359,7 @@
 @include('escort.dashboard.partials.playmates-modal')
 @include('escort.dashboard.partials.duplicate-profile-modal')
 @include('escort.dashboard.partials.suspend-profile-modal')
-@include('listed-profile-gallery-modal')
+@include('escort.dashboard.partials.listed-profile-gallery-modal')
 @endsection
 @prepend('script')
 <script type="text/javascript" src="{{ asset('assets/plugins/select2/select2.min.js') }}"></script>

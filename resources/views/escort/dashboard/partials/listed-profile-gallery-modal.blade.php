@@ -22,8 +22,8 @@
                                  $media_status = getMediaVerificationDataBigIcon($media->varified ?? 0);
                                  $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
-                            <a href="{{ asset($media->path) }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                            <img src="{{ asset($media->path) }}" alt="thumbnail">
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                            <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                             <span>Click me!</span>
@@ -40,8 +40,9 @@
                                  $media = $escort->gallerymediaPositionDetail(2);
                                  $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
-                            <a href="{{ asset($media->path) }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ asset($media->path) }}" alt="thumbnail">
+                            {{$media}}
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                                 <span>Click me!</span>
@@ -57,8 +58,8 @@
                                  $media = $escort->gallerymediaPositionDetail(3);
                                  $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
-                            <a href="{{ asset($media->path) }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ asset($media->path) }}" alt="thumbnail">
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                                 <span>Click me!</span>
@@ -74,8 +75,8 @@
                                  $media = $escort->gallerymediaPositionDetail(4);
                                  $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
-                            <a href="{{ asset($media->path) }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ asset($media->path) }}" alt="thumbnail">
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                                 <span>Click me!</span>
@@ -91,8 +92,8 @@
                                  $media = $escort->gallerymediaPositionDetail(5);
                                  $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
-                            <a href="{{ asset($media->path) }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ asset($media->path) }}" alt="thumbnail">
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                                 <span>Click me!</span>
@@ -108,8 +109,8 @@
                                  $media = $escort->gallerymediaPositionDetail(6);
                                  $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
-                            <a href="{{ asset($media->path) }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ asset($media->path) }}" alt="thumbnail">
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                                 <span>Click me!</span>
@@ -125,8 +126,8 @@
                                  $media = $escort->gallerymediaPositionDetail(7);
                                  $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
-                            <a href="{{ asset($media->path) }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ asset($media->path) }}" alt="thumbnail">
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                                 <span>Click me!</span>
