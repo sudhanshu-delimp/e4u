@@ -208,6 +208,9 @@ class ChatController extends Controller
         $data = $rows->map(function ($r) use ($me, $users, $lastMessages, $unread, $myAgentIds, $blockedByMe, $blockedMe, $lastIds, $positions) {
             $otherId = (int) $r->user_one_id === $me->id ? (int) $r->user_two_id : (int) $r->user_one_id;
             $other   = $users->get($otherId);
+            if (! $other) {
+                return null; // the user was deleted, the final ->filter() drops this row
+            }
             $last    = $lastMessages->get($lastIds[$r->id] ?? 0);
 
             // Messages before a delete or "Clear chat" are hidden for me
