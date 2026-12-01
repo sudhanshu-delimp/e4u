@@ -138,6 +138,7 @@ class CommonController extends Controller
             $id = decrypt($request->id);
             $payment = PaymentHistory::findOrFail($id);
             $template = $request->action === 'transaction-summary' ? 'modal.payment.transaction-summary' : 'modal.payment.tax-invoice';
+           
             $html = view($template, compact('payment'))->render();
             return response()->json([
                 'status' => true,
