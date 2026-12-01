@@ -9,8 +9,8 @@
             <h1 class="h1">Profile Information</h1>
             <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"><b>Help?</b> </span>
         </div>
-        <div class="col-md-12 ">
-            <div class="card collapse  mb-4" id="notes">
+        <div class="col-md-12">
+            <div class="card collapse" id="notes">
                 <div class="card-body">
                     <h3 class="NotesHeader"><b>Notes:</b></h3>
                     <ol>
@@ -26,7 +26,7 @@
 
 
     <div class="row how-it-done">
-        <div class="col-md-12 mt-2 mb-5">
+        <div class="col-md-12">
             <div id="accordion" class="myacording-design">
 
                 <!-- About us -->

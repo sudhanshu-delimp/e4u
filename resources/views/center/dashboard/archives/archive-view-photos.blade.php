@@ -180,6 +180,7 @@
                 </div>
             </div>
         </div>
+        
         <div class="row">    
             
             <div class="col-md-12 mb-3 d-flex justify-content-end gap-10">
@@ -630,6 +631,7 @@
             </div>
 
         </div>
+    </div>
         <div class="modal delete" id="pesrmissionModal" tabindex="-1" role="dialog"
             aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
