@@ -42,8 +42,8 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-md-12 mb-4">
-                <div class="card collapse" id="notes" style="">
+            <div class="col-md-12">
+                <div class="card collapse" id="notes">
                     <div class="card-body">
                         <h3 class="NotesHeader"><b>Notes:</b></h3>
                         <ol>
@@ -61,7 +61,7 @@
         </div>
         <!-- Page Heading -->
         <div class="row">
-            <div class="col-md-12  mb-3">
+            <div class="col-md-12 mb-3">
                 <div class="common-card">
                     <div class="stats-card-grid">
                         <div class="stats-card">
@@ -155,7 +155,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-12 ">
+            <div class="col-md-12">
                 <div class="table-responsive common-card">
                     <table id="myNoteBoxReportListTable" class="table">
                         <thead class="bg-first">
