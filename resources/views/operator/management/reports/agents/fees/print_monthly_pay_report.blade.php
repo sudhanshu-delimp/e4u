@@ -119,7 +119,7 @@
             </tr>
         </table>
         <p style="font-size: 14px;">
-            The Fee for the month is authorised for payment into the Operator’s nominated Bank Account for the Agent.
+            The Fee for the month is authorised for payment into the Agent’s nominated Bank Account for the Agent.
         </p>
         <p style="margin-top: 25px;font-size: 14px;">
             Managing Director: <span style="display: inline-block; border-bottom: 1px solid #000; width: 200px;"></span>
