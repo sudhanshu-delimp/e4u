@@ -147,7 +147,7 @@ class EmailHostingRequestService
   public function createRequest(array $data): array
   {
     // Fetch monthly email hosting price
-    $monthlyFee = (float) FeesConciergeService::where('service_type', 'Email Account')->value('amount');
+    $monthlyFee = (float) FeesConciergeService::where('fee_type', 'email_account')->value('amount');
 
     if ($monthlyFee <= 0)
       return ['status' => false, 'message' => 'Email hosting price is not configured.'];
