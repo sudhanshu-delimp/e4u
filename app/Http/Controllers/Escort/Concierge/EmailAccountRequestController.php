@@ -86,7 +86,7 @@ class EmailAccountRequestController extends Controller
 
     try {
       $duration =   $request->duration;
-      $monthlyFee =  FeesConciergeService::where('service_type', 'Email Account')->value('amount');
+      $monthlyFee =  FeesConciergeService::where('fee_type', 'email_account')->value('amount');
       $totalSubscriptionCost = $monthlyFee * $duration;
       $gstAmount = getGSTAmount($monthlyFee);
       $totalFee = $monthlyFee + $gstAmount;
