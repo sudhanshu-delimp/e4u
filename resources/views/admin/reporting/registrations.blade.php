@@ -165,11 +165,6 @@
             </div>
         </div>
     </div>
-
-    <!--middle content end here-->
-    <!--right side bar start from here-->
-</div>
-<!--right side bar end-->
 </div>
 
 <div class="modal fade upload-modal" id="confirm-popup" tabindex="-1" role="dialog"
