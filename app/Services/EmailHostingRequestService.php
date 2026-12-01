@@ -365,8 +365,11 @@ class EmailHostingRequestService
 
       // Deduct wallet amount
       $walletUsedAmount = (float) ($metadata['wallet_amount'] ?? 0);
-      $wallet = Wallet::where('user_id',  $metadata['user_id'])->first();
-      $wallet->decrement('balance', $walletUsedAmount);
+
+      if ($walletUsedAmount > 0) {
+        $wallet = Wallet::where('user_id', $metadata['user_id'])->first();
+        $wallet->decrement('balance', $walletUsedAmount);
+      }
 
 
       // Create payment item
@@ -400,9 +403,23 @@ class EmailHostingRequestService
   public function sendEmailHostingMail(object $emailHosting, array $mailData, $invoicePdf)
   {
     try {
+      $agent = null;
 
+      if ($emailHosting->user->is_agent_assign == 1)
+        $agent = User::where('id', $emailHosting->user->assigned_agent_id)->first();
 
-      Mail::to($emailHosting->email)->send(new EmailHostingRequestMail($mailData, $invoicePdf));
+      if ($emailHosting->createdBy &&  $emailHosting->createdBy->email &&  $emailHosting->user_id != $emailHosting->createdBy->id) {
+
+        $agentMail = $emailHosting->createdBy->email;
+        Mail::to($agentMail)->cc($emailHosting->email)->send(new EmailHostingRequestMail($mailData, $invoicePdf));
+      } else {
+        $mail =  Mail::to($emailHosting->email);
+        if ($agent && !empty($agent) && !empty($agent->email))
+          $mail->cc($agent->email);
+
+        $mail->send(new EmailHostingRequestMail($mailData, $invoicePdf));
+      }
+
       $contactPreferences = $emailHosting->contact_preference;
       $preferredContactMethod = collect($contactPreferences)->map(fn($method) => ucfirst($method))->implode(' and ');
 
