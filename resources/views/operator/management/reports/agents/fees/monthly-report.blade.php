@@ -159,7 +159,7 @@
 
                         <p>
                             The Fee for the month is authorised for payment into the
-                            Operator’s nominated Bank Account for the Agent.
+                            Agent’s nominated Bank Account for the Agent.
                         </p>
 
                         <p style="margin-top: 25px;">

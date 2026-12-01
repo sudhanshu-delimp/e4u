@@ -314,7 +314,7 @@
             });
 
         /*** call monthly detail */
-       /*  $(document).on('click', '#getMontlyViewReportPage', function() {
+         $(document).on('click', '#getMontlyViewReportPage', function() {
             let id = $(this).data('id');
             var url = "{{ route('admin.operator.view.monthly.detail') }}";
             $('#viewMonthlyReportModel').modal('show');
@@ -338,7 +338,7 @@
                      alert("Error loading form");
                  }
              });
-        }); */
+        }); 
 
         /* $(document).on('click', '#openQueryModel', function() {
             $('#queryForm')[0].reset();
