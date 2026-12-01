@@ -56,15 +56,16 @@
                                 <ol>
                                     <li>
                                         Your Email service:
-                                        <ol type="a" style="padding-left: 20px;">
-                                            <li style="padding-left: 15px;">
-                                                will be established within 24 hours of this request;
+                                        <ol style="list-style: none; padding-left: 20px; margin-top: 5px;">
+                                            <li style="padding-left: 25px; text-indent: -25px;">
+                                                (a)&nbsp;&nbsp;will be established within 24 hours of this request;
                                             </li>
-                                            <li style="padding-left: 15px;">
-                                                will be active when you receive the notification; and
+                                            <li style="padding-left: 25px; text-indent: -25px;">
+                                                (b)&nbsp;&nbsp;will be active when you receive the notification; and
                                             </li>
-                                            <li style="padding-left: 15px;">
-                                                can be accessed through a browser or by installing the Email account on
+                                            <li style="padding-left: 25px; text-indent: -25px;">
+                                                (c)&nbsp;&nbsp;can be accessed through a browser or by installing the
+                                                Email account on
                                                 your device.
                                             </li>
                                         </ol>
