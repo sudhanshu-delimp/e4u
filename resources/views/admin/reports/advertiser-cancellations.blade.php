@@ -54,7 +54,7 @@
                </div>
             </div>
          </div>
-         <div class="table-responsive">
+         <div class="table-responsive common-card">
             <table class="table w-100" id="advertiserCancellationTable">
                <thead class="table-bg">
                   <tr>

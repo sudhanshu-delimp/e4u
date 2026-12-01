@@ -72,12 +72,7 @@
 </style>
 @stop
 @section('content')
-<!-- Content Wrapper -->
-<div id="content-wrapper" class="d-flex flex-column">
-   <!-- Main Content -->
-   <div id="content">
       <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-         <!--middle content-->
          <div class="row">
 
             <div class="custom-heading-wrapper col-md-12">
@@ -122,7 +117,6 @@
                   </div>
                </div>
             </div>
-            <!-- Accordian Start -->
             <div class="col-md-12">
                <div id="accordion" class="myacording-design mb-5">
 
@@ -429,26 +423,9 @@
 
                </div>
             </div>
-            <!-- Accordian End -->
-            <!--middle content end here-->
-         </div>
-         <!--right side bar end-->
-      </div>
-   </div>
-   <!-- End of Main Content -->
-   <!-- Footer -->
-   <footer class="sticky-footer bg-white">
-      <div class="container my-auto">
-         <div class="copyright text-center my-auto">
-            <span> </span>
          </div>
       </div>
-   </footer>
-   <!-- End of Footer -->
-   <!-- Scroll to Top Button-->
-   <a class="scroll-to-top rounded" href="#page-top">
-      <i class="fas fa-angle-up"></i>
-   </a>
+
    <div class="modal fade upload-modal" id="pricing-detail" tabindex="-1" role="dialog" aria-labelledby="CompetitorLabel" aria-hidden="true" style="display: none">
       <div class="modal-dialog modal-dialog-centered" role="document">
          <div class="modal-content basic-modal">

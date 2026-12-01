@@ -49,7 +49,7 @@
                 </div>
             </div>
             <div class="col-md-12">
-                <div class="table-responsive">
+                <div class="table-responsive common-card">
                     <table class="table w-100" id="transactionSummaryTable">
                         <thead class="table-bg">
                             <tr>
