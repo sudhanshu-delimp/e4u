@@ -97,7 +97,7 @@
 
             <div class="mb-2 d-flex align-items-center justify-content-between flex-wrap gap-10">
                <div class="total_listing">
-                  <div><span>Current Active : </span></div>
+                  <div><span>Current Active: </span></div>
                   <div><span class="current_active">fetching...</span></div>
                </div>
 
@@ -110,7 +110,7 @@
          </div>
          <div class="col-lg-12 ">
             <div class="table-responsive-xl common-card">
-               <table class="table mb-3" id="masseurs_list">
+               <table class="table mb-3 w-100" id="masseurs_list">
                   <thead class="table-bg">
                      <tr>
 

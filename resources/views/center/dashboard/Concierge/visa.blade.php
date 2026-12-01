@@ -20,14 +20,13 @@
 @endsection
 @section('content')
     <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-        <!--middle content start here-->
         <div class="row">
             <div class="custom-heading-wrapper col-lg-12">
                 <h1 class="h1">Visa & Education</h1>
                 <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"><b>Help?</b> </span>
             </div>
-            <div class="col-md-12 ">
-                <div class="card collapse  mb-4" id="notes">
+            <div class="col-md-12">
+                <div class="card collapse" id="notes">
                     <div class="card-body">
                         <h3 class="NotesHeader"><b>Notes:</b></h3>
                         <ol>
@@ -337,6 +336,7 @@
         <!--middle content end here-->
         
     </div>
+    
     <div class="modal fade upload-modal " id="visa_migration_request" data-backdrop="static" data-keyboard="false"
         role="dialog">
         <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">

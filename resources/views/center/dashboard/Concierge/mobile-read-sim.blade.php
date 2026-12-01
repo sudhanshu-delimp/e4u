@@ -12,8 +12,6 @@
 @endsection
 @section('content')
         <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-            <!--middle content start here-->
-
             <div class="row">
                 <div class="custom-heading-wrapper col-lg-12">
                     <h1 class="h1">Mobile SIM</h1>
@@ -21,7 +19,7 @@
                         aria-expanded="true">Help?</span>
                 </div>
                 <div class="col-md-12">
-                    <div class="card collapse" id="notes" style="">
+                    <div class="card collapse" id="notes">
                         <div class="card-body">
                             <h3 class="NotesHeader"><b>Notes:</b></h3>
                             <ol>
@@ -251,9 +249,6 @@
                 </div>
             </div>
         </div>
-
-      
-
         <div class="modal fade upload-modal" id="new-ban" style="backdrop-filter: brightness(0.5);" tabindex="-1"
             role="dialog" aria-labelledby="new-ban" aria-hidden="true" data-backdrop="static">
             <div class="modal-dialog modal-dialog-centered" role="document">

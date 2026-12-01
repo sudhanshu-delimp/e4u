@@ -98,116 +98,114 @@
 @endsection
 @section('content')
 
-        <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-            <!--middle content-->
-            <div class="row">
-                <div class="custom-heading-wrapper col-md-12">
-                    <h1 class="h1">New Profile</h1>
-                    <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" aria-expanded="true"><b>Help?</b></span>
-                </div>
-                <div class="col-md-12">
-                    <div class="card collapse" id="notes" style="">
-                        <div class="card-body">
-                           <h3 class="NotesHeader"><b>Notes:</b></h3>
-                            
-                            <ol>
-                                <li>Use this feature to create a new Profile. You can create as many Profiles as you want but only List one at a time.</li>
-                                <li>This page will auto load with your data saved in Our Information. You can edit any of the pre-loaded data. Where data is edited, you will be asked if you want to save the changes to your Our Information data. If you don't, Our Information will remain unchanged, and the edited data will be saved to the new Profile.</li>
-                                <li>When creating your new Profile, we recommend you adopt a protocol that will help you identify the Profile, especially if you have other Centres.</li>
-                                <li>Media Verification status is an automatic process. You can upload any media and attach it to a Profile. Uploaded photos will automatically by assigned the Verification status 'Pending'. You have 48 hours to upload your Verification Image, otherwise the status will automatically change to 'Unverified'. When Media is Verified by E4U, all Media uploaded and which is Pending or Unverified, will be updated to 'Verified', including any photos displayed in a Listed Profile.  Media for Masseurs is actioned independently of the Centre's Media.</li>
-                                <li>We recommend your Media are photos of the business, like your reception, shop front and shower area for example.  Your Media for Masseurs should be verifiable for the Masseur.</li>
-                            </ol>
-                        </div>
-                    </div>
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+    <div class="row">
+        <div class="custom-heading-wrapper col-md-12">
+            <h1 class="h1">New Profile</h1>
+            <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" aria-expanded="true"><b>Help?</b></span>
+        </div>
+        <div class="col-md-12">
+            <div class="card collapse" id="notes">
+                <div class="card-body">
+                    <h3 class="NotesHeader"><b>Notes:</b></h3>                            
+                    <ol>
+                        <li>Use this feature to create a new Profile. You can create as many Profiles as you want but only List one at a time.</li>
+                        <li>This page will auto load with your data saved in Our Information. You can edit any of the pre-loaded data. Where data is edited, you will be asked if you want to save the changes to your Our Information data. If you don't, Our Information will remain unchanged, and the edited data will be saved to the new Profile.</li>
+                        <li>When creating your new Profile, we recommend you adopt a protocol that will help you identify the Profile, especially if you have other Centres.</li>
+                        <li>Media Verification status is an automatic process. You can upload any media and attach it to a Profile. Uploaded photos will automatically by assigned the Verification status 'Pending'. You have 48 hours to upload your Verification Image, otherwise the status will automatically change to 'Unverified'. When Media is Verified by E4U, all Media uploaded and which is Pending or Unverified, will be updated to 'Verified', including any photos displayed in a Listed Profile.  Media for Masseurs is actioned independently of the Centre's Media.</li>
+                        <li>We recommend your Media are photos of the business, like your reception, shop front and shower area for example.  Your Media for Masseurs should be verifiable for the Masseur.</li>
+                    </ol>
                 </div>
             </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
             <div class="row">
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <div class="form_process">
-                                <div class="steps_to_filled_from">Step 1</div>
-                                <p>About us</p>
-                            </div>
-                        </div>
-                        <div class="col-lg-3">
-                            <div class="form_process">
-                                <div class="steps_to_filled_from">Step 2</div>
-                                <p>Services &amp; Rates</p>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-3">
-                            <div class="form_process">
-                                <div class="steps_to_filled_from">Step 3</div>
-                                <p>Open times</p>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-3">
-                            <div class="form_process">
-                                <div class="steps_to_filled_from">Step 4</div>
-                                <p>Masseurs</p>
-                            </div>
-                        </div>
-                        {{-- <div class="col-lg-3">
-                         <div class="form_process">
-                            <div class="steps_to_filled_from">Step 5</div>
-                            <p>Check fee summary and pay</p>
-                         </div>
-                      </div> --}}
-                        <div class="col-lg-1">
-                            <p id="percent" style="font-size: 48px;font-weight: 700;">25%</p>
-                        </div>
-                    </div>
-                    <div class="manage_process_bar_padding">
-                        <div class="progress define_process_bar_width">
-                            <div class="progress-bar define_process_bar_color" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
-                            </div>
-                        </div>
+                <div class="col-lg-2">
+                    <div class="form_process">
+                        <div class="steps_to_filled_from">Step 1</div>
+                        <p>About us</p>
                     </div>
                 </div>
+                <div class="col-lg-3">
+                    <div class="form_process">
+                        <div class="steps_to_filled_from">Step 2</div>
+                        <p>Services &amp; Rates</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3">
+                    <div class="form_process">
+                        <div class="steps_to_filled_from">Step 3</div>
+                        <p>Open times</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3">
+                    <div class="form_process">
+                        <div class="steps_to_filled_from">Step 4</div>
+                        <p>Masseurs</p>
+                    </div>
+                </div>
+                {{-- <div class="col-lg-3">
+                    <div class="form_process">
+                    <div class="steps_to_filled_from">Step 5</div>
+                    <p>Check fee summary and pay</p>
+                    </div>
+                </div> --}}
+                <div class="col-lg-1">
+                    <p id="percent" style="font-size: 48px;font-weight: 700;">25%</p>
+                </div>
             </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    <!-- Begin Page Content -->
-                    <div class="row">
-                        <div class="col-md-12 remove_padding_in_ph" id="tabs">
-                            <ul class="dk-tab nav gap_between_btns mb-3" id="myTab" role="tablist">
-                                <li class="nav-item m-0">
-                                    <a class="nav-link active" id="home-tab" data-toggle="tab" href="#aboutme" role="tab" aria-controls="home" aria-selected="true">About us</a>
-                                </li>
-                                <li class="nav-item m-0">
-                                    <a class="nav-link" id="profile-tab" data-toggle="tab" href="#services" role="tab" aria-controls="profile" aria-selected="false">Services &amp; Rates</a>
-                                </li>
-                                <li class="nav-item m-0">
-                                    <a class="nav-link" id="contact-tab" data-toggle="tab" href="#available" role="tab" aria-controls="contact" aria-selected="false">Open Times</a>
-                                </li>
-                                <li class="nav-item m-0 masseurs_tab">
-                                    <a class="nav-link" id="massuers-tab" data-toggle="tab" href="#massuers" role="tab" aria-controls="massuers" aria-selected="false">Masseurs</a>
-                                </li>
-                                {{-- <li class="nav-item m-0">
-                                   <a class="nav-link" id="pricing-tab" data-toggle="tab" href="#pricing" role="tab" aria-controls="contact" aria-selected="false">Check fee summary and pay</a>
-                                </li> --}}
-
-
-                            </ul>
-                            <form id="my_massage_profile" action="{{ route('center.create-profile')}}" method="post" enctype="multipart/form-data">
-                                @csrf
-                                <div class="tab-content custom-tab-bg-mc" id="myTabContent">
-
-                                    @include('center.dashboard.profile.create.aboutme-dash-tab')
-                                    @include('center.dashboard.profile.create.services-dash-tab')
-                                    @include('center.dashboard.profile.create.available-dash-tab')
-                                    @include('center.dashboard.profile.create.massuers-dash-tab')
-
-                                </div>
-                            </form>
-                        </div>
+            <div class="manage_process_bar_padding">
+                <div class="progress define_process_bar_width">
+                    <div class="progress-bar define_process_bar_color" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
                     </div>
                 </div>
             </div>
         </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <!-- Begin Page Content -->
+            <div class="row">
+                <div class="col-md-12 remove_padding_in_ph" id="tabs">
+                    <ul class="dk-tab nav gap_between_btns mb-3" id="myTab" role="tablist">
+                        <li class="nav-item m-0">
+                            <a class="nav-link active" id="home-tab" data-toggle="tab" href="#aboutme" role="tab" aria-controls="home" aria-selected="true">About us</a>
+                        </li>
+                        <li class="nav-item m-0">
+                            <a class="nav-link" id="profile-tab" data-toggle="tab" href="#services" role="tab" aria-controls="profile" aria-selected="false">Services &amp; Rates</a>
+                        </li>
+                        <li class="nav-item m-0">
+                            <a class="nav-link" id="contact-tab" data-toggle="tab" href="#available" role="tab" aria-controls="contact" aria-selected="false">Open Times</a>
+                        </li>
+                        <li class="nav-item m-0 masseurs_tab">
+                            <a class="nav-link" id="massuers-tab" data-toggle="tab" href="#massuers" role="tab" aria-controls="massuers" aria-selected="false">Masseurs</a>
+                        </li>
+                        {{-- <li class="nav-item m-0">
+                            <a class="nav-link" id="pricing-tab" data-toggle="tab" href="#pricing" role="tab" aria-controls="contact" aria-selected="false">Check fee summary and pay</a>
+                        </li> --}}
+
+
+                    </ul>
+                    <form id="my_massage_profile" action="{{ route('center.create-profile')}}" method="post" enctype="multipart/form-data">
+                        @csrf
+                        <div class="tab-content custom-tab-bg-mc" id="myTabContent">
+
+                            @include('center.dashboard.profile.create.aboutme-dash-tab')
+                            @include('center.dashboard.profile.create.services-dash-tab')
+                            @include('center.dashboard.profile.create.available-dash-tab')
+                            @include('center.dashboard.profile.create.massuers-dash-tab')
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 
@@ -289,7 +287,6 @@
     </div>
 </div>
 
-
 <div class="modal fade upload-modal create_messure" id="create_messure" style="display: none">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
@@ -336,16 +333,6 @@
 @endif
 @endsection
 @push('script')
-<!-- <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-<script type="text/javascript" src="{{ asset('assets/plugins/parsley/src/extra/validator/comparison.js') }}"></script>
-<script type="text/javascript" src="{{ asset('assets/plugins/parsley/parsley.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('assets/plugins/select2/select2.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('assets/plugins/toast-plugin/jquery.toast.min.js') }}"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>  
-
-<script type="text/javascript" charset="utf8" src="{{ asset('assets/plugins/datatables/jquery.dataTables.min.js') }}"></script> -->
-
-
 <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
 <script src="{{ asset('assets/dashboard/vendor/ckeditor/ckeditor.js') }}"></script>
 

@@ -24,6 +24,7 @@
                 @endif
                 
                 @yield('content')
+                @include('partials.common.db_footer')
 
             </div>
             <div class="modal upload-modal fade" id="my_account_modal" style="display: none">
