@@ -114,12 +114,12 @@ class ChatEligibility
             return true;
         }
 
-        // Operator <-> Agent: the Agent must belong to that Operator (users.operator_id)
+                // Operator <-> Agent: the Agent must be in the Operator's country
         if ($this->isOperatorAgentPair($a, $b)) {
             $agent    = $this->isAgent($a) ? $a : $b;
             $operator = $this->isAgent($a) ? $b : $a;
 
-            return (int) $agent->operator_id === (int) $operator->id;
+            return $this->sameCountry($operator, $agent);
         }
 
         // The Agent Console builds "My Escorts" from this table
@@ -129,16 +129,42 @@ class ChatEligibility
             ->exists();
     }
 
+    protected function sameCountry(User $operator, User $agent): bool
+{
+    $country = (int) $operator->country_id;
+
+    if ($country === 0 || ! (int) $agent->state_id) {
+        return false;
+    }
+
+    return DB::table('states')
+        ->where('id', (int) $agent->state_id)
+        ->where('country_id', $country)
+        ->exists();
+}
+
+public function stateIdsOfCountry(int $countryId): array
+{
+    if ($countryId === 0) {
+        return [];
+    }
+
+    return DB::table('states')
+        ->where('country_id', $countryId)
+        ->pluck('id')
+        ->map(fn ($id) => (int) $id)
+        ->all();
+}
 
     /**
      * Is this an Operator <-> Agent pair?
      */
     protected function isOperatorAgentPair(User $a, User $b): bool
     {
-        $operator = (int) config('chat.types.operator');
+        $types = config('chat.operator_types', [7]);
 
-        return ((int) $a->type === $operator && $this->isAgent($b))
-            || ((int) $b->type === $operator && $this->isAgent($a));
+        return (in_array((int) $a->type, $types, true) && $this->isAgent($b))
+            || (in_array((int) $b->type, $types, true) && $this->isAgent($a));
     }
 
     /**

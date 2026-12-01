@@ -5,7 +5,9 @@
 // 6=staff, 7=operator, 8=shareholder, 9=operator-staff, 10=supplier
 
 return [
-
+    
+    // Types that act as an Operator in the chat
+    'operator_types' => [7, 9],
     'types' => [
         'viewer'         => 0,
         'admin'          => 1,
@@ -13,9 +15,9 @@ return [
         'massage_center' => 4,
         'agent'          => 5,
         'operator'       => 7,
+        'operator_staff' => 9,
     ],
-     'reactions' => ['👍', '❤️', '😂', '😮', '😢', '🙏'],
-
+    'reactions' => ['👍', '❤️', '😂', '😮', '😢', '🙏'],
     'socket' => [
         'url'        => env('CHAT_SOCKET_URL', 'https://127.0.0.1:6002'),
         'public_url' => env('CHAT_SOCKET_PUBLIC_URL', 'https://127.0.0.1:6002'),
@@ -30,9 +32,10 @@ return [
     'rules' => [
         3 => [0, 5],    // escort         -> viewer, agent
         0 => [3, 4],    // viewer         -> escort, massage centre
-        5 => [3, 4],    // agent          -> escort, massage centre
         4 => [0, 5],    // massage centre -> viewer, agent
-        7 => [5],       // operator       -> agent
+        7 => [5],
+        9 => [5],
+        5 => [3, 4, 7, 9],
     ],
 
     // Label shown as "Type:" in the chat header
@@ -43,6 +46,7 @@ return [
         4 => 'Massage Centre',
         5 => 'Agent',
         7 => 'Operator',
+        9 => 'Operator Staff'
     ],
     'admin_targets' => [0, 1, 2, 3, 4, 5, 6, 7],
 

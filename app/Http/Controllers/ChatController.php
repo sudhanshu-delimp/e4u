@@ -252,12 +252,18 @@ class ChatController extends Controller
         // "australia" = any Australian state
         $isAustralian = fn($id) => in_array((int) $id, $australiaIds, true);
 
-                $adminTypes = config('chat.admin_types', []);
+        $adminTypes = config('chat.admin_types', []);
         $meIsAdmin  = in_array((int) $me->type, $adminTypes, true);
+        $meIsOperator = in_array((int) $me->type, config('chat.operator_types', []), true);
 
-        $data = $data->filter(function ($item) use ($location, $myLocation, $australiaIds, $meIsAdmin, $adminTypes) {
-            // The appointed Agent and E4U staff are listed under both radios, and staff see everyone
-            if ($item['is_appointed'] || $meIsAdmin || in_array($item['user']['type'], $adminTypes, true)) {
+        $data = $data->filter(function ($item) use ($location, $myLocation, $australiaIds, $meIsAdmin, $meIsOperator, $adminTypes) {
+            if (
+                $item['is_appointed']
+                || $meIsAdmin
+                || $meIsOperator
+                || in_array($item['user']['type'], $adminTypes, true)
+                || in_array((int) $item['user']['type'], config('chat.operator_types', []), true)
+            ) {
                 return true;
             }
 
@@ -313,10 +319,16 @@ class ChatController extends Controller
         $type = (int) $me->type;
 
         if ($type === (int) config('chat.types.agent')) {
-            // An Agent only sees advertisers who appointed them
-            $query->where('enabled', 1)->where(function ($q) use ($me) {
+            $agentCountry  = (int) DB::table('states')->where('id', (int) $me->state_id)->value('country_id');
+            $operatorTypes = array_map('strval', config('chat.operator_types', [7]));
+
+            // An Agent sees advertisers who appointed them, and the Operators of their country
+            $query->where('enabled', 1)->where(function ($q) use ($me, $agentCountry, $operatorTypes) {
                 $q->where('assigned_agent_id', $me->id)
-                    ->orWhereIn('id', DB::table('agent_escorts')->where('agent_id', $me->id)->pluck('escort_id'));
+                    ->orWhereIn('id', DB::table('agent_escorts')->where('agent_id', $me->id)->pluck('escort_id'))
+                    ->orWhere(function ($o) use ($agentCountry, $operatorTypes) {
+                        $o->whereIn('type', $operatorTypes)->where('country_id', $agentCountry);
+                    });
             });
         } elseif (in_array($type, [(int) config('chat.types.escort'), (int) config('chat.types.massage_center')], true)) {
             // An escort or massage centre sees viewers who have them in their Legbox, and their own Agent
@@ -331,6 +343,10 @@ class ChatController extends Controller
             });
         } elseif ($type === (int) config('chat.types.viewer')) {
             $query->whereIn('id', $this->eligibility->advertiserIdsIn($me));
+        } elseif (in_array($type, config('chat.operator_types', []), true)) {
+            // An Operator only sees Agents in their own country
+            // $query->where('enabled', 1)->where('country_id', (int) $me->country_id);
+            $query->where('enabled', 1)->whereIn('state_id', $this->eligibility->stateIdsOfCountry((int) $me->country_id));
         }
 
 
@@ -1125,6 +1141,7 @@ class ChatController extends Controller
      */
     private function appointedAgentIds(User $user): array
     {
+
         if (in_array((int) $user->type, array_merge([(int) config('chat.types.agent')], config('chat.admin_types', [])), true)) {
             return [];
         }
@@ -1146,7 +1163,7 @@ class ChatController extends Controller
     private function ensureAgentChats(User $me): void
     {
         foreach ($this->appointedAgentIds($me) as $agentId) {
-            $agent = User::query()->find($agentId, ['id', 'type', 'assigned_agent_id']);
+            $agent = User::query()->find($agentId, ['id', 'type', 'assigned_agent_id', 'state_id']);
 
             if (! $agent || ! $this->eligibility->canStart($me, $agent)['ok']) {
                 continue;
