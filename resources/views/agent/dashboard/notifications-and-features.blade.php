@@ -26,22 +26,14 @@
 @stop
 @section('content')
 <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-
-
-
     <div class="row">
-
-
-
         <div class="custom-heading-wrapper col-md-12">
             <h1 class="h1">Notifications & Features</h1>
             <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"
                 aria-expanded="true"><b>Help?</b></span>
         </div>
-
-
         <div class="col-md-12">
-            <div class="card collapse" id="notes" style="">
+            <div class="card collapse" id="notes">
                 <div class="card-body">
                     <h3 class="NotesHeader"><b>Notes:</b></h3>
                     <ol>
@@ -55,8 +47,8 @@
                 </div>
             </div>
         </div>
-
-
+    </div>
+    <div class="row">
         <div class="col-md-12 commanAlert"></div>
 
         <div class="col-md-12" id="profile_and_tour_options">
@@ -368,6 +360,7 @@
                         </div>
                     </div>
                     @csrf
+                </div>
             </form>
         </div>
     </div>
@@ -390,16 +383,16 @@
                 <div id="upload-demo" class="center-block">
                     {{-- <div class="cr-boundary" aria-dropeffect="none">
                         <img src="{{ asset('assets/app/img/service-provider/Frame-408.png')}}" alt="" class="img-rounded" >
+                    </div>
+                    <div class="cr-slider-wrap"><input class="cr-slider" type="range" step="0.0001" aria-label="zoom" min="0.0000" max="1.5000" aria-valuenow="0.0913"></div> --}}
                 </div>
-                <div class="cr-slider-wrap"><input class="cr-slider" type="range" step="0.0001" aria-label="zoom" min="0.0000" max="1.5000" aria-valuenow="0.0913"></div> --}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn main_bg_color site_btn_primary" data-dismiss="modal">Close</button>
+                <button type="button" id="cropImageBtn" class="btn main_bg_color site_btn_primary">Crop</button>
             </div>
         </div>
-        <div class="modal-footer">
-            <button type="button" class="btn main_bg_color site_btn_primary" data-dismiss="modal">Close</button>
-            <button type="button" id="cropImageBtn" class="btn main_bg_color site_btn_primary">Crop</button>
-        </div>
     </div>
-</div>
 </div>
 @endsection
 @push('script')

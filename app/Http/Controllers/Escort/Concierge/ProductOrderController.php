@@ -294,7 +294,7 @@ class ProductOrderController extends Controller
           [
             'user_id' => $this->account->id,
             'completed_by' => $request->isImpersonated ? $request->impersonatedId : $this->account->id,
-            'ref_no'          => now()->format('Ymd') . rand(100, 999),
+            'ref_no'          => generateReferenceNo(PaymentHistory::class),
             'amount'          => $calculatedSubtotal,
             'gst_amount' => $gst_amount,
             'paid_amount' => $paidAmount,

@@ -804,14 +804,16 @@
                     name: 'thumbnail',
                     searchable: false,
                     orderable: false,
-                    defaultContent: 'NA'
+                    defaultContent: 'NA',
+                    class: 'text-center'
                 },
                 {
                     data: 'statusBtn',
                     name: 'statusBtn',
                     searchable: false,
                     orderable: false,
-                    defaultContent: 'NA'
+                    defaultContent: 'NA',
+                    class: 'text-center'
                 },
                 {
                     data: 'action',

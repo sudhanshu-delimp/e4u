@@ -61,7 +61,7 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-lg-12 ">
+        <div class="col-lg-12">
             <div class="row my-3">
                 <div class="col-lg-12 d-flex justify-content-between" style="gap: 20px;">
                     <a class="nav-link collapse-item btn-switch" href="{{ route('admin.escort-listings') }}">
@@ -116,9 +116,8 @@
                 </table>
             </div>
         </div>
-
     </div>
-
+</div>
 
     <div class="modal fade upload-modal bd-example-modal-lg" id="view-listing" tabindex="-1" role="dialog"
         aria-labelledby="emailReportLabel" aria-hidden="true">

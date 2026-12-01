@@ -248,6 +248,7 @@
                                  <th>Business No</th>
                                  <th>Mobile</th>
                                  <th>Created Date</th>
+                                 <th>Thumbnail</th>
                                  <th>Status</th>
                                  <th class="text-center">Action</th>
                               </tr>
@@ -406,6 +407,18 @@
 <script type="text/javascript" charset="utf8" src="{{ asset('assets/plugins/datatables/jquery.dataTables.min.js') }}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
 <script>
+   
+    function initializeThumbnailTooltip() {
+        addTooltip(
+            '.ec_listing_thumb',
+            'Click to enlarge',
+            'top',
+            'center'
+        );
+    }
+    $('#massage_list').on('draw.dt', function() {
+        initializeThumbnailTooltip();
+    });
    let expanded = false;
    var is_load_first = 1;
    var plandata = {};
@@ -430,6 +443,10 @@
 
 <script>
    var table = $("#massage_list").DataTable({
+      "language": {
+                "zeroRecords": "There is no record of the search criteria you entered.",
+                searchPlaceholder: "Search by ID or Profile Name"
+            },
       info: true,
       paging: true,
       lengthChange: true,
@@ -530,11 +547,20 @@
             defaultContent: 'NA'
          },
          {
+            data: 'thumbnail',
+            name: 'thumbnail',
+            searchable: true,
+            orderable: true,
+            defaultContent: 'NA',
+            class: 'text-center'
+         },
+         {
             data: 'status',
             name: 'status',
             searchable: false,
             orderable: true,
-            defaultContent: 'NA'
+            defaultContent: 'NA',
+            class: 'text-center'
          },
          {
             data: 'action',

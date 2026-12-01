@@ -22,158 +22,147 @@ $addAccessEnabled = isset($addAccess['yesNo']) && $addAccess['yesNo'] == 'yes';
 $editAccess = staffPageAccessPermission($securityLevel, 'edit');
 $editAccessEnabled = isset($editAccess['yesNo']) && $editAccess['yesNo'] == 'yes';
 @endphp
-<div id="wrapper">
-    <div id="content-wrapper" class="d-flex flex-column">
-        <div id="content">
-
-            <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-                <div class="row">
-                    <div class="custom-heading-wrapper col-md-12">
-                        <h1 class="h1">SIM Management</h1>
-                        <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"><b>Help?</b> </span>
-                    </div>
-                    <div class="col-md-12 mb-5 ">
-                        <div class="card collapse" id="notes">
-                            <div class="card-body">
-                                <h3 class="NotesHeader"><b>Notes:</b> </h3>
-                                <ol class="level-1">
-                                    <li>Add new SIMs to the database.</li>
-                                    <li>Suspend or renew the term of an Advertiser’s SIM.</li>
-                                    <li>When actioning a SIM, attend to the following:
-                                        <ol class="level-2">
-                                            <li>For a New service:
-                                                <ol class="level-3">
-                                                    <li>acquire the Mobile number from the service provider and update
-                                                        the
-                                                        record.</li>
-                                                    <li>complete the transaction by debiting the Advertiser’s Card.</li>
-                                                    <li>dispatch the SIM via Australia Post, and update the record with
-                                                        the
-                                                        tracking number (Operations Console - Admin).</li>
-                                                </ol>
-                                            </li>
-                                            <li class="highlight">When Suspending or Renewing a service update the
-                                                online portal with the
-                                                service provider (Telco).</li>
-                                            <li class="highlight">When replacing a SIM, follow (a) above.</li>
-                                        </ol>
-                                    </li>
-                                </ol>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row my-3">
-                    <div class="col-sm-12">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div class="d-flex justify-content-end gap-20">
-                                <div class="total_listing">
-                                    <div><span>Available SIMs : </span></div>
-                                    <div><span>5</span></div>
-                                </div>
-                                <div class="total_listing">
-                                    <div><span>Active SIMs : </span></div>
-                                    <div><span>2</span></div>
-                                </div>
-                            </div>
-
-                            <div class="d-flex justify-content-end mt-3">
-                                @if ($addAccessEnabled)
-                                <button type="button" class="btn-common mr-0" data-toggle="modal"
-                                    data-target="#createNotification">Add New Record</button>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="table-responsive-xl">
-                            <table class="table w-100" id="EmailManageTable">
-                                <thead class="table-bg">
-                                    <tr>
-                                        <th>Carrier
-                                        </th>
-                                        <th>USIM</th>
-                                        <th>
-                                            Number
-                                        </th>
-                                        <th>Activation
-                                            Date</th>
-                                        <th>Member ID</th>
-                                        <th>Term</th>
-                                        <th>Status</th>
-                                        <th class="text-center">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="table-content">
-                                    <tr class="row-color">
-                                        <td class="theme-color">Optus</td>
-                                        <td class="theme-color">57 23406 36429 2</td>
-                                        <td class="theme-color">-</td>
-                                        <td class="theme-color">-</td>
-                                        <td class="theme-color">-</td>
-                                        <td class="theme-color">-</td>
-                                        <td class="theme-color"><span
-                                                class="custom_badge badge_available">Available</span></td>
-                                        <td class="theme-color">
-                                            @if ($editAccessEnabled)
-                                            <div class="dropdown no-arrow text-center">
-                                                <a class="dropdown-toggle" href="#" role="button"
-                                                    id="dropdownMenuLink" data-toggle="dropdown"
-                                                    aria-haspopup="true" aria-expanded="false">
-                                                    <i
-                                                        class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
-                                                </a>
-                                                <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in"
-                                                    aria-labelledby="dropdownMenuLink" style="">
-                                                    <a class="dropdown-item d-flex align-items-center justify-content-start gap-10"
-                                                        href="javascript:void(0);" data-toggle="modal"
-                                                        data-target="#confirmModal"> <i
-                                                            class="fa fa-fw fa-check"></i> Activate </a>
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item d-flex align-items-center justify-content-start gap-10"
-                                                        href="javascript:void(0);" data-toggle="modal"
-                                                        data-target="#confirmModal"> <i
-                                                            class="fa fa-fw fa-times"></i> Deactivate</a>
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item d-flex align-items-center justify-content-start gap-10"
-                                                        href="javascript:void(0);" data-toggle="modal"
-                                                        data-target="#editSIMModal"> <i class="fa fa-fw fa-pen"></i>
-                                                        Edit</a>
-                                                    <div class="dropdown-divider"></div>
-
-                                                    <a class="dropdown-item d-flex align-items-center justify-content-start gap-10"
-                                                        href="javascript:void(0);" data-target="#renewSIMModal"
-                                                        data-toggle="modal"> <i class="fa fa-sync-alt"></i>
-                                                        Renew</a>
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item d-flex align-items-center justify-content-start gap-10"
-                                                        href="javascript:void(0);" data-toggle="modal"
-                                                        data-target="#confirmModal"> <i class="fa fa-fw fa-ban"></i>
-                                                        Suspend</a>
-
-
-
-                                                </div>
-                                            </div>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-
-                        </div>
-                    </div>
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+    <div class="row">
+        <div class="custom-heading-wrapper col-md-12">
+            <h1 class="h1">SIM Management</h1>
+            <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"><b>Help?</b> </span>
+        </div>
+        <div class="col-md-12">
+            <div class="card collapse" id="notes">
+                <div class="card-body">
+                    <h3 class="NotesHeader"><b>Notes:</b> </h3>
+                    <ol class="level-1">
+                        <li>Add new SIMs to the database.</li>
+                        <li>Suspend or renew the term of an Advertiser’s SIM.</li>
+                        <li>When actioning a SIM, attend to the following:
+                            <ol class="level-2">
+                                <li>For a New service:
+                                    <ol class="level-3">
+                                        <li>acquire the Mobile number from the service provider and update
+                                            the
+                                            record.</li>
+                                        <li>complete the transaction by debiting the Advertiser’s Card.</li>
+                                        <li>dispatch the SIM via Australia Post, and update the record with
+                                            the
+                                            tracking number (Operations Console - Admin).</li>
+                                    </ol>
+                                </li>
+                                <li class="highlight">When Suspending or Renewing a service update the
+                                    online portal with the
+                                    service provider (Telco).</li>
+                                <li class="highlight">When replacing a SIM, follow (a) above.</li>
+                            </ol>
+                        </li>
+                    </ol>
                 </div>
             </div>
-
-            <!--right side bar end-->
         </div>
     </div>
-    <!-- End of Main Content -->
+    <div class="row my-3">
+        <div class="col-sm-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex justify-content-end gap-20">
+                    <div class="total_listing">
+                        <div><span>Available SIMs : </span></div>
+                        <div><span>5</span></div>
+                    </div>
+                    <div class="total_listing">
+                        <div><span>Active SIMs : </span></div>
+                        <div><span>2</span></div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-3">
+                    @if ($addAccessEnabled)
+                    <button type="button" class="btn-common mr-0" data-toggle="modal"
+                        data-target="#createNotification">Add New Record</button>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive common-card">
+                <table class="table w-100" id="EmailManageTable">
+                    <thead class="table-bg">
+                        <tr>
+                            <th>Carrier
+                            </th>
+                            <th>USIM</th>
+                            <th>
+                                Number
+                            </th>
+                            <th>Activation
+                                Date</th>
+                            <th>Member ID</th>
+                            <th>Term</th>
+                            <th>Status</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table-content">
+                        <tr class="row-color">
+                            <td class="theme-color">Optus</td>
+                            <td class="theme-color">57 23406 36429 2</td>
+                            <td class="theme-color">-</td>
+                            <td class="theme-color">-</td>
+                            <td class="theme-color">-</td>
+                            <td class="theme-color">-</td>
+                            <td class="theme-color"><span
+                                    class="custom_badge badge_available">Available</span></td>
+                            <td class="theme-color">
+                                @if ($editAccessEnabled)
+                                <div class="dropdown no-arrow text-center">
+                                    <a class="dropdown-toggle" href="#" role="button"
+                                        id="dropdownMenuLink" data-toggle="dropdown"
+                                        aria-haspopup="true" aria-expanded="false">
+                                        <i
+                                            class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                    </a>
+                                    <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in"
+                                        aria-labelledby="dropdownMenuLink" style="">
+                                        <a class="dropdown-item d-flex align-items-center justify-content-start gap-10"
+                                            href="javascript:void(0);" data-toggle="modal"
+                                            data-target="#confirmModal"> <i
+                                                class="fa fa-fw fa-check"></i> Activate </a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item d-flex align-items-center justify-content-start gap-10"
+                                            href="javascript:void(0);" data-toggle="modal"
+                                            data-target="#confirmModal"> <i
+                                                class="fa fa-fw fa-times"></i> Deactivate</a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item d-flex align-items-center justify-content-start gap-10"
+                                            href="javascript:void(0);" data-toggle="modal"
+                                            data-target="#editSIMModal"> <i class="fa fa-fw fa-pen"></i>
+                                            Edit</a>
+                                        <div class="dropdown-divider"></div>
+
+                                        <a class="dropdown-item d-flex align-items-center justify-content-start gap-10"
+                                            href="javascript:void(0);" data-target="#renewSIMModal"
+                                            data-toggle="modal"> <i class="fa fa-sync-alt"></i>
+                                            Renew</a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item d-flex align-items-center justify-content-start gap-10"
+                                            href="javascript:void(0);" data-toggle="modal"
+                                            data-target="#confirmModal"> <i class="fa fa-fw fa-ban"></i>
+                                            Suspend</a>
+
+
+
+                                    </div>
+                                </div>
+                                @endif
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
 </div>
-<!-- End of Content Wrapper -->
 <div class="modal fade upload-modal" id="createNotification" tabindex="-1" role="dialog"
     aria-labelledby="createNotification" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
@@ -362,13 +351,6 @@ $editAccessEnabled = isset($editAccess['yesNo']) && $editAccess['yesNo'] == 'yes
         </div>
     </div>
 </div>
-
-
-<!-- Scroll to Top Button-->
-<!-- Scroll to Top Button-->
-<a class="scroll-to-top rounded" href="#page-top">
-    <i class="fas fa-angle-up"></i>
-</a>
 @endsection
 
 @push('script')

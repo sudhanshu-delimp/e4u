@@ -18,65 +18,61 @@ $massg_commissionfee =$commissionfee[1]['amount'];
 $commissionAdvertisingType = $commissionfee[0]['amount_type'];
 $commissionRegistrationType = $commissionfee[1]['amount_type'];
 @endphp
-<div id="content-wrapper" class="d-flex flex-column">
-    <div id="content">
-        <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-            <div class="row">
-                <div class="custom-heading-wrapper col-md-12">
-                    <h1 class="h1">Manage Operator</h1>
-                    <span class="helpNoteLink font-weight-bold" data-toggle="collapse" data-target="#notes"
-                        aria-expanded="true">Help?</span>
-                </div>
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+    <div class="row">
+        <div class="custom-heading-wrapper col-md-12">
+            <h1 class="h1">Manage Operator</h1>
+            <span class="helpNoteLink font-weight-bold" data-toggle="collapse" data-target="#notes"
+                aria-expanded="true">Help?</span>
+        </div>
 
-                <div class="col-md-12">
-                    <div class="card collapse" id="notes">
-                        <div class="card-body">
-                            <h3 class="NotesHeader"><b>Notes:</b></h3>
-                            <ol>
-                                <li>Manage the Operator from here.</li>
-                                <li>Update the Operator's details and status from here.</li>
-                            </ol>
-                        </div>
-                    </div>
+        <div class="col-md-12">
+            <div class="card collapse" id="notes">
+                <div class="card-body">
+                    <h3 class="NotesHeader"><b>Notes:</b></h3>
+                    <ol>
+                        <li>Manage the Operator from here.</li>
+                        <li>Update the Operator's details and status from here.</li>
+                    </ol>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="row pb-3">
-                        @if ($addAccessEnabled)
-                        <div class="col-lg-12 col-md-12 col-sm-12">
-                            <div class="bothsearch-form" style="gap: 10px;">
-                                @if (count($countryNotAssignToOperator) > 0)
-                                <button type="button" class="btn-common mr-0" data-toggle="modal"
-                                    data-target="#addOperator">Add Operator</button>
-                                @endif
-                            </div>
-                        </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="row pb-3">
+                @if ($addAccessEnabled)
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <div class="bothsearch-form" style="gap: 10px;">
+                        @if (count($countryNotAssignToOperator) > 0)
+                        <button type="button" class="btn-common mr-0" data-toggle="modal"
+                            data-target="#addOperator">Add Operator</button>
                         @endif
                     </div>
-
-                    <div class="table-responsive">
-                        <table class="table mb-3 w-100" id="operator_data_table">
-                            <thead class="table-bg">
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Operator</th>
-                                    <th>Territory</th>
-                                    <th>Contact</th>
-                                    <th>Email</th>
-                                    <th>Agents</th>
-                                    <th>Status</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody class="table-content">
-
-                            </tbody>
-
-                        </table>
-                    </div>
                 </div>
+                @endif
+            </div>
+
+            <div class="table-responsive common-card">
+                <table class="table mb-3 w-100" id="operator_data_table">
+                    <thead class="table-bg">
+                        <tr>
+                            <th>ID</th>
+                            <th>Operator</th>
+                            <th>Territory</th>
+                            <th>Contact</th>
+                            <th>Email</th>
+                            <th>Agents</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table-content">
+
+                    </tbody>
+
+                </table>
             </div>
         </div>
     </div>
