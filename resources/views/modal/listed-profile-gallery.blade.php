@@ -127,115 +127,129 @@
                             <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
                             <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
                             </a>
-                            <div class="hover-overlay">
-                            <span>Click me!</span>
-                            </div>
-                            <div class="verify_icon imgStatus" data-tooltip="{{ $media_status['label'] }}">
-                            <img src="{{ $media_status['icon'] }}">                            
-                            </div>
+                            @if(!empty($media->path))
+                                <div class="hover-overlay">
+                                    <span>Click me!</span>
+                                </div>
+                                <div class="verify_icon imgStatus" data-tooltip="{{ $media_status['label'] }}">
+                                    <img src="{{ $media_status['icon'] }}">                            
+                                </div>
+                            @endif
                         @endif
                     </div>
                     <div class="sub">
                         <div class="img-box">
                             @if(isset($advertiser))
-                            @php
-                                 $media = $advertiser->gallerymediaPositionDetail(2);
-                                 $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
-                            @endphp
-                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
-                            </a>
-                            <div class="hover-overlay">
-                                <span>Click me!</span>
-                            </div>
-                            <div class="verify_icon_sm imgStatus2" data-tooltip="{{ $media_status['label'] }}">
-                                <img src="{{ $media_status['icon'] }}">                                
-                            </div>
+                                @php
+                                    $media = $advertiser->gallerymediaPositionDetail(2);
+                                    $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
+                                @endphp
+                                <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                        <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
+                                </a>
+                                @if(!empty($media->path))
+                                    <div class="hover-overlay">
+                                        <span>Click me!</span>
+                                    </div>
+                                    <div class="verify_icon_sm imgStatus2" data-tooltip="{{ $media_status['label'] }}">
+                                        <img src="{{ $media_status['icon'] }}">                                
+                                    </div>
+                                @endif
                             @endif
                         </div>
                         <div class="img-box">
                             @if(isset($advertiser))
-                            @php
-                                 $media = $advertiser->gallerymediaPositionDetail(3);
-                                 $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
-                            @endphp
-                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
-                            </a>
-                            <div class="hover-overlay">
-                                <span>Click me!</span>
-                            </div>
-                            <div class="verify_icon_sm imgStatus2" data-tooltip="{{ $media_status['label'] }}">
-                                <img src="{{ $media_status['icon'] }}">
-                            </div>
+                                @php
+                                    $media = $advertiser->gallerymediaPositionDetail(3);
+                                    $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
+                                @endphp
+                                <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                        <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
+                                </a>
+                                @if(!empty($media->path))
+                                    <div class="hover-overlay">
+                                        <span>Click me!</span>
+                                    </div>
+                                    <div class="verify_icon_sm imgStatus2" data-tooltip="{{ $media_status['label'] }}">
+                                        <img src="{{ $media_status['icon'] }}">
+                                    </div>
+                                @endif
                             @endif
                         </div>
                         <div class="img-box">
                             @if(isset($advertiser))
-                            @php
-                                 $media = $advertiser->gallerymediaPositionDetail(4);
-                                 $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
-                            @endphp
-                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
-                            </a>
-                            <div class="hover-overlay">
-                                <span>Click me!</span>
-                            </div>
-                            <div class="verify_icon_sm imgStatus2" data-tooltip="{{ $media_status['label'] }}">
-                                <img src="{{ $media_status['icon'] }}">
-                            </div>
+                                @php
+                                    $media = $advertiser->gallerymediaPositionDetail(4);
+                                    $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
+                                @endphp
+                                <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                        <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
+                                </a>
+                                @if(!empty($media->path))
+                                    <div class="hover-overlay">
+                                        <span>Click me!</span>
+                                    </div>
+                                    <div class="verify_icon_sm imgStatus2" data-tooltip="{{ $media_status['label'] }}">
+                                        <img src="{{ $media_status['icon'] }}">
+                                    </div>
+                                @endif
                             @endif
                         </div>
                         <div class="img-box">
                             @if(isset($advertiser))
-                            @php
-                                 $media = $advertiser->gallerymediaPositionDetail(5);
-                                 $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
-                            @endphp
-                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
-                            </a>
-                            <div class="hover-overlay">
-                                <span>Click me!</span>
-                            </div>
-                            <div class="verify_icon_sm imgStatus2" data-tooltip="{{ $media_status['label'] }}">
-                                <img src="{{ $media_status['icon'] }}">
-                            </div>
+                                @php
+                                    $media = $advertiser->gallerymediaPositionDetail(5);
+                                    $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
+                                @endphp
+                                <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                        <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
+                                </a>
+                                @if(!empty($media->path))
+                                    <div class="hover-overlay">
+                                        <span>Click me!</span>
+                                    </div>
+                                    <div class="verify_icon_sm imgStatus2" data-tooltip="{{ $media_status['label'] }}">
+                                        <img src="{{ $media_status['icon'] }}">
+                                    </div>
+                                @endif
                             @endif
                         </div>
                         <div class="img-box">
                             @if(isset($advertiser))
-                            @php
-                                 $media = $advertiser->gallerymediaPositionDetail(6);
-                                 $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
-                            @endphp
-                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
-                            </a>
-                            <div class="hover-overlay">
-                                <span>Click me!</span>
-                            </div>
-                            <div class="verify_icon_sm imgStatus2" data-tooltip="{{ $media_status['label'] }}">
-                               <img src="{{ $media_status['icon'] }}">
-                            </div>
+                                @php
+                                    $media = $advertiser->gallerymediaPositionDetail(6);
+                                    $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
+                                @endphp
+                                <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                        <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
+                                </a>
+                                @if(!empty($media->path))
+                                    <div class="hover-overlay">
+                                        <span>Click me!</span>
+                                    </div>
+                                    <div class="verify_icon_sm imgStatus2" data-tooltip="{{ $media_status['label'] }}">
+                                        <img src="{{ $media_status['icon'] }}">
+                                    </div>
+                                @endif
                             @endif
                         </div>
                         <div class="img-box">
                             @if(isset($advertiser))
-                            @php
-                                 $media = $advertiser->gallerymediaPositionDetail(7);
-                                 $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
-                            @endphp
-                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
-                            </a>
-                            <div class="hover-overlay">
-                                <span>Click me!</span>
-                            </div>
-                            <div class="verify_icon_sm imgStatus2" data-tooltip="{{ $media_status['label'] }}">
-                                <img src="{{ $media_status['icon'] }}">
-                            </div>
+                                @php
+                                    $media = $advertiser->gallerymediaPositionDetail(7);
+                                    $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
+                                @endphp
+                                <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                        <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
+                                </a>
+                                @if(!empty($media->path))
+                                    <div class="hover-overlay">
+                                        <span>Click me!</span>
+                                    </div>
+                                    <div class="verify_icon_sm imgStatus2" data-tooltip="{{ $media_status['label'] }}">
+                                        <img src="{{ $media_status['icon'] }}">
+                                    </div>
+                                @endif
                             @endif
                         </div>
                     </div>
@@ -250,6 +264,7 @@
 <script src="{{ asset('assets/app/lightbox/js/glightbox.min.js') }}"> </script>
 <script src="{{ asset('assets/app/lightbox/js/script.js') }}"> </script>
 <script>
+    let activeButton = null;
     $('#viewThumbnail').on('show.bs.modal', function (event) {
     const button = $(event.relatedTarget);
     const modal = $(this);
@@ -259,6 +274,8 @@
     const advertiserId = button.data('advertiser-id');
     const advertiserType = button.data('advertiser-type');
     const memberId = button.data('member-id');
+    button.addClass('active');
+    activeButton = button;
 
     
 
@@ -292,6 +309,13 @@
             skeleton.addClass('d-none');
         }
     });
+});
+
+$('#viewThumbnail').on('hide.bs.modal', function () {
+     if (activeButton) {
+        activeButton.removeClass('active');
+        activeButton = null;
+    }
 });
 </script>
 @endprepend
