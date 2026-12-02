@@ -364,9 +364,6 @@
 @prepend('script')
 <script type="text/javascript" src="{{ asset('assets/plugins/select2/select2.min.js') }}"></script>
 <script type="text/javascript" src="{{ asset('assets/plugins/parsley/parsley.min.js') }}"></script>
-
-<script src="{{ asset('assets/app/lightbox/js/glightbox.min.js') }}"> </script>
-<script src="{{ asset('assets/app/lightbox/js/script.js') }}"> </script>
 <script type="text/javascript" charset="utf8" src="{{ asset('assets/plugins/datatables/jquery.dataTables.min.js') }}">
 </script>
 

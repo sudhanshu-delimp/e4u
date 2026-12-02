@@ -20,7 +20,6 @@
                             @php
                                  $media = $escort->gallerymediaPositionDetail(1);
                                  $media_status = getMediaVerificationDataBigIcon($media->varified ?? 0);
-                                 $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
                             <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
                             <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
@@ -146,6 +145,8 @@
 </div>
 @endif
 @prepend('script')
+<script src="{{ asset('assets/app/lightbox/js/glightbox.min.js') }}"> </script>
+<script src="{{ asset('assets/app/lightbox/js/script.js') }}"> </script>
 <script>
     $('#viewThumbnail').on('show.bs.modal', function(event) {
         let button = $(event.relatedTarget);
@@ -160,6 +161,7 @@
             },
             success: function(response, textStatus, xhr) {
                 modal.find('#gallery').html(response.html);
+                initializeLightbox();
                 Swal.close();
             },
             error: function(xhr, status, error) {
