@@ -377,6 +377,7 @@
     $('#sailorTable').on('draw.dt', function() {
         initializeThumbnailTooltip();
     });
+    
     const tooltips = [{
             element: '#btn_bumpup_profile',
             text: 'Bump your Listing up to <br> the top of the Listings',
@@ -426,7 +427,6 @@
             position: 'left',
             align: 'center'
         },
-
     ];
 
     // Initialize all tooltips

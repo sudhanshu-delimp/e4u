@@ -274,6 +274,23 @@
     const advertiserId = button.data('advertiser-id');
     const advertiserType = button.data('advertiser-type');
     const memberId = button.data('member-id');
+
+    const modalTooltips = [
+        
+        {
+            element: '.imgStatus',
+            text: (target) => target.dataset.tooltip,
+            position: 'top',
+            align: 'center'
+        },
+        {
+            element: '.imgStatus2',
+            text: (target) => target.dataset.tooltip,
+            position: 'left',
+            align: 'center'
+        },
+    ];
+
     button.addClass('active');
     activeButton = button;
 
@@ -298,6 +315,9 @@
             if (response.status) {
                 gallery.html(response.html);
                 initializeLightbox();
+                modalTooltips.forEach(({element,text, position,align,color}) => {
+                    addTooltip(element, text, position, align, color);
+                });
             }
         },
 
@@ -317,5 +337,9 @@ $('#viewThumbnail').on('hide.bs.modal', function () {
         activeButton = null;
     }
 });
+
+
+
+     
 </script>
 @endprepend
