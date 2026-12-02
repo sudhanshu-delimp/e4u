@@ -1,4 +1,6 @@
-@if(empty($escort))
+<link rel="stylesheet" type="text/css" href="{{ asset('assets/app/lightbox/css/glightbox.min.css') }}">
+<link rel="stylesheet" type="text/css" href="{{ asset('assets/app/lightbox/css/lightbox.css?v1.02') }}">
+@if(empty($advertiser))
 <div class="modal fade upload-modal " id="viewThumbnail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable" role="document">
         <div class="modal-content">
@@ -16,13 +18,13 @@
                 <div id="gallery" class="photos-grid-container gallery">
                     @endif
                     <div class="main-photo img-box">
-                        @if(isset($escort))
+                        @if(isset($advertiser))
                             @php
-                                 $media = $escort->gallerymediaPositionDetail(1);
+                                 $media = $advertiser->gallerymediaPositionDetail(1);
                                  $media_status = getMediaVerificationDataBigIcon($media->varified ?? 0);
                             @endphp
-                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                            <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                            <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                             <span>Click me!</span>
@@ -34,14 +36,13 @@
                     </div>
                     <div class="sub">
                         <div class="img-box">
-                            @if(isset($escort))
+                            @if(isset($advertiser))
                             @php
-                                 $media = $escort->gallerymediaPositionDetail(2);
+                                 $media = $advertiser->gallerymediaPositionDetail(2);
                                  $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
-                            {{$media}}
-                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                                 <span>Click me!</span>
@@ -52,13 +53,13 @@
                             @endif
                         </div>
                         <div class="img-box">
-                            @if(isset($escort))
+                            @if(isset($advertiser))
                             @php
-                                 $media = $escort->gallerymediaPositionDetail(3);
+                                 $media = $advertiser->gallerymediaPositionDetail(3);
                                  $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
-                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                                 <span>Click me!</span>
@@ -69,13 +70,13 @@
                             @endif
                         </div>
                         <div class="img-box">
-                            @if(isset($escort))
+                            @if(isset($advertiser))
                             @php
-                                 $media = $escort->gallerymediaPositionDetail(4);
+                                 $media = $advertiser->gallerymediaPositionDetail(4);
                                  $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
-                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                                 <span>Click me!</span>
@@ -86,13 +87,13 @@
                             @endif
                         </div>
                         <div class="img-box">
-                            @if(isset($escort))
+                            @if(isset($advertiser))
                             @php
-                                 $media = $escort->gallerymediaPositionDetail(5);
+                                 $media = $advertiser->gallerymediaPositionDetail(5);
                                  $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
-                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                                 <span>Click me!</span>
@@ -103,13 +104,13 @@
                             @endif
                         </div>
                         <div class="img-box">
-                            @if(isset($escort))
+                            @if(isset($advertiser))
                             @php
-                                 $media = $escort->gallerymediaPositionDetail(6);
+                                 $media = $advertiser->gallerymediaPositionDetail(6);
                                  $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
-                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                                 <span>Click me!</span>
@@ -120,13 +121,13 @@
                             @endif
                         </div>
                         <div class="img-box">
-                            @if(isset($escort))
+                            @if(isset($advertiser))
                             @php
-                                 $media = $escort->gallerymediaPositionDetail(7);
+                                 $media = $advertiser->gallerymediaPositionDetail(7);
                                  $media_status = getMediaVerificationDataSmallIcon($media->varified ?? 0);
                             @endphp
-                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
-                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/default-image.png') }}" alt="thumbnail">
+                            <a href="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" class="glightbox image-wrapper" data-gallery="escort-gallery">
+                                    <img src="{{ !empty($media->path) ? asset($media->path) : asset('images/no_img_placeholder.png') }}" alt="thumbnail">
                             </a>
                             <div class="hover-overlay">
                                 <span>Click me!</span>
@@ -137,7 +138,7 @@
                             @endif
                         </div>
                     </div>
-                    @if(empty($escort))
+                    @if(empty($advertiser))
                 </div>
             </div>
         </div>
@@ -150,11 +151,17 @@
 <script>
     $('#viewThumbnail').on('show.bs.modal', function(event) {
         let button = $(event.relatedTarget);
-        let escortId = button.data('escort-id');
+        let advertiserId = button.data('advertiser-id');
+        let advertiserType = button.data('advertiser-type');
         let modal = $(this);
         modal.find('#listingModalContent').html(`<div class="text-center p-3">Loading...</div>`);
         $.ajax({
-            url: `{{ route('common.get_profile_gallery', ['escort'=>'__ESCORT__']) }}`.replace('__ESCORT__',escortId),
+            url: `{{ route('common.advertiser-profile-gallery', [
+            'advertiser_type' => '__ADVERTISER_TYPE__',
+            'advertiser_id' => '__ADVERTISER_ID__'
+            ]) }}`
+            .replace('__ADVERTISER_TYPE__', encodeURIComponent(advertiserType))
+            .replace('__ADVERTISER_ID__', encodeURIComponent(advertiserId)),
             type: 'GET',
             before: function(){
                 showLoadingPopup();

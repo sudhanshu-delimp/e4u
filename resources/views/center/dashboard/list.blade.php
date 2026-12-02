@@ -248,7 +248,7 @@
    @if($active_profile)
    @include('center.dashboard.modal.listing_action_popup.index')
    @endif
-
+   @include('modal.listed-profile-gallery')
    <!-- Payment Summary Modal -->
    <div id="summaryModal" class="customModal">
 
