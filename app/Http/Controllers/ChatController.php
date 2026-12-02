@@ -291,10 +291,10 @@ class ChatController extends Controller
      * An empty search returns the full list, otherwise it matches Member ID or name.
      */
     public function members(Request $request): JsonResponse
-    {
+    {   
         $me   = $request->user();
         $term = trim((string) $request->query('q', ''));
-
+        
         $query = User::query()
             ->whereIn('type', $this->eligibility->targetTypes($me))
             ->where('id', '!=', $me->id);
@@ -344,9 +344,15 @@ class ChatController extends Controller
         } elseif ($type === (int) config('chat.types.viewer')) {
             $query->whereIn('id', $this->eligibility->advertiserIdsIn($me));
         } elseif (in_array($type, config('chat.operator_types', []), true)) {
-            // An Operator only sees Agents in their own country
-            // $query->where('enabled', 1)->where('country_id', (int) $me->country_id);
-            $query->where('enabled', 1)->whereIn('state_id', $this->eligibility->stateIdsOfCountry((int) $me->country_id));
+            $stateIds   = $this->eligibility->stateIdsOfCountry((int) $me->country_id);
+            $adminTypes = array_map('strval', config('chat.admin_types', []));
+
+            // An Operator sees Agents in their country, and E4U staff
+            $query->where('enabled', 1)->where(function ($q) use ($stateIds, $adminTypes) {
+                $q->where(function ($a) use ($stateIds) {
+                    $a->where('type', (string) config('chat.types.agent'))->whereIn('state_id', $stateIds);
+                })->orWhereIn('type', $adminTypes);
+            });
         }
 
 

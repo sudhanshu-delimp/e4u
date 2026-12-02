@@ -55,9 +55,10 @@ class ChatEligibility
             return ['ok' => true, 'reason' => null];
         }
 
-        if ($this->permission->isAdmin($target)) {
+        if ($this->permission->isAdmin($target) && ! $this->isOperatorType($starter)) {
             return $this->deny('Only E4U staff can start a chat with staff.');
         }
+
 
         if (! $this->isAppointed($starter, $target)) {
             if ($this->isOperatorAgentPair($starter, $target)) {
@@ -81,6 +82,11 @@ class ChatEligibility
         }
 
         return ['ok' => true, 'reason' => null];
+    }
+
+    protected function isOperatorType(User $user): bool
+    {
+        return in_array((int) $user->type, config('chat.operator_types', []), true);
     }
 
     protected function isAgent(User $user): bool
@@ -114,7 +120,7 @@ class ChatEligibility
             return true;
         }
 
-                // Operator <-> Agent: the Agent must be in the Operator's country
+        // Operator <-> Agent: the Agent must be in the Operator's country
         if ($this->isOperatorAgentPair($a, $b)) {
             $agent    = $this->isAgent($a) ? $a : $b;
             $operator = $this->isAgent($a) ? $b : $a;
@@ -130,31 +136,31 @@ class ChatEligibility
     }
 
     protected function sameCountry(User $operator, User $agent): bool
-{
-    $country = (int) $operator->country_id;
+    {
+        $country = (int) $operator->country_id;
 
-    if ($country === 0 || ! (int) $agent->state_id) {
-        return false;
+        if ($country === 0 || ! (int) $agent->state_id) {
+            return false;
+        }
+
+        return DB::table('states')
+            ->where('id', (int) $agent->state_id)
+            ->where('country_id', $country)
+            ->exists();
     }
 
-    return DB::table('states')
-        ->where('id', (int) $agent->state_id)
-        ->where('country_id', $country)
-        ->exists();
-}
+    public function stateIdsOfCountry(int $countryId): array
+    {
+        if ($countryId === 0) {
+            return [];
+        }
 
-public function stateIdsOfCountry(int $countryId): array
-{
-    if ($countryId === 0) {
-        return [];
+        return DB::table('states')
+            ->where('country_id', $countryId)
+            ->pluck('id')
+            ->map(fn($id) => (int) $id)
+            ->all();
     }
-
-    return DB::table('states')
-        ->where('country_id', $countryId)
-        ->pluck('id')
-        ->map(fn ($id) => (int) $id)
-        ->all();
-}
 
     /**
      * Is this an Operator <-> Agent pair?

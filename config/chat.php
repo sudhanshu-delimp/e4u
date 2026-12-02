@@ -5,7 +5,7 @@
 // 6=staff, 7=operator, 8=shareholder, 9=operator-staff, 10=supplier
 
 return [
-    
+
     // Types that act as an Operator in the chat
     'operator_types' => [7, 9],
     'types' => [
@@ -48,14 +48,14 @@ return [
         7 => 'Operator',
         9 => 'Operator Staff'
     ],
-    'admin_targets' => [0, 1, 2, 3, 4, 5, 6, 7],
+    'admin_targets' => [0, 1, 2, 3, 4, 5, 6, 7, 9],
 
     'admin_types' => [1],
-    'admin_targets' => [0, 1, 2, 3, 4, 5, 6],
+    
 
     // Types that can NOT be blocked
     'unblockable' => [5, 1],
-    
+
     'hide_blocked_for' => [4],
 
     // Escort starting a chat with a viewer needs extra checks
