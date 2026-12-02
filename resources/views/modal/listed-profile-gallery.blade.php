@@ -1,5 +1,92 @@
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/app/lightbox/css/glightbox.min.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/app/lightbox/css/lightbox.css?v1.02') }}">
+<style>
+    .gallery-skeleton {
+      display: grid;
+      grid-template-columns: 1.9fr repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 14px;
+      padding: 16px;
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 1000px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .skeleton-card {
+      position: relative;
+      border-radius: 12px;
+      background: #e5e5e5;
+      overflow: hidden;
+      aspect-ratio: 1 / 1.05;
+    }
+
+    .skeleton-main {
+      grid-row: span 2;
+      aspect-ratio: auto;
+      height: 100%;
+    }
+
+    /* Shimmer animation */
+    .skeleton-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, .85),
+        transparent
+      );
+      animation: shimmer 1.5s infinite;
+    }
+
+    /* Bottom-right pill placeholder ("Unverified" badge) */
+    .skeleton-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 112px;
+      height: 34px;
+      border-radius: 8px;
+      background: #c9c9c9;
+      z-index: 1;
+    }
+
+    /* Top-right circle placeholder (shield icon badge) */
+    .skeleton-circle {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #c9c9c9;
+      z-index: 1;
+    }
+
+    @keyframes shimmer {
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    /* Responsive layout for mobile/tablet */
+    @media (max-width: 768px) {
+      .gallery-skeleton {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+
+      .skeleton-main {
+        grid-column: span 2;
+        grid-row: span 1;
+        aspect-ratio: 4 / 3;
+      }
+    }
+</style>
 @if(empty($advertiser))
 <div class="modal fade upload-modal " id="viewThumbnail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable" role="document">
@@ -15,6 +102,20 @@
                 </button>
             </div>
             <div class="modal-body">
+                <div class="gallery-skeleton d-none" aria-label="Loading gallery">
+                <!-- Large Left Card -->
+                <div class="skeleton-card skeleton-main">
+                <div class="skeleton-pill"></div>
+                </div>
+
+                <!-- Right 3x2 Grid Cards -->
+                <div class="skeleton-card"><div class="skeleton-circle"></div></div>
+                <div class="skeleton-card"><div class="skeleton-circle"></div></div>
+                <div class="skeleton-card"><div class="skeleton-circle"></div></div>
+                <div class="skeleton-card"><div class="skeleton-circle"></div></div>
+                <div class="skeleton-card"><div class="skeleton-circle"></div></div>
+                <div class="skeleton-card"><div class="skeleton-circle"></div></div>
+                </div>
                 <div id="gallery" class="photos-grid-container gallery">
                     @endif
                     <div class="main-photo img-box">
@@ -149,33 +250,48 @@
 <script src="{{ asset('assets/app/lightbox/js/glightbox.min.js') }}"> </script>
 <script src="{{ asset('assets/app/lightbox/js/script.js') }}"> </script>
 <script>
-    $('#viewThumbnail').on('show.bs.modal', function(event) {
-        let button = $(event.relatedTarget);
-        let advertiserId = button.data('advertiser-id');
-        let advertiserType = button.data('advertiser-type');
-        let modal = $(this);
-        modal.find('#listingModalContent').html(`<div class="text-center p-3">Loading...</div>`);
-        $.ajax({
-            url: `{{ route('common.advertiser-profile-gallery', [
-            'advertiser_type' => '__ADVERTISER_TYPE__',
-            'advertiser_id' => '__ADVERTISER_ID__'
-            ]) }}`
-            .replace('__ADVERTISER_TYPE__', encodeURIComponent(advertiserType))
-            .replace('__ADVERTISER_ID__', encodeURIComponent(advertiserId)),
-            type: 'GET',
-            before: function(){
-                showLoadingPopup();
-            },
-            success: function(response, textStatus, xhr) {
-                modal.find('#gallery').html(response.html);
-                initializeLightbox();
-                Swal.close();
-            },
-            error: function(xhr, status, error) {
-                displaySwal(xhr);
-            }
-        });
+    $('#viewThumbnail').on('show.bs.modal', function (event) {
+    const button = $(event.relatedTarget);
+    const modal = $(this);
+    const skeleton = modal.find('.gallery-skeleton');
+    const gallery = modal.find('#gallery');
 
+    const advertiserId = button.data('advertiser-id');
+    const advertiserType = button.data('advertiser-type');
+    const memberId = button.data('member-id');
+
+    
+
+    const url = `{{ route('common.advertiser-profile-gallery', [
+        'advertiser_type' => '__ADVERTISER_TYPE__',
+        'advertiser_id' => '__ADVERTISER_ID__'
+    ]) }}`
+    .replace('__ADVERTISER_TYPE__', encodeURIComponent(advertiserType))
+    .replace('__ADVERTISER_ID__', encodeURIComponent(advertiserId));
+
+    // Reset previous content
+    gallery.empty();
+    skeleton.removeClass('d-none');
+
+    $.ajax({
+        url: url,
+        type: 'GET',
+
+        success: function (response, textStatus, xhr) {
+            if (response.status) {
+                gallery.html(response.html);
+                initializeLightbox();
+            }
+        },
+
+        error: function (xhr, status, error) {
+            displaySwal(xhr);
+        },
+
+        complete: function (xhr, status) {
+            skeleton.addClass('d-none');
+        }
     });
+});
 </script>
 @endprepend
