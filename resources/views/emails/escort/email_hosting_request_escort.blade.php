@@ -56,7 +56,7 @@
                                 <ol>
                                     <li>
                                         Your Email service:
-                                        <ol style="list-style-type: none; padding-left: 20px; margin-top: 5px;">
+                                        <ol style="list-style-type: none; padding-left: 0px; margin-top: 5px;">
                                             <li style="padding-left: 25px; text-indent: -25px;">
                                                 (a)&nbsp;&nbsp;will be established within 24 hours of this request;
                                             </li>
