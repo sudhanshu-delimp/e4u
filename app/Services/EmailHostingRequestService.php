@@ -383,16 +383,23 @@ class EmailHostingRequestService
         'ref'         => $request->ref_number,
         'member_id'   => $user->member_id,
         'member_name' => $user->name,
+        'payment' => $paymentHistory,
         'console'     => $metadata['console'] ?? 'EC',
       ];
 
-      $invoicePdf = Pdf::loadView('emails.escort.email-hosting-invoice', [
-        'metadata'    => $metadata,
-        'chargeData'  => $chargeData,
-        'paymentHistory'  => $paymentHistory,
-        'user' => $user,
-        'paymentDate' => now()->format('d-m-Y'),
-      ])->output();
+      // $invoicePdf = Pdf::loadView('emails.escort.email-hosting-invoice', [
+      //   'metadata'    => $metadata,
+      //   'chargeData'  => $chargeData,
+      //   'paymentHistory'  => $paymentHistory,
+      //   'user' => $user,
+      //   'paymentDate' => now()->format('d-m-Y'),
+      // ])->output();
+
+    $invoicePdf = PDF::loadView(
+        'partials.common.tax-invoice',[
+            'payment' => $paymentHistory,
+            'print' => true]
+    )->output();
 
 
       $this->sendEmailHostingMail($request, $mailData, $invoicePdf);
