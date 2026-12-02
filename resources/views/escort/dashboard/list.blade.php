@@ -1,7 +1,5 @@
 @extends('layouts.escort')
 @section('style')
-<link rel="stylesheet" type="text/css" href="{{ asset('assets/app/lightbox/css/glightbox.min.css') }}">
-<link rel="stylesheet" type="text/css" href="{{ asset('assets/app/lightbox/css/lightbox.css?v1.02') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/plugins/select2/select2.min.css') }}">
 <style type="text/css">
     .select2-container .select2-choice,
@@ -359,7 +357,7 @@
 @include('escort.dashboard.partials.playmates-modal')
 @include('escort.dashboard.partials.duplicate-profile-modal')
 @include('escort.dashboard.partials.suspend-profile-modal')
-@include('escort.dashboard.partials.listed-profile-gallery-modal')
+@include('modal.listed-profile-gallery')
 @endsection
 @prepend('script')
 <script type="text/javascript" src="{{ asset('assets/plugins/select2/select2.min.js') }}"></script>

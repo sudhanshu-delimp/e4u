@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Escort;
+use App\Models\MassageProfile;
 use App\Models\SuspendProfile;
 use App\Models\MassageSuspendProfile;
 use App\Models\PaymentHistory;
@@ -186,10 +187,9 @@ class CommonController extends Controller
     }
 
     
-    public function getProfileGallery(Request $request, Escort $escort)
+    public function getProfileGallery(Request $request, $advertiser_type, $advertiser_id)
     {
         try {
-
             if (!$this->account) {
                 throw new \InvalidArgumentException('User is not authenticated');
             }
@@ -197,8 +197,21 @@ class CommonController extends Controller
             if (in_array($this->account->type, ['0'])) {
                 throw new \InvalidArgumentException('Invalid user type');
             }
+
+            switch ($advertiser_type) {
+                case 'escort':
+                    $advertiser = Escort::findOrFail($advertiser_id);
+                break;
+
+                case 'massage':
+                    $advertiser = MassageProfile::findOrFail($advertiser_id);
+                break;
+
+                default:
+                    throw new \InvalidArgumentException('Invalid advertiser type');
+            }
             
-            $html = view('escort.dashboard.partials.listed-profile-gallery-modal', compact('escort'))->render();
+            $html = view('modal.listed-profile-gallery', compact('advertiser'))->render();
             return response()->json([
                 'status' => true,
                 'html'   => $html,
