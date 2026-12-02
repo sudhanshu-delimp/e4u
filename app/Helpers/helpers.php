@@ -1501,7 +1501,7 @@ if (!function_exists('getListingRefundAmount')) {
             $remaining_days = $purchase->left_listing_days;
             list($usedDicount, $usedAmount) = calculateTotalFee($membership, ($total_days - $remaining_days), $escortDetail->user, $purchase);
             $refundAmount = $purchase->paid_rate - $usedAmount;
-            $gstAmount = getGSTAmount($refundAmount);
+            $gstAmount = 0;
             $refundAmount = $refundAmount + $gstAmount;
         }
         return number_format($refundAmount, 2, '.', '');
@@ -1552,7 +1552,7 @@ if (!function_exists('getSuspendRefundAmount')) {
 
             $netAmount = number_format($costTillSuspendEnd - $costBeforeSuspendStart, 2, '.', '');
             $refundAmount = min($piadAmount, $netAmount);
-            $gstAmount = getGSTAmount($refundAmount);
+            $gstAmount = 0;
             $refundAmount = $refundAmount + $gstAmount;
         }
         return number_format($refundAmount, 2, '.', '');
