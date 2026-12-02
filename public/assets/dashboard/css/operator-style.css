@@ -12,8 +12,9 @@
         --icon-text:#526a84;
         --primary-gradient: linear-gradient(135deg, rgb(216 248 249), #f9e2ce);
         --secondary-gradient: linear-gradient(150deg, #008085, #f5841f);
-     }
-    
+        --primary-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+
+     }    
     h1,
     h2,
     h3,
@@ -25,7 +26,7 @@
     .messages_btn a span {
         background: var(--secondary-color);
         padding: 6px 10px;
-        color: #fff;
+        color:var(--color-white);
         border-radius: var(--radius-sm);
         font-size: 12px;
         display: flex;
@@ -37,6 +38,14 @@
     }
     .messages_btn a span:hover{
         background-color: var(--primary-color);
+    }
+    .opr-console .table-responsive{
+        box-shadow: var(--primary-shadow);
+        padding: 30px 20px 20px;
+        border-radius: 15px;
+    }
+    .card.common-card{
+        box-shadow: var(--primary-shadow);
     }
     .opr-modal .modal-title {
         font-size: 18px;
@@ -60,7 +69,7 @@
     .opr-console .card#notes, .card#in_notes {
         border: 1px solid var(--color-teal);
         border-radius: var(--radius-lg);
-        background: linear-gradient(135deg, #fffafd, #fff);
+        background: linear-gradient(135deg, #fffafd, var(--color-white));
         margin-bottom: 30px;
         box-shadow: 0px 0px 6px -2px #ccc;
     }
@@ -443,4 +452,65 @@
     
     .oc-custom-nav-dropdown .highlight-menu .dropdown-item:last-child {
         border-top: 0px;
+    }
+    .custom-app-footer {
+        display: block !important;
+        width: 100%;
+        background-color: var(--color-white);
+        color: #5a5c69;
+        border-top: 1px solid #e3e6f0;
+        padding: 15px 0px;
+        position: relative;
+        z-index: 99;
+        clear: both;
+    }
+
+    .custom-app-footer .copyright-text {
+        font-size: 14px;
+        color: #5a5c69;
+    }
+
+    .go-top-circle {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none !important;
+        z-index: 9999;
+        box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+        background: var(--primary-gradient);
+        color: var(--primary-color);
+
+        /* By Default Hide */
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(15px);
+        transition: all 0.3s ease;
+    }
+
+    .go-top-circle svg {
+        display: block;
+        stroke: currentColor;
+    }
+
+    /* Scroll karne par show hone ke liye */
+    .go-top-circle.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    /* Hover: Dark Gradient & White Icon */
+    .go-top-circle:hover {
+        background: linear-gradient(150deg, var(--primary-color), var(--secondary-color));
+        color: var(--color-white) !important;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
     }
