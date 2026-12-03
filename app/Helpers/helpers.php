@@ -249,7 +249,7 @@ if (!function_exists('formatCurrency')) {
         $amountString = ($appendCurrencySign ? $currency : '') . $formattedAmount;
 
         return $isNegative
-            ? '<span class="text-danger">(' . $amountString . ')</span>'
+            ? '<span class="text-danger" style="color:#e74a3b;">(' . $amountString . ')</span>'
             : $amountString;
     }
 }

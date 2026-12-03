@@ -16,257 +16,250 @@
 </style>
 @endsection
 @section('content')
-<div id="wrapper">
-   <div id="content-wrapper" class="d-flex flex-column">
-      <div id="content">
-         <!--profile content-->
-         <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+   <div class="row">
+         <div class="col-sm-10 col-md-10 col-lg-10">
+            <div class="container-fluid" style="padding:0">
+               <nav aria-label="breadcrumb">
+                     <ol class="breadcrumb bread-sec pl-0">
+                        <li class="breadcrumb-item"><a href="#" style=""><i class="fas fa-long-arrow-alt-left"></i>&nbsp;&nbsp;Back To</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">to Advertiser list</li>
+                     </ol>
+               </nav>
+               <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                     <h1 class="h3 mb-0 font-weight-bold">Manage Profile (Jane Power)</h1>
+               </div>
+               <div class="row">
+                     <div class="col-lg-4 col-md-12 col-sm-12">
+                        <form class="search-form-bg navbar-search">
+                           <div class="input-group">
+                                 <input type="text" class="search-form-bg-i form-control border-0 small" placeholder="Search " aria-label="Search" aria-describedby="basic-addon2">
+                                 <div class="input-group-append"><button class="btn-right-icon" type="button"><i class="fas fa-search fa-sm"></i></button></div>
+                           </div>
+                        </form>
+                     </div>
+                     <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="bothsearch-form"><button type="button" class="btn btn-primary create-tour-sec dctour">Create New Profile</button></div>
+                     </div>
+               </div>
+            </div>
+            <br>
             <div class="row">
-                <div class="col-sm-10 col-md-10 col-lg-10">
-                    <div class="container-fluid" style="padding:0">
-                        <nav aria-label="breadcrumb">
-                            <ol class="breadcrumb bread-sec pl-0">
-                                <li class="breadcrumb-item"><a href="#" style=""><i class="fas fa-long-arrow-alt-left"></i>&nbsp;&nbsp;Back To</a></li>
-                                <li class="breadcrumb-item active" aria-current="page">to Advertiser list</li>
-                            </ol>
-                        </nav>
-                        <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                            <h1 class="h3 mb-0 font-weight-bold">Manage Profile (Jane Power)</h1>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-4 col-md-12 col-sm-12">
-                                <form class="search-form-bg navbar-search">
-                                    <div class="input-group">
-                                        <input type="text" class="search-form-bg-i form-control border-0 small" placeholder="Search " aria-label="Search" aria-describedby="basic-addon2">
-                                        <div class="input-group-append"><button class="btn-right-icon" type="button"><i class="fas fa-search fa-sm"></i></button></div>
-                                    </div>
-                                </form>
-                            </div>
-                            <div class="col-lg-8 col-md-12 col-sm-12">
-                                <div class="bothsearch-form"><button type="button" class="btn btn-primary create-tour-sec dctour">Create New Profile</button></div>
-                            </div>
-                        </div>
-                    </div>
-                    <br>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="panel with-nav-tabs panel-warning">
-                                <div class="panel-body">
-                                    <div class="tab-content">
-                                        <div class="tab-pane fade in active show" id="tab1warning">
-                                          <div class="table-responsive-xl" id="table-sec">
-                                             <table class="table" id="onlyEscortList">
-                                                    <thead class="table-bg">
-                                                        <tr>
-                                                            <th scope="col">Profile Name</th>
-                                                            <th scope="col">Mobile Number</th>
-                                                            <th scope="col">Type</th>
-                                                            <th scope="col">Membership</th>
-                                                            <th scope="col">Home State</th>
-                                                            <th scope="col">Age</th>
-                                                            <th scope="col">Vaccine</th>
-                                                            <th scope="col">Action</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody class="table-content">
-                                                        <tr class="row-color">
-                                                            <td><img src="{{ asset('assets/app/img/profile-image.png')}}">Kathryn Murphy</td>
-                                                            <td class="theme-color">0434043981</td>
-                                                            <td class="theme-color">Female</td>
-                                                            <td class="theme-color">Gold</td>
-                                                            <td class="theme-color">SA</td>
-                                                            <td class="theme-color">25</td>
-                                                            <td class="theme-color">Vaccinated, up to date</td>
-                                                            <td class="theme-color">
-                                                                <div class="dropdown no-arrow">
-                                                                    <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i></a>
-                                                                    <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink" style="">
-                                                                        <a class="dropdown-item" id="manage-profile" href="#">Edit Profile</a>
-                                                                        <div class="dropdown-divider"></div>
-                                                                        <a class="dropdown-item" href="#">Delete Profile</a>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
+               <div class="col-md-12">
+                     <div class="panel with-nav-tabs panel-warning">
+                        <div class="panel-body">
+                           <div class="tab-content">
+                                 <div class="tab-pane fade in active show" id="tab1warning">
+                                 <div class="table-responsive-xl" id="table-sec">
+                                    <table class="table" id="onlyEscortList">
+                                             <thead class="table-bg">
+                                                <tr>
+                                                   <th scope="col">Profile Name</th>
+                                                   <th scope="col">Mobile Number</th>
+                                                   <th scope="col">Type</th>
+                                                   <th scope="col">Membership</th>
+                                                   <th scope="col">Home State</th>
+                                                   <th scope="col">Age</th>
+                                                   <th scope="col">Vaccine</th>
+                                                   <th scope="col">Action</th>
+                                                </tr>
+                                             </thead>
+                                             <tbody class="table-content">
+                                                <tr class="row-color">
+                                                   <td><img src="{{ asset('assets/app/img/profile-image.png')}}">Kathryn Murphy</td>
+                                                   <td class="theme-color">0434043981</td>
+                                                   <td class="theme-color">Female</td>
+                                                   <td class="theme-color">Gold</td>
+                                                   <td class="theme-color">SA</td>
+                                                   <td class="theme-color">25</td>
+                                                   <td class="theme-color">Vaccinated, up to date</td>
+                                                   <td class="theme-color">
+                                                         <div class="dropdown no-arrow">
+                                                            <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i></a>
+                                                            <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink" style="">
+                                                               <a class="dropdown-item" id="manage-profile" href="#">Edit Profile</a>
+                                                               <div class="dropdown-divider"></div>
+                                                               <a class="dropdown-item" href="#">Delete Profile</a>
+                                                            </div>
+                                                         </div>
+                                                   </td>
+                                                </tr>
+                                             </tbody>
+                                       </table>
 
-                                            </div>
-                                        </div>
                                     </div>
-                                </div>
-                            </div>
+                                 </div>
+                           </div>
                         </div>
-                    </div>
-                </div>
+                     </div>
+               </div>
             </div>
          </div>
-      </div>
    </div>
 </div>
 <div class="modal fade upload-modal" id="Tour_Name" tabindex="-1" role="dialog" aria-labelledby="Tour_NameLabel" aria-hidden="true">
-<div class="modal-dialog modal-dialog-centered" role="document">
-   <div class="modal-content basic-modal">
-      <div class="modal-header">
-         <h5 class="modal-title" id="Tour_Name">Create New Tour</h5>
-         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-         <span aria-hidden="true"><img src="{{ asset('assets/app/img/newcross.png')}}" class="img-fluid img_resize_in_smscreen"></span>
-         </button>
-      </div>
-      <div class="modal-body pb-0 agent-tour">
-         <div class="form-group">
-            <input type="email" class="form-control" aria-describedby="emailHelp" placeholder="Tour Name">
+   <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content basic-modal">
+         <div class="modal-header">
+            <h5 class="modal-title" id="Tour_Name">Create New Tour</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true"><img src="{{ asset('assets/app/img/newcross.png')}}" class="img-fluid img_resize_in_smscreen"></span>
+            </button>
          </div>
-         <div id="accordion" class="myacording-design">
-            <div class="card">
-               <div class="card-header"> <a class="card-link collapsed" data-toggle="collapse" href="#new_tour" aria-expanded="false">Western Australia</a> </div>
-               <div class="collapse show" data-parent="#accordion" id="new_tour">
-                  <div class="card-body border-0 p-0 mt-4">
-                     <div class="form-group">
-                        <select class="custom-select">
-                           <option selected="">Select Location</option>
-                           <option>Adelaide</option>
-                           <option>Brisbane</option>
-                           <option>Canberra</option>
-                           <option>Darwin</option>
-                           <option>Hobart</option>
-                           <option>Melbourne</option>
-                           <option>Perth</option>
-                           <option>Sydney</option>
-                        </select>
-                     </div>
-                     <div class="row">
-                        <div class="col">
-                           <input placeholder="Start Date" class="form-control" type="text" onfocus="(this.type='date')" id="date">
-                        </div>
-                        <div class="col">
-                           <input placeholder="End Date" class="form-control" type="text" onfocus="(this.type='date')" id="date">
-                        </div>
-                     </div>
-                     <div class="row mt-3">
-                        <div class="col-3 pr-0">
-                           <label class="pt-1">Assign Profile</label>
-                        </div>
-                        <div class="col-9 pl-0">
+         <div class="modal-body pb-0 agent-tour">
+            <div class="form-group">
+               <input type="email" class="form-control" aria-describedby="emailHelp" placeholder="Tour Name">
+            </div>
+            <div id="accordion" class="myacording-design">
+               <div class="card">
+                  <div class="card-header"> <a class="card-link collapsed" data-toggle="collapse" href="#new_tour" aria-expanded="false">Western Australia</a> </div>
+                  <div class="collapse show" data-parent="#accordion" id="new_tour">
+                     <div class="card-body border-0 p-0 mt-4">
+                        <div class="form-group">
                            <select class="custom-select">
-                           <option selected="">Select Profile</option>
-                           <option>Adelaide</option>
-                           <option>Brisbane</option>
-                        </select>
+                              <option selected="">Select Location</option>
+                              <option>Adelaide</option>
+                              <option>Brisbane</option>
+                              <option>Canberra</option>
+                              <option>Darwin</option>
+                              <option>Hobart</option>
+                              <option>Melbourne</option>
+                              <option>Perth</option>
+                              <option>Sydney</option>
+                           </select>
+                        </div>
+                        <div class="row">
+                           <div class="col">
+                              <input placeholder="Start Date" class="form-control" type="text" onfocus="(this.type='date')" id="date">
+                           </div>
+                           <div class="col">
+                              <input placeholder="End Date" class="form-control" type="text" onfocus="(this.type='date')" id="date">
+                           </div>
+                        </div>
+                        <div class="row mt-3">
+                           <div class="col-3 pr-0">
+                              <label class="pt-1">Assign Profile</label>
+                           </div>
+                           <div class="col-9 pl-0">
+                              <select class="custom-select">
+                              <option selected="">Select Profile</option>
+                              <option>Adelaide</option>
+                              <option>Brisbane</option>
+                           </select>
+                           </div>
                         </div>
                      </div>
                   </div>
                </div>
             </div>
-         </div>
-                  <div id="accordion" class="myacording-design">
-            <div class="card">
-               <div class="card-header"> <a class="card-link collapsed" data-toggle="collapse" href="#new_tour-2" aria-expanded="false">Western Australia</a> </div>
-               <div class="collapse" data-parent="#accordion" id="new_tour-2">
-                  <div class="card-body border-0 p-0 mt-4">
-                     <div class="form-group">
-                        <select class="custom-select">
-                           <option selected="">Select Location</option>
-                           <option>Adelaide</option>
-                           <option>Brisbane</option>
-                           <option>Canberra</option>
-                           <option>Darwin</option>
-                           <option>Hobart</option>
-                           <option>Melbourne</option>
-                           <option>Perth</option>
-                           <option>Sydney</option>
-                        </select>
-                     </div>
-                     <div class="row">
-                        <div class="col">
-                           <input placeholder="Start Date" class="form-control" type="text" onfocus="(this.type='date')" id="date">
-                        </div>
-                        <div class="col">
-                           <input placeholder="End Date" class="form-control" type="text" onfocus="(this.type='date')" id="date">
-                        </div>
-                     </div>
-                     <div class="row mt-3">
-                        <div class="col-3 pr-0">
-                           <label class="pt-1">Assign Profile</label>
-                        </div>
-                        <div class="col-9 pl-0">
+                     <div id="accordion" class="myacording-design">
+               <div class="card">
+                  <div class="card-header"> <a class="card-link collapsed" data-toggle="collapse" href="#new_tour-2" aria-expanded="false">Western Australia</a> </div>
+                  <div class="collapse" data-parent="#accordion" id="new_tour-2">
+                     <div class="card-body border-0 p-0 mt-4">
+                        <div class="form-group">
                            <select class="custom-select">
-                           <option selected="">Select Profile</option>
-                           <option>Adelaide</option>
-                           <option>Brisbane</option>
-                        </select>
+                              <option selected="">Select Location</option>
+                              <option>Adelaide</option>
+                              <option>Brisbane</option>
+                              <option>Canberra</option>
+                              <option>Darwin</option>
+                              <option>Hobart</option>
+                              <option>Melbourne</option>
+                              <option>Perth</option>
+                              <option>Sydney</option>
+                           </select>
+                        </div>
+                        <div class="row">
+                           <div class="col">
+                              <input placeholder="Start Date" class="form-control" type="text" onfocus="(this.type='date')" id="date">
+                           </div>
+                           <div class="col">
+                              <input placeholder="End Date" class="form-control" type="text" onfocus="(this.type='date')" id="date">
+                           </div>
+                        </div>
+                        <div class="row mt-3">
+                           <div class="col-3 pr-0">
+                              <label class="pt-1">Assign Profile</label>
+                           </div>
+                           <div class="col-9 pl-0">
+                              <select class="custom-select">
+                              <option selected="">Select Profile</option>
+                              <option>Adelaide</option>
+                              <option>Brisbane</option>
+                           </select>
+                           </div>
                         </div>
                      </div>
                   </div>
                </div>
             </div>
+            <button type="button" class="btn btn-primary create-tour-sec w-100 addLocation mb-3" data-count="1">Add Location <i class="fa fa-fw fa-plus text-white"></i> </button>
          </div>
-         <button type="button" class="btn btn-primary create-tour-sec w-100 addLocation mb-3" data-count="1">Add Location <i class="fa fa-fw fa-plus text-white"></i> </button>
       </div>
    </div>
-</div>
 </div>
 
 <div class="modal fade upload-modal" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-<div class="modal-dialog modal-dialog-centered" role="document">
-   <div class="modal-content basic-modal">
-      <div class="modal-header">
-         <h5 class="modal-title" id="exampleModal">Edit Tour</h5>
-         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-         <span aria-hidden="true"><img src="{{ asset('assets/app/img/newcross.png')}}" class="img-fluid img_resize_in_smscreen"></span>
-         </button>
-      </div>
-      <div class="modal-body pb-0 agent-tour">
-         <div class="form-group">
-            <input type="email" class="form-control" aria-describedby="emailHelp" placeholder="Tour Name">
+   <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content basic-modal">
+         <div class="modal-header">
+            <h5 class="modal-title" id="exampleModal">Edit Tour</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true"><img src="{{ asset('assets/app/img/newcross.png')}}" class="img-fluid img_resize_in_smscreen"></span>
+            </button>
          </div>
-         <div id="accordion" class="myacording-design">
-            <div class="card">
-               <div class="card-header"> <a class="card-link collapsed" data-toggle="collapse" href="#new_tour" aria-expanded="false">Western Australia</a> </div>
-               <div class="collapse show" data-parent="#accordion" id="new_tour">
-                  <div class="card-body border-0 p-0 mt-4">
-                     <div class="form-group">
-                        <select class="custom-select">
-                           <option selected="">Select Location</option>
-                           <option>Adelaide</option>
-                           <option>Brisbane</option>
-                           <option>Canberra</option>
-                           <option>Darwin</option>
-                           <option>Hobart</option>
-                           <option>Melbourne</option>
-                           <option>Perth</option>
-                           <option>Sydney</option>
-                        </select>
-                     </div>
-                     <div class="row">
-                        <div class="col">
-                           <input placeholder="Start Date" class="form-control" type="text" onfocus="(this.type='date')" id="date">
-                        </div>
-                        <div class="col">
-                           <input placeholder="End Date" class="form-control" type="text" onfocus="(this.type='date')" id="date">
-                        </div>
-                     </div>
-                     <div class="row mt-3">
-                        <div class="col-3 pr-0">
-                           <label class="pt-1">Assign Profile</label>
-                        </div>
-                        <div class="col-9 pl-0">
+         <div class="modal-body pb-0 agent-tour">
+            <div class="form-group">
+               <input type="email" class="form-control" aria-describedby="emailHelp" placeholder="Tour Name">
+            </div>
+            <div id="accordion" class="myacording-design">
+               <div class="card">
+                  <div class="card-header"> <a class="card-link collapsed" data-toggle="collapse" href="#new_tour" aria-expanded="false">Western Australia</a> </div>
+                  <div class="collapse show" data-parent="#accordion" id="new_tour">
+                     <div class="card-body border-0 p-0 mt-4">
+                        <div class="form-group">
                            <select class="custom-select">
-                           <option selected="">Select Profile</option>
-                           <option>Adelaide</option>
-                           <option>Brisbane</option>
-                        </select>
+                              <option selected="">Select Location</option>
+                              <option>Adelaide</option>
+                              <option>Brisbane</option>
+                              <option>Canberra</option>
+                              <option>Darwin</option>
+                              <option>Hobart</option>
+                              <option>Melbourne</option>
+                              <option>Perth</option>
+                              <option>Sydney</option>
+                           </select>
+                        </div>
+                        <div class="row">
+                           <div class="col">
+                              <input placeholder="Start Date" class="form-control" type="text" onfocus="(this.type='date')" id="date">
+                           </div>
+                           <div class="col">
+                              <input placeholder="End Date" class="form-control" type="text" onfocus="(this.type='date')" id="date">
+                           </div>
+                        </div>
+                        <div class="row mt-3">
+                           <div class="col-3 pr-0">
+                              <label class="pt-1">Assign Profile</label>
+                           </div>
+                           <div class="col-9 pl-0">
+                              <select class="custom-select">
+                              <option selected="">Select Profile</option>
+                              <option>Adelaide</option>
+                              <option>Brisbane</option>
+                           </select>
+                           </div>
                         </div>
                      </div>
                   </div>
                </div>
             </div>
-         </div>
 
-         <button type="button" class="btn btn-primary create-tour-sec w-100 addLocation mb-3" data-count="1">Add Location <i class="fa fa-fw fa-plus text-white"></i> </button>
+            <button type="button" class="btn btn-primary create-tour-sec w-100 addLocation mb-3" data-count="1">Add Location <i class="fa fa-fw fa-plus text-white"></i> </button>
+         </div>
       </div>
    </div>
-</div>
 </div>
 
 @include('agent.dashboard.partials.playmates-modal')
