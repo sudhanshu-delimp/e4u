@@ -231,7 +231,7 @@ class NotificationController extends BaseController
             $item->user_member_id = isset($item->from_user_data->member_id) ? $item->from_user_data->member_id : 'NA';
             $item->user_name = isset($item->from_user_data->name) ? $item->from_user_data->name: 'NA';
             $item->user_message = isset($item->title) ? $item->title : 'NA';
-            $dropdown = '<div class="dropdown no-arrow ml-3">
+            $dropdown = '<div class="dropdown no-arrow">
                                              <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                              <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
                                              </a>

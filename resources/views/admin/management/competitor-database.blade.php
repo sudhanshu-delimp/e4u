@@ -76,7 +76,7 @@
                                             <td>01-03-2021</td>
                                             <td><img src="{{ asset('assets/app/img/actionone.png')}}" class="img-fluid img_resize_in_smscreen"></td>
                                             <td>
-                                                <div class="dropdown no-arrow ml-3">
+                                                <div class="dropdown no-arrow">
                                                     <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                         <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
                                                     </a>
@@ -99,7 +99,7 @@
                                                 <img src="{{ asset('assets/app/img/actiontwo.png')}}" class="img-fluid img_resize_in_smscreen">
                                             </td>
                                             <td>
-                                                <div class="dropdown no-arrow ml-3">
+                                                <div class="dropdown no-arrow">
                                                     <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                         <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
                                                     </a>
