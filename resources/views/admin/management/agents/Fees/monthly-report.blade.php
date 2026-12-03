@@ -50,7 +50,7 @@
             <div class="col-md-12">
 
                 <div class="table-responsive common-card">
-                    <table class="table " id="commissionStatementTable">
+                    <table class="table w-100" id="commissionStatementTable">
                         <thead class="table-bg">
                             <tr>
                                 <th>Report Date</th>
