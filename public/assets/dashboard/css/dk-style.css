@@ -6812,6 +6812,7 @@ div.myacording-design .card .card-body p {
 
 .request-active {
     color: #027f00 !important;
+    font-weight: 600;
 }
 
 form.v-form-design .form-group {
