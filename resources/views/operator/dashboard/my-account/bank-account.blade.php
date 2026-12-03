@@ -73,7 +73,7 @@ authentification is applied for any changes to your Bank Account details.
             </div>
             <div class="row">
                 <div class="col-md-12 mt-2">
-                    <div id="table-sec" class="table-responsive-xl">
+                    <div id="table-sec" class="table-responsive">
                         <table class="table" id="bankAccountTable">
                             <thead class="opr-table-bg">
                                 <tr>

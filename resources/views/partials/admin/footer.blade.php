@@ -1,39 +1,35 @@
-        <a class="scroll-to-top rounded" href="#page-top">
-            <i class="fas fa-angle-up"></i>
-        </a>
-
-        <div class="modal fade upload-modal" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+<div class="modal fade upload-modal" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
             aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">
-                            <img src="{{ asset('assets/app/img/logout-red.png') }}" class="log--out--pic">
-                            Logout
-                        </h5>
-                        <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">
-                                <img src="{{ asset('assets/app/img/newcross.png') }}"
-                                    class="img-fluid img_resize_in_smscreen">
-                            </span>
-                        </button>
-                    </div>
-                    <div class="modal-body text-center">
-                        <h5 class="my-0 custom_modal_text">
-                            Are you sure that you want to logout?
-                        </h5>
-                    </div>
-                    <div class="modal-footer justify-content-center pt-0">
-                       
-                        <form method="POST" action="{{ route('admin.logout') }}">
-                            @csrf
-                            <button type="submit" class="btn-success-modal">Logout</button>
-                        </form>
-                         <button class="btn-cancel-modal" type="button" data-dismiss="modal">Cancel</button>
-                    </div>
-                </div>
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    <img src="{{ asset('assets/app/img/logout-red.png') }}" class="log--out--pic">
+                    Logout
+                </h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">
+                        <img src="{{ asset('assets/app/img/newcross.png') }}"
+                            class="img-fluid img_resize_in_smscreen">
+                    </span>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                <h5 class="my-0 custom_modal_text">
+                    Are you sure that you want to logout?
+                </h5>
+            </div>
+            <div class="modal-footer justify-content-center pt-0">
+                
+                <form method="POST" action="{{ route('admin.logout') }}">
+                    @csrf
+                    <button type="submit" class="btn-success-modal">Logout</button>
+                </form>
+                    <button class="btn-cancel-modal" type="button" data-dismiss="modal">Cancel</button>
             </div>
         </div>
+    </div>
+</div>
         <!-- Bootstrap core JavaScript-->
         <script src="{{ asset('assets/dashboard/vendor/jquery/jquery.min.js') }}"></script>
         

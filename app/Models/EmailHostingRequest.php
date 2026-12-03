@@ -104,4 +104,8 @@ class EmailHostingRequest extends Model
   {
     return $this->morphMany(PaymentItem::class, 'item');
   }
+  // public function paymentHistory()
+  // {
+  //   return $this->hasOne(PaymentHistory::class, 'payment_transaction_id','transaction_id');
+  // }
 }

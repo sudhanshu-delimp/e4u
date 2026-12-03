@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\BaseController;
 use App\Models\AgentCommission;
 use App\Models\OperatorMonthlyReport;
-use App\Models\OperatorMonthlyReportQuery;
+use App\Models\MonthlyReportQuery;
 use App\Models\PaymentHistory;
 use App\Models\PaymentItem;
 use App\Models\State;
@@ -61,7 +61,7 @@ class OperatorMonthlyReportController extends BaseController
   public function monthlyReport()
   {
     //$calculateServiceObj = (new CalculateOperatorFeeService);
-    //$feeData = $calculateServiceObj->getOperatorFeeDetails(3);
+    //$feeData = $calculateServiceObj->getOperatorFeeDetails(1);
     //dd($feeData);
     return view('admin.management.operator.fees.monthly-fee-reports');
   }
@@ -108,7 +108,7 @@ class OperatorMonthlyReportController extends BaseController
   private function reportDataPagination($start, $limit, $order_key, $dir)
   {
     $userId = auth()->user()->id;
-    $reports = OperatorMonthlyReport::with('operator', 'operatorMonthlyReportQuery');
+    $reports = OperatorMonthlyReport::with('operator', 'monthlyReportQuery');
 
     $search = request()->input('search.value');
 
@@ -138,7 +138,7 @@ class OperatorMonthlyReportController extends BaseController
 
     foreach ($reports as $item) {
       $approvedDate = "";
-      $queryCount = $item->operatorMonthlyReportQuery->where('status', 'query')->where('notes', '!=', "")->count();
+      $queryCount = $item->monthlyReportQuery->where('status', 'query')->where('notes', '!=', "")->count();
       $item->reportDate = Carbon::parse($item->report_date)->format('d-m-Y');
       $fromDate = Carbon::parse($item->billing_period_from)->format('d-m-Y');
       $toDate = Carbon::parse($item->billing_period_to)->format('d-m-Y');
@@ -175,7 +175,7 @@ class OperatorMonthlyReportController extends BaseController
       if ($item->status == 'pending') {
         //Approve
         if ($this->editAccessEnabled) {
-          $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Approve</a>';
+          $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Approve</a><div class="dropdown-divider"></div>';
           $divider = '<div class="dropdown-divider"></div>';
 
 
@@ -188,7 +188,7 @@ class OperatorMonthlyReportController extends BaseController
         if ($this->editAccessEnabled) {
           $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayOperatorRreport"><i class="fa fa-star"></i>Pay</a>';
 
-          $dropDown .= '<div class="dropdown-divider"></div><a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="pending"  id="updateMonthlyReportStatus"><i class="fa fa-search-minus"></i>Pending</a>';
+          $dropDown .= '<div class="dropdown-divider"></div><a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="pending"  id="updateMonthlyReportStatus"><i class="fa fa-search-minus"></i>Pending</a><div class="dropdown-divider"></div>';
           $divider = '<div class="dropdown-divider"></div>';
         }
       } else if ($item->status == 'paid') {
@@ -280,7 +280,7 @@ class OperatorMonthlyReportController extends BaseController
           if ($status == 'query' || $status == 'query_resolved') {
             $userId = auth()->user()->id;
             $userType = auth()->user()->type;
-            $reportQueryObj = (new OperatorMonthlyReportQuery);
+            $reportQueryObj = (new MonthlyReportQuery);
             $reportQueryObj->fee_report_id = $id;
             $reportQueryObj->status = $status;
             $reportQueryObj->submitted_by = $userId;
@@ -337,7 +337,7 @@ class OperatorMonthlyReportController extends BaseController
     $data = $request->all();
     if (isset($data['id']) && $data['id'] > 0) {
       $id = $data['id'];
-      $queryObj = (new OperatorMonthlyReportQuery);
+      $queryObj = (new MonthlyReportQuery);
 
       $queryData = $queryObj->with('submittedBy')
         ->where('fee_report_id', $id)

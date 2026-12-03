@@ -29,15 +29,16 @@ class CalculateOperatorFeeService
             $report = OperatorMonthlyReport::where('id', $reportId)->first();
 
             $variable =  VariablAgentOperator::where('fee_for', 'operator')->first();
-            $operatorCommission = 2;
+            $operatorVariableCommission = 2;
             if ($variable) {
-                $operatorCommission = (is_null($variable->amount)) ? 2 : $variable->amount;
+                $operatorVariableCommission = (is_null($variable->amount)) ? 2 : $variable->amount;
                 $amountType = $variable->amount_type;
             }
 
             $billingStartDate = $report->billing_period_from;
             $billingEndDate = $report->billing_period_to;
             $agentMemberId = $report->agent?->member_id ?? '';
+            $operatorCommission = ($report->commission_amount > 0) ? $report->commission_amount : $operatorVariableCommission;
 
             $billingStartDate = Carbon::parse($billingStartDate)->format('Y-m-d');
             $billingEndDate = Carbon::parse($billingEndDate)->format('Y-m-d');
@@ -96,6 +97,7 @@ class CalculateOperatorFeeService
                             );
                         },
                         'items.item',
+                        'itemsMany.item',
                     ])
                     ->where('agent_id', (int)$agentId)
                     ->whereBetween('commission_date', [$billingStartDate." 00:00:00", $billingEndDate." 23:59:59"])
@@ -131,6 +133,34 @@ class CalculateOperatorFeeService
                             'total_commission_amount' => $total_commission_amount,
                             'total_days' => $records->sum(function ($record) {
 
+                                $totalDays = 0;
+
+                                if ($record->itemsMany && $record->itemsMany->isNotEmpty()) {
+                                    foreach ($record->itemsMany as $manyItem) {
+
+                                        if (in_array($manyItem->item_type, [
+                                            \App\Models\MassageBumpup::class,
+                                            \App\Models\EscortBumpup::class,
+                                        ])) {
+                                            continue;
+                                        }
+                                        $item = $manyItem->item;
+
+                                        if (!$item || empty($item->start_date) || empty($item->end_date)) {
+                                            continue;
+                                        }
+                                        $format = preg_match('/^\d{2}-\d{2}-\d{4}$/', $item->start_date)
+                                            ? 'd-m-Y'
+                                            : 'Y-m-d';
+                                        $start = Carbon::createFromFormat($format, $item->start_date);
+                                        $end   = Carbon::createFromFormat($format, $item->end_date);
+                                        $totalDays += $start->diffInDays($end) + 1;
+                                    }
+                                    return $totalDays;
+                                }
+                            }),
+                            /* 'total_days' => $records->sum(function ($record) {
+
                                 if (in_array($record->items->item_type, [
                                     \App\Models\MassageBumpup::class,
                                     \App\Models\EscortBumpup::class,
@@ -152,7 +182,7 @@ class CalculateOperatorFeeService
                                 $end   = Carbon::createFromFormat($format, $item->end_date);
 
                                 return $start->diffInDays($end) + 1;
-                            }),
+                            }), */
                         ];
                     })->values();
                 }
@@ -164,7 +194,8 @@ class CalculateOperatorFeeService
         if ($result->isNotEmpty()) {
 
             $result = $result->groupBy('user_type');
-            $feeDetails = $this->calculateFeeDetails($commissions, $operatorCommission);
+            //$feeDetails = $this->calculateFeeDetails($commissions, $operatorCommission);
+            $feeDetails = $this->calculateFeeDetailsMany($commissions, $operatorCommission);
             
             foreach ($result as $userType => $rows) {
                
@@ -313,5 +344,151 @@ class CalculateOperatorFeeService
             ];
         });
         return  $result;
+    }
+
+    private function calculateFeeDetailsMany($reports, $commissionPercent = 2)
+    {
+        $result = $reports->groupBy('user_id')->map(function ($rows) use ($commissionPercent) {
+
+            $summary = [
+                'P'   => ['days' => 0, 'purchase' => 0, 'commission' => 0],
+                'G'   => ['days' => 0, 'purchase' => 0, 'commission' => 0],
+                'S'   => ['days' => 0, 'purchase' => 0, 'commission' => 0],
+                'PU'  => ['days' => 0, 'purchase' => 0, 'commission' => 0],
+                'EBU' => ['days' => 0, 'purchase' => 0, 'commission' => 0],
+                'MBU' => ['days' => 0, 'purchase' => 0, 'commission' => 0],
+            ];
+
+            foreach ($rows as $row) {
+
+                // Get multiple items, otherwise use the single item
+                $items = collect($row->itemsMany ?? []);
+
+                if ($items->isEmpty() && $row->items) {
+                    $items = collect([$row->items]);
+                }
+
+                foreach ($items as $paymentItem) {
+
+                    $itemType = data_get($paymentItem, 'item_type');
+                    $item = data_get($paymentItem, 'item');
+
+                    if (!$item) {
+                        continue;
+                    }
+
+                    $purchase = (float) data_get($item, 'paid_rate', 0);
+                    $commission = round(($purchase * $commissionPercent) / 100, 2 );
+
+                    // Calculate days
+                    $days = 0;
+
+                    $startDate = data_get($item, 'start_date');
+                    $endDate = data_get($item, 'end_date');
+
+                    if (!empty($startDate) && !empty($endDate)) {
+
+                        $format = preg_match('/^\d{2}-\d{2}-\d{4}$/', $startDate)
+                            ? 'd-m-Y'
+                            : 'Y-m-d';
+
+                        $start = Carbon::createFromFormat($format, $startDate);
+                        $end = Carbon::createFromFormat($format, $endDate);
+
+                        $days = $start->diffInDays($end) + 1;
+                    }
+
+                    /*
+                 * Escort Membership
+                 */
+                    if ($row->user_type == 3 && $itemType == \App\Models\Purchase::class) {
+
+                        switch ((int) data_get($item, 'membership')) {
+
+                            case 1:
+                                $key = 'P';
+                                break;
+
+                            case 2:
+                                $key = 'G';
+                                break;
+
+                            case 3:
+                                $key = 'S';
+                                break;
+
+                            default:
+                                $key = null;
+                        }
+
+                        if ($key) {
+                            $summary[$key]['days'] += $days;
+                            $summary[$key]['purchase'] += $purchase;
+                            $summary[$key]['commission'] += $commission;
+                        }
+
+                        /*
+                 * Escort Pinup
+                 */
+                    } elseif ($row->user_type == 3 && $itemType == \App\Models\EscortPinup::class) {
+
+                        $summary['PU']['days'] += $days;
+                        $summary['PU']['purchase'] += $purchase;
+                        $summary['PU']['commission'] += $commission;
+
+                        /*
+                 * Escort Bumpup
+                 */
+                    } elseif ($row->user_type == 3 && $itemType == \App\Models\EscortBumpup::class) {
+
+                        $summary['EBU']['days'] = 0;
+                        $summary['EBU']['purchase'] += $purchase;
+                        $summary['EBU']['commission'] += $commission;
+
+                        /*
+                 * Massage Pinup
+                 */
+                    } elseif ($row->user_type == 4 && $itemType == \App\Models\MassagePinup::class) {
+
+                        $summary['PU']['days'] += $days;
+                        $summary['PU']['purchase'] += $purchase;
+                        $summary['PU']['commission'] += $commission;
+
+                        /*
+                 * Massage Bumpup
+                 */
+                    } elseif ($row->user_type == 4 && $itemType == \App\Models\MassageBumpup::class) {
+
+                        $summary['PU']['days'] = 0;
+                        $summary['MBU']['purchase'] += $purchase;
+                        $summary['MBU']['commission'] += $commission;
+                    }
+                }
+            }
+
+            // Format amounts after all calculations
+            foreach ($summary as &$value) {
+                $value['purchase'] = number_format($value['purchase'], 2, '.', '');
+                $value['commission'] = number_format($value['commission'], 2, '.', '');
+            }
+            unset($value);
+
+            $firstRow = $rows->first();
+
+            return [
+                'user_id'   => $firstRow->user_id,
+                'user_type' => $firstRow->user_type,
+                'user_name' => $firstRow->user['name'] ?: $firstRow->user['business_name'],
+
+                'P'   => $summary['P'],
+                'G'   => $summary['G'],
+                'S'   => $summary['S'],
+                'PU'  => $summary['PU'],
+                'EBU' => $summary['EBU'],
+                'MBU' => $summary['MBU'],
+            ];
+        });
+
+        return $result;
     }
 }

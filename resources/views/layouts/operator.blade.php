@@ -15,6 +15,7 @@
                 @include('partials.operator.navigation')
 
                 @yield('content')
+                @include('partials.common.db_footer')
 
             </div>
             {{-- end main content --}}

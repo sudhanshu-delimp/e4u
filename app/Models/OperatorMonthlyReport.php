@@ -17,13 +17,16 @@ class OperatorMonthlyReport extends Model
         'country_id',
         'spend',
         'fees',
+        'commission_amount',
+        'amount_type',
         'agent_ids',
         'agent_fees',
         'status',
         'report_approved',
         'approved_by',
         'created_by',
-        'updated_by'
+        'updated_by',
+
     ];
 
     protected $casts = [

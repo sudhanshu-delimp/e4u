@@ -162,6 +162,7 @@ class CalculateAgentMonthlyFee extends Command
 
             $variable =  VariablAgentOperator::where('fee_for', 'operator')->first();
             $commission = 2;
+            $amountType = "percent";
             if ($variable) {
                 $commission = (is_null($variable->amount)) ? 2 : $variable->amount;
                 $amountType = $variable->amount_type;
@@ -252,6 +253,8 @@ class CalculateAgentMonthlyFee extends Command
                         $reportObj->country_id = $countryId;
                         $reportObj->spend = $totalSpend;
                         $reportObj->fees = $operatorFees;
+                        $reportObj->commission_amount = $commission;
+                        $reportObj->amount_type = $amountType;
                         if ($reportObj->save()) {
                             // Write code for email report
                             $notification = (new Notification);

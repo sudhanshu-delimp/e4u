@@ -12,7 +12,7 @@
             <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" aria-expanded="true"><b>Help?</b></span>
         </div>
         <div class="col-md-12">
-            <div class="card collapse" id="notes" style="">
+            <div class="card collapse" id="notes">
                 <div class="card-body">
                     <p class="notes"><b>Notes:</b> </p>
 
@@ -33,32 +33,25 @@
             </div>
         </div>
     </div>
-    {{-- end --}}
-
     <div class="row">
         <div class="col-md-12">
-
-            <div class="row">
-                <div class="col-md-12 mt-2">
-                    <div id="table-sec" class="table-responsive-xl">
-                        <table class="table w-100" id="commissionStatementTable">
-                            <thead class="table-bg">
-                                <tr>
-                                    <th>Date Issued</th>
-                                    <th>Billing Period</th>
-                                    <th>Territory</th>
-                                    <th>Operator</th>
-                                    <th>Spend</th>
-                                    <th>Fees</th>
-                                    <th>Status</th>
-                                    <th>Date Approved</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody class="table-content"></tbody>
-                        </table>
-                    </div>
-                </div>
+            <div id="table-sec" class="table-responsive common-card">
+                <table class="table w-100" id="commissionStatementTable">
+                    <thead class="table-bg">
+                        <tr>
+                            <th>Date Issued</th>
+                            <th>Billing Period</th>
+                            <th>Territory</th>
+                            <th>Operator</th>
+                            <th>Spend</th>
+                            <th>Fees</th>
+                            <th>Status</th>
+                            <th>Date Approved</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table-content"></tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -321,7 +314,7 @@
             });
 
         /*** call monthly detail */
-       /*  $(document).on('click', '#getMontlyViewReportPage', function() {
+         $(document).on('click', '#getMontlyViewReportPage', function() {
             let id = $(this).data('id');
             var url = "{{ route('admin.operator.view.monthly.detail') }}";
             $('#viewMonthlyReportModel').modal('show');
@@ -345,7 +338,7 @@
                      alert("Error loading form");
                  }
              });
-        }); */
+        }); 
 
         /* $(document).on('click', '#openQueryModel', function() {
             $('#queryForm')[0].reset();

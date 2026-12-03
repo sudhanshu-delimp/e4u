@@ -345,8 +345,8 @@ class EmailHostingRequestService
       $paymentHistory = PaymentHistory::create([
         'user_id'        => $metadata['user_id'],
         'completed_by'   => $metadata['completed_by'] ?? null,
-        'created_at'   => $metadata['user_id'] ?? null,
-        'updated_at'   => $metadata['user_id'] ?? null,
+        'created_by'   => $metadata['user_id'] ?? null,
+        'updated_by'   => $metadata['user_id'] ?? null,
         'ref_no'         => $metadata['ref_no'] ?? null,
         'amount'         => (float) ($metadata['amount'] ?? 0),
         'gst_amount'     => (float) ($metadata['gst_amount'] ?? 0),
@@ -365,8 +365,11 @@ class EmailHostingRequestService
 
       // Deduct wallet amount
       $walletUsedAmount = (float) ($metadata['wallet_amount'] ?? 0);
-      $wallet = Wallet::where('user_id',  $metadata['user_id'])->first();
-      $wallet->decrement('balance', $walletUsedAmount);
+
+      if ($walletUsedAmount > 0) {
+        $wallet = Wallet::where('user_id', $metadata['user_id'])->first();
+        $wallet->decrement('balance', $walletUsedAmount);
+      }
 
 
       // Create payment item
@@ -380,16 +383,23 @@ class EmailHostingRequestService
         'ref'         => $request->ref_number,
         'member_id'   => $user->member_id,
         'member_name' => $user->name,
+        'payment' => $paymentHistory,
         'console'     => $metadata['console'] ?? 'EC',
       ];
 
-      $invoicePdf = Pdf::loadView('emails.escort.email-hosting-invoice', [
-        'metadata'    => $metadata,
-        'chargeData'  => $chargeData,
-        'paymentHistory'  => $paymentHistory,
-        'user' => $user,
-        'paymentDate' => now()->format('d-m-Y'),
-      ])->output();
+      // $invoicePdf = Pdf::loadView('emails.escort.email-hosting-invoice', [
+      //   'metadata'    => $metadata,
+      //   'chargeData'  => $chargeData,
+      //   'paymentHistory'  => $paymentHistory,
+      //   'user' => $user,
+      //   'paymentDate' => now()->format('d-m-Y'),
+      // ])->output();
+
+    $invoicePdf = PDF::loadView(
+        'partials.common.tax-invoice',[
+            'payment' => $paymentHistory,
+            'print' => true]
+    )->output();
 
 
       $this->sendEmailHostingMail($request, $mailData, $invoicePdf);
@@ -400,9 +410,23 @@ class EmailHostingRequestService
   public function sendEmailHostingMail(object $emailHosting, array $mailData, $invoicePdf)
   {
     try {
+      $agent = null;
 
+      if ($emailHosting->user->is_agent_assign == 1)
+        $agent = User::where('id', $emailHosting->user->assigned_agent_id)->first();
 
-      Mail::to($emailHosting->email)->send(new EmailHostingRequestMail($mailData, $invoicePdf));
+      if ($emailHosting->createdBy &&  $emailHosting->createdBy->email &&  $emailHosting->user_id != $emailHosting->createdBy->id) {
+
+        $agentMail = $emailHosting->createdBy->email;
+        Mail::to($agentMail)->cc($emailHosting->email)->send(new EmailHostingRequestMail($mailData, $invoicePdf));
+      } else {
+        $mail =  Mail::to($emailHosting->email);
+        if ($agent && !empty($agent) && !empty($agent->email))
+          $mail->cc($agent->email);
+
+        $mail->send(new EmailHostingRequestMail($mailData, $invoicePdf));
+      }
+
       $contactPreferences = $emailHosting->contact_preference;
       $preferredContactMethod = collect($contactPreferences)->map(fn($method) => ucfirst($method))->implode(' and ');
 

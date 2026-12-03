@@ -18,7 +18,7 @@
    <div class="d-flex align-items-center justify-content-start mt-5 flex-wrap col-lg-12">
        <h1 class="h1">>Code of Conduct</h1>
    </div>
-   <div class="col-md-12 my-4">
+   <div class="col-md-12">
       <div class="back-to-dashboard">
          <a href="{{ url()->previous() ?? route('user.add-report') }}">
              <img src="{{ asset('assets/dashboard/img/crossimg.png') }}" alt="Back To Dashboard">
@@ -26,7 +26,7 @@
      </div>
    </div>
 </div>
-   <div class="row my-5">
+   <div class="row">
       <div class="col-md-10 ">
          <h2 class="h2">Ethical reporting</h2>
          <p>Viewers are required to maintain a high standard of ethics when reporting their experience
