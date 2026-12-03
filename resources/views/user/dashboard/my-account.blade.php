@@ -20,10 +20,7 @@
     </style>
 @endsection
 @section('content')
-    <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
-
-        <!--middle content end here-->
-        <!-- Page Heading -->
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
         <div class="row">
             <div class="custom-heading-wrapper col-md-12">
                 <h1 class="h1">My Account</h1>
@@ -31,8 +28,8 @@
                     aria-expanded="true"><b>Help?</b></span>
             </div>
 
-            <div class="col-md-12 mb-4">
-                <div class="card collapse" id="notes" style="">
+            <div class="col-md-12">
+                <div class="card collapse" id="notes">
                     <div class="card-body help_center">
                        <h3 class="NotesHeader"><b>Notes:</b></h3>
                         <ol>
@@ -188,13 +185,10 @@
                                 </div>
                             </div>
                         </div>
+                    </form>
                 </div>
-                
-                </form>
             </div>
-
         </div>
-    </div>
     </div>
 @endsection
 @push('script')

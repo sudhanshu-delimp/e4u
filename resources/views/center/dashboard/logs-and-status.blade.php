@@ -1,6 +1,6 @@
 @extends('layouts.center')
 @section('content')
-    <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
         <!-- Page Heading -->
         <div class="row">
             <!-- Page Heading -->
@@ -17,7 +17,7 @@
                 </div>
             </div>
             <div class="col-md-12">
-                <div class="card collapse" id="notes" style="">
+                <div class="card collapse" id="notes">
                     <div class="card-body">
                        <h3 class="NotesHeader"><b>Notes:</b></h3>
                         <ol>
@@ -35,53 +35,53 @@
             </div>
         </div>
 
-            <!-- Logs & Status -->
-            @if ($logAndStatus)
-                <div class="row">
-                    <div class="col-md-6 mb-4 ">
-                        <div class="table-responsive common-card">
-                            <table class="table table-bordered">
-                                <thead style="background-color: #0C223D; color: #ffffff;">
-                                    <tr>
-                                        <th colspan="4" class="text-center">Logs & Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="icon-col"><i class="fas fa-sign-in-alt"></i></td>
-                                        <td>Login count</td>
-                                        <td class="text-center" colspan="2">{{ $logAndStatus->login_count ?? '' }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="icon-col"><i class="fas fa-clock"></i></td>
-                                        <td>Last login</td>
-                                        <td class="text-center" colspan="2">
-                                            {{ $getLastLoginTime ?? '' }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="icon-col"><i class="fas fa-map"></i></td>
-                                        <td> Home State</td>
-                                        <td class="text-center" colspan="2">{{ $state ?? '' }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="icon-col"><i class="fas fa-key"></i></td>
-                                        <td>Password expiry</td>
-                                        <td class="text-center" id="passwordExpiryText">{{ $passwordExpiryText ?? '' }}</td>
-                                        <td class="text-center">
-                                            <button type="submit" class="save_profile_btn" data-target="#resetPasswordDate"
-                                                data-toggle="modal">Change</button>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
+        <!-- Logs & Status -->
+        @if ($logAndStatus)
+            <div class="row">
+                <div class="col-md-6 mb-4 ">
+                    <div class="table-responsive common-card">
+                        <table class="table table-bordered">
+                            <thead style="background-color: #0C223D; color: #ffffff;">
+                                <tr>
+                                    <th colspan="4" class="text-center">Logs & Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="icon-col"><i class="fas fa-sign-in-alt"></i></td>
+                                    <td>Login count</td>
+                                    <td class="text-center" colspan="2">{{ $logAndStatus->login_count ?? '' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="icon-col"><i class="fas fa-clock"></i></td>
+                                    <td>Last login</td>
+                                    <td class="text-center" colspan="2">
+                                        {{ $getLastLoginTime ?? '' }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="icon-col"><i class="fas fa-map"></i></td>
+                                    <td> Home State</td>
+                                    <td class="text-center" colspan="2">{{ $state ?? '' }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="icon-col"><i class="fas fa-key"></i></td>
+                                    <td>Password expiry</td>
+                                    <td class="text-center" id="passwordExpiryText">{{ $passwordExpiryText ?? '' }}</td>
+                                    <td class="text-center">
+                                        <button type="submit" class="save_profile_btn" data-target="#resetPasswordDate"
+                                            data-toggle="modal">Change</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-            @endif
+            </div>
+        @endif
     </div>
-    </div>
+
     {{-- reset password expiry date modal  --}}
     <div class="modal fade upload-modal" id="resetPasswordDate" tabindex="-1" role="dialog"
         aria-labelledby="resetPasswordDatelabel" aria-hidden="true" data-backdrop="static">

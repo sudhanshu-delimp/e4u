@@ -8,92 +8,69 @@ $addAccess = staffPageAccessPermission($securityLevel, 'add');
 $addAccessEnabled = isset($addAccess['yesNo']) && $addAccess['yesNo'] == 'yes';
 @endphp
 
-<!-- Content Wrapper -->
-<div id="content-wrapper" class="d-flex flex-column">
-    <!-- Main Content -->
-    <div id="content">
-        <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
-            <!--middle content-->
-            <div class="row">
-                <!-- Page Heading -->
-                <div class="custom-heading-wrapper col-md-12">
-                    <h1 class="h1">Manage Staff </h1>
-                    <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"
-                        style="font-size:16px"><b>Help?</b> </span>
-                </div>
-                <div class=" col-md-12 mb-4">
-                    <div class="card collapse" id="notes">
-                        <div class="card-body">
-                            <h3 class="NotesHeader"><b>Notes:</b> </h3>
-                            <ol>
-                                <li>Create and manage Staff here.</li>
-                                <li>Set the security level for Staff as well as granting access.</li>
-                            </ol>
-                        </div>
-                    </div>
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+    <!--middle content-->
+    <div class="row">
+        <!-- Page Heading -->
+        <div class="custom-heading-wrapper col-md-12">
+            <h1 class="h1">Manage Staff </h1>
+            <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"
+                style="font-size:16px"><b>Help?</b> </span>
+        </div>
+        <div class="col-md-12">
+            <div class="card collapse" id="notes">
+                <div class="card-body">
+                    <h3 class="NotesHeader"><b>Notes:</b> </h3>
+                    <ol>
+                        <li>Create and manage Staff here.</li>
+                        <li>Set the security level for Staff as well as granting access.</li>
+                    </ol>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="panel with-nav-tabs panel-warning">
-                        <div class="panel-body">
-                            <div class="tab-content">
-                                <div class="tab-pane fade active show" id="tab3warning">
-                                    <div class="row pb-3">
-                                        @if($addAccessEnabled)
-                                        <div class="col-lg-12 col-md-12 col-sm-12">
-                                            <div class="bothsearch-form" style="gap: 10px;">
-                                                <button type="button" class="btn-common" data-toggle="modal"
-                                                    data-target="#addStaffnew">Add New Staff Member</button>
-                                            </div>
-                                        </div>
-                                        @endif
-                                    </div>
-                                    <div class="table-responsive">
-                                        <table class="table mb-3 w-100" id="staff_data_table">
-                                            <thead class="table-bg">
-                                                <tr>
-                                                    <th scope="col">Staff ID</th>
-                                                    <th scope="col">Name</th>
-                                                    <th scope="col">Security</th>
-                                                    <th scope="col">Position</th>
-                                                    <th scope="col" style="width: 86px;">Mobile</th>
-                                                    <th scope="col">Email</th>
-                                                    <th scope="col">Logins</th>
-                                                    <th scope="col" style="width: 180px;">Last Login</th>
-                                                    <th scope="col">Status</th>
-                                                    <th scope="col">Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody class="table-content"></tbody>
-                                        </table>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel with-nav-tabs panel-warning">
+                <div class="panel-body">
+                    <div class="tab-content">
+                        <div class="tab-pane fade active show" id="tab3warning">
+                            <div class="row pb-3">
+                                @if($addAccessEnabled)
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    <div class="bothsearch-form" style="gap: 10px;">
+                                        <button type="button" class="btn-common" data-toggle="modal"
+                                            data-target="#addStaffnew">Add New Staff Member</button>
                                     </div>
                                 </div>
+                                @endif
+                            </div>
+                            <div class="table-responsive common-card">
+                                <table class="table mb-3 w-100" id="staff_data_table">
+                                    <thead class="table-bg">
+                                        <tr>
+                                            <th scope="col">Staff ID</th>
+                                            <th scope="col">Name</th>
+                                            <th scope="col">Security</th>
+                                            <th scope="col">Position</th>
+                                            <th scope="col" style="width: 86px;">Mobile</th>
+                                            <th scope="col">Email</th>
+                                            <th scope="col">Logins</th>
+                                            <th scope="col" style="width: 180px;">Last Login</th>
+                                            <th scope="col">Status</th>
+                                            <th scope="col">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="table-content"></tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
-        <!--middle content end here-->
     </div>
-    <!-- Footer -->
-    <footer class="sticky-footer bg-white">
-        <div class="container my-auto">
-            <div class="copyright text-center my-auto">
-                <span> </span>
-            </div>
-        </div>
-    </footer>
-    <!-- End of Footer -->
 </div>
-<!-- End of Page Wrapper -->
-<!-- Scroll to Top Button-->
-<a class="scroll-to-top rounded" href="#page-top">
-    <i class="fas fa-angle-up"></i>
-</a>
-
 <!-- add new staff member popupform -->
 <div class="modal fade upload-modal" id="addStaffnew" tabindex="-1" role="dialog" aria-labelledby="addStaffnewLabel"
     aria-hidden="true">

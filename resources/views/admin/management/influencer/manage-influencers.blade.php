@@ -37,15 +37,14 @@
 @endsection
 
 
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
-    {{-- Page Heading --}}
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
     <div class="row">
         <div class="col-md-12 custom-heading-wrapper">
             <h1 class="h1">Manage Influencers</h1>
             <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" aria-expanded="true"><b>Help?</b></span>
         </div>
         <div class="col-md-12">
-            <div class="card collapse" id="notes" style="">
+            <div class="card collapse" id="notes">
                 <div class="card-body">
                     <p class="notes"><b>Notes:</b> </p>
                     <ol>
@@ -57,73 +56,67 @@
             </div>
         </div>
     </div>
-    {{-- end --}}
 
     <div class="row">
         <div class="col-md-12">
+            <div class="table-responsive common-card">
+                <table class="table mb-3 w-100" id="ManageInfTable">
+                    <thead class="table-bg">
+                        <tr>
+                            <th scope="col">Member ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Agent (if applicable)</th>
+                            <th scope="col">Home State</th>
+                            <th scope="col">Mobile</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Appointed</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table-content">
+                        <tr>
+                            <td>E60458</td>
+                            <td>Mary</td>
+                            <td>Wayne Primrose</td>
+                            <td>Western Australia</td>
+                            <td>0438 028 728</td>
+                            <td>mary@gmail.com </td>
+                            <td>12-12-2024</td>
+                            <td><span class="custom_badge badge_pending">Pending</span></td>
+                            <td>
+                                <div class="dropdown no-arrow">
+                                    <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                        <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                    </a>
+                                    <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(-144px, 20px, 0px);" x-placement="bottom-end">
+                                        <a class="dropdown-item d-flex justify-content-start gap-10 align-items-center" href="#" data-target="#editInfluencer" data-toggle="modal">
+                                            <i class="fa fa-pen"></i> Edit </a>
 
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="table-responsive common-card">
-                        <table class="table mb-3 w-100" id="ManageInfTable">
-                            <thead class="table-bg">
-                                <tr>
-                                    <th scope="col">Member ID</th>
-                                    <th scope="col">Name</th>
-                                    <th scope="col">Agent (if applicable)</th>
-                                    <th scope="col">Home State</th>
-                                    <th scope="col">Mobile</th>
-                                    <th scope="col">Email</th>
-                                    <th scope="col">Appointed</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody class="table-content">
-                                <tr>
-                                    <td>E60458</td>
-                                    <td>Mary</td>
-                                    <td>Wayne Primrose</td>
-                                    <td>Western Australia</td>
-                                    <td>0438 028 728</td>
-                                    <td>mary@gmail.com </td>
-                                    <td>12-12-2024</td>
-                                    <td><span class="custom_badge badge_pending">Pending</span></td>
-                                    <td>
-                                        <div class="dropdown no-arrow">
-                                            <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-                                                <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
-                                            </a>
-                                            <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(-144px, 20px, 0px);" x-placement="bottom-end">
-                                                <a class="dropdown-item d-flex justify-content-start gap-10 align-items-center" href="#" data-target="#editInfluencer" data-toggle="modal">
-                                                    <i class="fa fa-pen"></i> Edit </a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item d-flex justify-content-start gap-10 align-items-center" href="#" data-target="#setUp" data-toggle="modal">
+                                            <i class="fa fa-wrench"></i> Set Up</a>
 
-                                                <div class="dropdown-divider"></div>
-                                                <a class="dropdown-item d-flex justify-content-start gap-10 align-items-center" href="#" data-target="#setUp" data-toggle="modal">
-                                                    <i class="fa fa-wrench"></i> Set Up</a>
+                                        <div class="dropdown-divider"></div>
 
-                                                <div class="dropdown-divider"></div>
-
-                                                <a class="dropdown-item d-flex justify-content-start gap-10 align-items-center" href="#"> <i class="fa fa-ban"></i> Suspend</a>
-                                                <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item d-flex justify-content-start gap-10 align-items-center" href="#"> <i class="fa fa-ban"></i> Suspend</a>
+                                        <div class="dropdown-divider"></div>
 
 
-                                                <a class="dropdown-item view-account-btn d-flex justify-content-start gap-10 align-items-center" href="#" data-toggle="modal" data-target="#viewInfluencer"> <i class="fa fa-eye "></i> View Account</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                            <tfoot class="bg-first">
-                                <tr>
-                                    <th colspan="3" class="text-left">Server time: <span>10:23:51 am</span></th>
-                                    <th colspan="3" class="text-center">Refresh time:<span>seconds</span></th>
-                                    <th colspan="3" class="text-right">Up time: <span>214 days & 09 hours 12 minutes</span></th>
-                                </tr>
-                            </tfoot>
-                        </table>
-                    </div>
-                </div>
+                                        <a class="dropdown-item view-account-btn d-flex justify-content-start gap-10 align-items-center" href="#" data-toggle="modal" data-target="#viewInfluencer"> <i class="fa fa-eye "></i> View Account</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot class="bg-first">
+                        <tr>
+                            <th colspan="3" class="text-left">Server time: <span>10:23:51 am</span></th>
+                            <th colspan="3" class="text-center">Refresh time:<span>seconds</span></th>
+                            <th colspan="3" class="text-right">Up time: <span>214 days & 09 hours 12 minutes</span></th>
+                        </tr>
+                    </tfoot>
+                </table>
             </div>
         </div>
     </div>

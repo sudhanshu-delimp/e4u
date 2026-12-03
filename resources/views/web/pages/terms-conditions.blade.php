@@ -2756,7 +2756,7 @@
                                                         <p>
                                                             E4U may provide Advertisers with access to a dedicated email
                                                             address in the format
-                                                            <a href="mailto:yourname@e4u.com.au">(MemberID)@e4u.com.au</a>
+                                                            <a href="javascript:void(0);">(MemberID)@e4u.com.au</a>
                                                             for a fee as displayed on the Website.
                                                         </p>
                                                     </div>

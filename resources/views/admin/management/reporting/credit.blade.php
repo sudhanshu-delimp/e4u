@@ -26,7 +26,7 @@
 </style>
 @endsection
 @section('content')
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
     <!--middle content-->
     <div class="row">
         <div class="custom-heading-wrapper col-md-12">
@@ -34,7 +34,7 @@
             <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"><b>Help?</b> </span>
         </div>
         <div class="col-md-12 ">
-            <div class="card collapse  mb-4" id="notes">
+            <div class="card collapse" id="notes">
                 <div class="card-body">
                     <h3 class="NotesHeader"><b>Notes:</b> </h3>
                     <ol>
@@ -57,7 +57,7 @@
                     </div>
                 </div>
             </div>
-            <div class="table-responsive membership--inner">
+            <div class="table-responsive common-card membership--inner">
                 <table class="table table-bordered text-center mb-0">
                     <colgroup>
                         <col style="width: 7%;">

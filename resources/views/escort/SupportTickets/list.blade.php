@@ -13,7 +13,7 @@
 </style>
 @endsection
 @section('content')
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
     <!-- Page Heading -->
     <div class="d-sm-flex align-items-center justify-content-between">
         <div class="custom-heading-wrapper">
@@ -49,7 +49,7 @@
      <div class="row">
         <div class="col-md-12 ">
             <div class="box-body table-responsive common-card">
-                <table class="table" id="supportTicketsTable">
+                <table class="table w-100" id="supportTicketsTable">
                     <thead id="table-sec" class="table-bg">
                         <tr>
                             <th>Ticket ID </th>

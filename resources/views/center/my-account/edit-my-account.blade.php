@@ -34,7 +34,7 @@
     </style>
 @stop
 @section('content')
-    <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
         <!--middle content start here-->
         <div class="row">
             <div class="custom-heading-wrapper col-md-12">
@@ -152,9 +152,22 @@
                                                             ABC Pty Ltd</span>
                                                     </div>
                                                 </label>
-                                                <input type="text" class="form-control" placeholder=" "
+                                                <div class="position-relative">
+                                                    <input type="text" class="form-control" placeholder=" "
                                                     name="entity_name" aria-describedby="emailHelp"
                                                     value="{{ $escort->entity_name }}">
+                                                    <button type="button"
+                                                        class="copy_btn"
+                                                        id="copyEntityInputBtn"
+                                                        title="Copy Entity Name"
+                                                        style="right: 8px; top: 50%; transform: translateY(-50%); z-index: 2;">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                                                            <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                                            <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                                                        </svg>
+                                                        <span class="copy-text ml-1" style="font-size: 11px;">Copy</span>
+                                                    </button>
+                                                </div>
                                             </div>
                                             <div class="form-group">
                                                 <label for="email" class="my-agent">Our Address </label>
@@ -178,11 +191,26 @@
 
                                             </div>
                                             <div class="form-group">
-                                                <label for="email">Mobile No.</label>
-                                                <input type="text" class="form-control form-back" placeholder=" "
-                                                    name="phone" maxlength="14"
-                                                    onkeyup="this.value = this.value.replace(/[^0-9 ]/g, '').replace(/\s+/g, ' ')"
-                                                    aria-describedby="emailHelp" value="{{ $escort->phone }}">
+                                                <label for="mobilePhoneInput">Mobile No.</label>
+                                                <div class="position-relative">
+                                                    <input type="text" class="form-control form-back" id="mobilePhoneInput" placeholder=" "
+                                                        name="phone" maxlength="14"
+                                                        onkeyup="this.value = this.value.replace(/[^0-9 ]/g, '').replace(/\s+/g, ' ')"
+                                                        aria-describedby="emailHelp" value="{{ $escort->phone }}"
+                                                        style="padding-right: 75px;">
+
+                                                    <button type="button"
+                                                        class="copy_btn"
+                                                        id="copyMobileInputBtn"
+                                                        title="Copy Mobile Number"
+                                                        style="right: 8px; top: 50%; transform: translateY(-50%); z-index: 2;">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                                                            <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                                            <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                                                        </svg>
+                                                        <span class="copy-text ml-1" style="font-size: 11px;">Copy</span>
+                                                    </button>
+                                                </div>
                                             </div>
                                             <div class="form-group">
                                                 <label for="Gender" class="my-agent common_help_icon    ">Home
@@ -1563,5 +1591,79 @@
             let year = date.getFullYear();
             return day + '-' + month + '-' + year;
         }
+
+        
+        $(document).on("click", "#copyPhoneBtn", function () {
+            let btn = $(this);
+            let phone = (btn.data("phone") || $("#escortPhoneText").text() || "").toString().trim();
+
+            if (!phone) return;
+
+            function afterCopy() {
+                // Direct paste PayID Number
+                $('input[name="PayID_NO"]').val(phone).trigger("input").trigger("change");
+
+                let textEl = btn.find(".copy-text");
+                textEl.text("Copied!");
+                btn.removeClass("btn-outline-secondary").addClass("btn-success");
+
+                setTimeout(function () {
+                    textEl.text("Copy");
+                    btn.removeClass("btn-success").addClass("btn-outline-secondary");
+                }, 1500);
+            }
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(phone).then(afterCopy).catch(function () {
+                    afterCopy();
+                });
+            } else {
+                let tempInput = $("<input>");
+                $("body").append(tempInput);
+                tempInput.val(phone).select();
+                document.execCommand("copy");
+                tempInput.remove();
+                afterCopy();
+            }
+        });
+
+
+        function setupCopyAndPaste(btnSelector, sourceSelector, targetSelector) {
+            $(document).on("click", btnSelector, function () {
+                let btn = $(this);
+                let value = ($(sourceSelector).val() || "").trim();
+
+                if (!value) return;
+
+                function afterCopy() {
+                    $(targetSelector).val(value).trigger("input").trigger("change");
+
+                    let textEl = btn.find(".copy-text");
+                    textEl.text("Copied!");
+                    btn.removeClass("btn-outline-secondary").addClass("btn-success");
+
+                    setTimeout(function () {
+                        textEl.text("Copy");
+                        btn.removeClass("btn-success").addClass("btn-outline-secondary");
+                    }, 1500);
+                }
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(value).then(afterCopy).catch(function () {
+                        afterCopy();
+                    });
+                } else {
+                    let tempInput = $("<input>");
+                    $("body").append(tempInput);
+                    tempInput.val(value).select();
+                    document.execCommand("copy");
+                    tempInput.remove();
+                    afterCopy();
+                }
+            });
+        }
+
+        setupCopyAndPaste("#copyMobileInputBtn", "#mobilePhoneInput", 'input[name="paID_no"]');
+        setupCopyAndPaste("#copyEntityInputBtn", 'input[name="entity_name"]', 'input[name="payID_name"]');
     </script>
 @endpush

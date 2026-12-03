@@ -59,6 +59,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MonthlyReportQueryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -107,6 +108,7 @@ Route::prefix('common')->name('common.')->group(function () {
  Route::post('/advertiser-suspension-history/{advertiserType}/{profile_id}', [CommonController::class, 'advertiserSuspensionHistoryAjax'])->name('advertiser-suspension-history');
  Route::post('payments/detail', [CommonController::class, 'paymentDetail'])->name('payment.detail');
  Route::get('payments/{payment}/{action}/print', [CommonController::class, 'printPaymentDetail'])->name('payment.detail.print');
+ Route::get('advertiser/profile-gallery/{advertiser_type}/{advertiser_id}', [CommonController::class, 'getProfileGallery'])->name('advertiser-profile-gallery');
 });
 
 Route::middleware('auth')->group(function () {
@@ -292,6 +294,11 @@ Route::middleware('auth')->group(function () {
         });
     ################ End All Authencated User Url #################################
     Route::get('back-to-agent', [ImpersonateController::class, 'backToParent'])->name('agent.back-to-parent');
+
+    Route::post('monthly-report-query', [MonthlyReportQueryController::class, 'monthlyReportQuery'])
+        ->whereNumber('message')->name('web.monthly.report.query');
+    Route::post('monthly-report-view-query', [MonthlyReportQueryController::class, 'viewQuery'])
+        ->whereNumber('message')->name('web.monthly.report.view.query');
 });
 
 Route::post('state-name', [App\Http\Controllers\HomeController::class, 'getGioLocation'])->name('web.state.name');

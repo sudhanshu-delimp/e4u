@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 @section('content')
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
     <!--middle content-->
     <div class="row">
         <div class="custom-heading-wrapper col-md-12">
@@ -26,229 +26,224 @@
 
 
     <div class="row">
-        <div class="col-md-12">
-
-            <div class="row">
-                <div class="col-md-12 mt-2">
-                    <div id="table-sec" class="table-responsive-xl">
-                        <table class="table w-100" id="AgentReportTable">
-                            <thead class="table-bg">
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Billing Period</th>
-                                    <th>Concierge</th>
-                                    <th>Gross Sales</th>
-                                    <th>Supplier</th>
-                                    <th>Earnings</th>
-                                    <th>Status</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>30-06-2025</td>
-                                    <td>01-06-2025 to 30-06-2025</td>
-                                    <td>Product</td>
-                                    <td>
-                                        <div class="num_value">$<span>1,225.00</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="num_value">$<span>1,000.00</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="num_value">$<span>225.00</span></div>
-                                    </td>
-                                    <td><span class="custom_badge badge_pending">Pending</span></td>
-                                    <td>
-                                        <div class="dropdown no-arrow">
-                                            <a class="dropdown-toggle" href="#" role="button"
-                                                id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
-                                                aria-expanded="false">
-                                                <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+        <div class="col-md-12 mt-2">
+            <div id="table-sec" class="table-responsive common-card">
+                <table class="table w-100" id="AgentReportTable">
+                    <thead class="table-bg">
+                        <tr>
+                            <th>Date</th>
+                            <th>Billing Period</th>
+                            <th>Concierge</th>
+                            <th>Gross Sales</th>
+                            <th>Supplier</th>
+                            <th>Earnings</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>30-06-2025</td>
+                            <td>01-06-2025 to 30-06-2025</td>
+                            <td>Product</td>
+                            <td>
+                                <div class="num_value">$<span>1,225.00</span></div>
+                            </td>
+                            <td>
+                                <div class="num_value">$<span>1,000.00</span></div>
+                            </td>
+                            <td>
+                                <div class="num_value">$<span>225.00</span></div>
+                            </td>
+                            <td><span class="custom_badge badge_pending">Pending</span></td>
+                            <td>
+                                <div class="dropdown no-arrow">
+                                    <a class="dropdown-toggle" href="#" role="button"
+                                        id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
+                                        aria-expanded="false">
+                                        <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                    </a>
+                                    <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in"
+                                        aria-labelledby="dropdownMenuLink">
+                                        <div class="custom-tooltip-container"><a
+                                                class="dropdown-item align-item-custom toggle-massage-notification"
+                                                href="#" title="Click to disable notification">
                                             </a>
-                                            <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in"
-                                                aria-labelledby="dropdownMenuLink">
-                                                <div class="custom-tooltip-container"><a
-                                                        class="dropdown-item align-item-custom toggle-massage-notification"
-                                                        href="#" title="Click to disable notification">
-                                                    </a>
-                                                    <a class="dropdown-item align-item-custom" href="#" data-toggle="modal" data-target="#viewReports"> <i
-                                                            class="fa fa-check-circle" aria-hidden="true"></i>
-                                                        Approve</a>
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item align-item-custom" href="#"
-                                                        data-toggle="modal" data-target="#viewReports"> <i
-                                                            class="fa fa-eye" aria-hidden="true"></i>
-                                                        View Report</a>
+                                            <a class="dropdown-item align-item-custom" href="#" data-toggle="modal" data-target="#viewReports"> <i
+                                                    class="fa fa-check-circle" aria-hidden="true"></i>
+                                                Approve</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item align-item-custom" href="#"
+                                                data-toggle="modal" data-target="#viewReports"> <i
+                                                    class="fa fa-eye" aria-hidden="true"></i>
+                                                View Report</a>
 
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item align-item-custom" href="#"> <i
-                                                            class="fa fa-at" aria-hidden="true"></i>
-                                                        Email</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item align-item-custom" href="#"> <i
+                                                    class="fa fa-at" aria-hidden="true"></i>
+                                                Email</a>
 
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item align-item-custom" data-toggle="modal" data-target="#viewReports" href="#"> <i class="fa fa-eye" aria-hidden="true"></i>
-                                                        View Supplier</a>
-                                                </div>
-                                            </div>
-
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item align-item-custom" data-toggle="modal" data-target="#viewReports" href="#"> <i class="fa fa-eye" aria-hidden="true"></i>
+                                                View Supplier</a>
                                         </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>30-06-2025</td>
-                                    <td>01-06-2025 to 30-06-2025</td>
-                                    <td>SIM</td>
-                                    <td>
-                                        <div class="num_value">$<span>850.00</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="num_value">$<span>600.00</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="num_value">$<span>225.00</span></div>
-                                    </td>
-                                    <td><span class="custom_badge badge_pending">Pending</span></td>
-                                    <td>
-                                        <div class="dropdown no-arrow">
-                                            <a class="dropdown-toggle" href="#" role="button"
-                                                id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
-                                                aria-expanded="false">
-                                                <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                    </div>
+
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>30-06-2025</td>
+                            <td>01-06-2025 to 30-06-2025</td>
+                            <td>SIM</td>
+                            <td>
+                                <div class="num_value">$<span>850.00</span></div>
+                            </td>
+                            <td>
+                                <div class="num_value">$<span>600.00</span></div>
+                            </td>
+                            <td>
+                                <div class="num_value">$<span>225.00</span></div>
+                            </td>
+                            <td><span class="custom_badge badge_pending">Pending</span></td>
+                            <td>
+                                <div class="dropdown no-arrow">
+                                    <a class="dropdown-toggle" href="#" role="button"
+                                        id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
+                                        aria-expanded="false">
+                                        <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                    </a>
+                                    <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in"
+                                        aria-labelledby="dropdownMenuLink">
+                                        <div class="custom-tooltip-container"><a
+                                                class="dropdown-item align-item-custom toggle-massage-notification"
+                                                href="#" title="Click to disable notification">
                                             </a>
-                                            <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in"
-                                                aria-labelledby="dropdownMenuLink">
-                                                <div class="custom-tooltip-container"><a
-                                                        class="dropdown-item align-item-custom toggle-massage-notification"
-                                                        href="#" title="Click to disable notification">
-                                                    </a>
-                                                    <a class="dropdown-item align-item-custom" href="#" data-toggle="modal" data-target="#viewReports"> <i
-                                                            class="fa fa-check-circle" aria-hidden="true"></i>
-                                                        Approve</a>
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item align-item-custom" href="#"
-                                                        data-toggle="modal" data-target="#viewReports"> <i
-                                                            class="fa fa-eye" aria-hidden="true"></i>
-                                                        View Report</a>
+                                            <a class="dropdown-item align-item-custom" href="#" data-toggle="modal" data-target="#viewReports"> <i
+                                                    class="fa fa-check-circle" aria-hidden="true"></i>
+                                                Approve</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item align-item-custom" href="#"
+                                                data-toggle="modal" data-target="#viewReports"> <i
+                                                    class="fa fa-eye" aria-hidden="true"></i>
+                                                View Report</a>
 
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item align-item-custom" href="#"> <i
-                                                            class="fa fa-at" aria-hidden="true"></i>
-                                                        Email</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item align-item-custom" href="#"> <i
+                                                    class="fa fa-at" aria-hidden="true"></i>
+                                                Email</a>
 
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item align-item-custom" data-toggle="modal" data-target="#viewReports" href="#"> <i class="fa fa-eye" aria-hidden="true"></i>
-                                                        View Supplier</a>
-                                                </div>
-                                            </div>
-
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item align-item-custom" data-toggle="modal" data-target="#viewReports" href="#"> <i class="fa fa-eye" aria-hidden="true"></i>
+                                                View Supplier</a>
                                         </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>30-06-2025</td>
-                                    <td>01-06-2025 to 30-06-2025</td>
-                                    <td>Product</td>
-                                    <td>
-                                        <div class="num_value">$<span>1,225.00</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="num_value">$<span>1,000.00</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="num_value">$<span>225.00</span></div>
-                                    </td>
-                                    <td><span class="custom_badge badge_resolved">Reconciled</span></td>
-                                    <td>
-                                        <div class="dropdown no-arrow">
-                                            <a class="dropdown-toggle" href="#" role="button"
-                                                id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
-                                                aria-expanded="false">
-                                                <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                    </div>
+
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>30-06-2025</td>
+                            <td>01-06-2025 to 30-06-2025</td>
+                            <td>Product</td>
+                            <td>
+                                <div class="num_value">$<span>1,225.00</span></div>
+                            </td>
+                            <td>
+                                <div class="num_value">$<span>1,000.00</span></div>
+                            </td>
+                            <td>
+                                <div class="num_value">$<span>225.00</span></div>
+                            </td>
+                            <td><span class="custom_badge badge_resolved">Reconciled</span></td>
+                            <td>
+                                <div class="dropdown no-arrow">
+                                    <a class="dropdown-toggle" href="#" role="button"
+                                        id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
+                                        aria-expanded="false">
+                                        <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                    </a>
+                                    <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in"
+                                        aria-labelledby="dropdownMenuLink">
+                                        <div class="custom-tooltip-container"><a
+                                                class="dropdown-item align-item-custom toggle-massage-notification"
+                                                href="#" title="Click to disable notification">
                                             </a>
-                                            <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in"
-                                                aria-labelledby="dropdownMenuLink">
-                                                <div class="custom-tooltip-container"><a
-                                                        class="dropdown-item align-item-custom toggle-massage-notification"
-                                                        href="#" title="Click to disable notification">
-                                                    </a>
-                                                    <a class="dropdown-item align-item-custom" href="#" data-toggle="modal" data-target="#viewReports"> <i
-                                                            class="fa fa-check-circle" aria-hidden="true"></i>
-                                                        Approve</a>
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item align-item-custom" href="#"
-                                                        data-toggle="modal" data-target="#viewReports"> <i
-                                                            class="fa fa-eye" aria-hidden="true"></i>
-                                                        View Report</a>
+                                            <a class="dropdown-item align-item-custom" href="#" data-toggle="modal" data-target="#viewReports"> <i
+                                                    class="fa fa-check-circle" aria-hidden="true"></i>
+                                                Approve</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item align-item-custom" href="#"
+                                                data-toggle="modal" data-target="#viewReports"> <i
+                                                    class="fa fa-eye" aria-hidden="true"></i>
+                                                View Report</a>
 
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item align-item-custom" href="#"> <i
-                                                            class="fa fa-at" aria-hidden="true"></i>
-                                                        Email</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item align-item-custom" href="#"> <i
+                                                    class="fa fa-at" aria-hidden="true"></i>
+                                                Email</a>
 
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item align-item-custom" data-toggle="modal" data-target="#viewReports" href="#"> <i class="fa fa-eye" aria-hidden="true"></i>
-                                                        View Supplier</a>
-                                                </div>
-                                            </div>
-
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item align-item-custom" data-toggle="modal" data-target="#viewReports" href="#"> <i class="fa fa-eye" aria-hidden="true"></i>
+                                                View Supplier</a>
                                         </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>30-06-2025</td>
-                                    <td>01-06-2025 to 30-06-2025</td>
-                                    <td>SIM</td>
-                                    <td>
-                                        <div class="num_value">$<span>850.00</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="num_value">$<span>600.00</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="num_value">$<span>225.00</span></div>
-                                    </td>
-                                    <td><span class="custom_badge badge_resolved">Reconciled</span></td>
-                                    <td>
-                                        <div class="dropdown no-arrow">
-                                            <a class="dropdown-toggle" href="#" role="button"
-                                                id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
-                                                aria-expanded="false">
-                                                <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                    </div>
+
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>30-06-2025</td>
+                            <td>01-06-2025 to 30-06-2025</td>
+                            <td>SIM</td>
+                            <td>
+                                <div class="num_value">$<span>850.00</span></div>
+                            </td>
+                            <td>
+                                <div class="num_value">$<span>600.00</span></div>
+                            </td>
+                            <td>
+                                <div class="num_value">$<span>225.00</span></div>
+                            </td>
+                            <td><span class="custom_badge badge_resolved">Reconciled</span></td>
+                            <td>
+                                <div class="dropdown no-arrow">
+                                    <a class="dropdown-toggle" href="#" role="button"
+                                        id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
+                                        aria-expanded="false">
+                                        <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                    </a>
+                                    <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in"
+                                        aria-labelledby="dropdownMenuLink">
+                                        <div class="custom-tooltip-container"><a
+                                                class="dropdown-item align-item-custom toggle-massage-notification"
+                                                href="#" title="Click to disable notification">
                                             </a>
-                                            <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in"
-                                                aria-labelledby="dropdownMenuLink">
-                                                <div class="custom-tooltip-container"><a
-                                                        class="dropdown-item align-item-custom toggle-massage-notification"
-                                                        href="#" title="Click to disable notification">
-                                                    </a>
-                                                    <a class="dropdown-item align-item-custom" href="#" data-toggle="modal" data-target="#viewReports"> <i
-                                                            class="fa fa-check-circle" aria-hidden="true"></i>
-                                                        Approve</a>
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item align-item-custom" href="#"
-                                                        data-toggle="modal" data-target="#viewReports"> <i
-                                                            class="fa fa-eye" aria-hidden="true"></i>
-                                                        View Report</a>
+                                            <a class="dropdown-item align-item-custom" href="#" data-toggle="modal" data-target="#viewReports"> <i
+                                                    class="fa fa-check-circle" aria-hidden="true"></i>
+                                                Approve</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item align-item-custom" href="#"
+                                                data-toggle="modal" data-target="#viewReports"> <i
+                                                    class="fa fa-eye" aria-hidden="true"></i>
+                                                View Report</a>
 
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item align-item-custom" href="#"> <i
-                                                            class="fa fa-at" aria-hidden="true"></i>
-                                                        Email</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item align-item-custom" href="#"> <i
+                                                    class="fa fa-at" aria-hidden="true"></i>
+                                                Email</a>
 
-                                                    <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item align-item-custom" data-toggle="modal" data-target="#viewReports" href="#"> <i class="fa fa-eye" aria-hidden="true"></i>
-                                                        View Supplier</a>
-                                                </div>
-                                            </div>
-
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item align-item-custom" data-toggle="modal" data-target="#viewReports" href="#"> <i class="fa fa-eye" aria-hidden="true"></i>
+                                                View Supplier</a>
                                         </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                                    </div>
+
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

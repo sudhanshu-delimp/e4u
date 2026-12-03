@@ -3,7 +3,7 @@
 @section('style')
 @endsection
 @section('content')
-    <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
 
         <!-- Page Heading -->
         <div class="d-sm-flex align-items-center justify-content-between">
@@ -19,8 +19,8 @@
         </div>
 
         <div class="row">
-            <div class="col-md-12 mb-4">
-                <div class="card collapse" id="notes" style="">
+            <div class="col-md-12">
+                <div class="card collapse" id="notes">
                     <div class="card-body">
                        <h3 class="NotesHeader"><b>Notes:</b></h3>
                         
@@ -39,12 +39,12 @@
                 <div id="globalAlert" class="alert d-none rounded " role="alert"></div>
             </div>
         </div>
-        <div class="row mt-2">
+        <div class="row">
 
             <!-- Logs & Status -->
             @if ($logAndStatus)
-                <div class="col-md-6 mb-4 common-card">
-                    <div class="table-responsive">
+                <div class="col-md-6">
+                    <div class="table-responsive common-card">
                         <table class="table table-bordered">
                             <thead style="background-color: #0C223D; color: #ffffff;">
                                 <tr>
@@ -85,7 +85,7 @@
             @endif
         </div>
     </div>
-    {{-- reset password expiry date modal  --}}
+
     <div class="modal fade upload-modal" id="resetPasswordDate" tabindex="-1" role="dialog"
         aria-labelledby="resetPasswordDatelabel" aria-hidden="true" data-backdrop="static">
         <div class="modal-dialog modal-dialog-centered" role="document">
@@ -157,7 +157,6 @@
             </div>
         </div>
     </div>
-    {{-- end --}}
 @endsection
 @section('script')
     <script type="text/javascript" src="{{ asset('assets/plugins/parsley/parsley.min.js') }}"></script>

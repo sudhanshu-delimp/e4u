@@ -38,10 +38,6 @@
     </style>
 @stop
 @section('content')
-    <!-- Content Wrapper -->
-    <div id="content-wrapper" class="d-flex flex-column">
-        <!-- Main Content -->
-        <div id="content">
             @php
                 $securityLevel = isset(auth()->user()->staff_detail->security_level)
                     ? auth()->user()->staff_detail->security_level
@@ -52,7 +48,7 @@
                 $editAccess = staffPageAccessPermission($securityLevel, 'edit');
                 $editAccessEnabled = isset($editAccess['yesNo']) && $editAccess['yesNo'] == 'yes';
             @endphp
-            <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+            <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
                 <!--middle content-->
                 <div class="row">
                     <div class="custom-heading-wrapper col-md-12">
@@ -84,7 +80,7 @@
                                 </div>
                             @endif
                         </div>
-                        <div class="table-responsive-xl">
+                        <div class="table-responsive common-card">
                             <table class="table mb-3 w-100" id="agent_data_table">
                                 <thead class="table-bg">
                                     <tr>
@@ -107,27 +103,6 @@
                     </div>
                 </div>
             </div>
-            <!--middle content end here-->
-        </div>
-        <!-- Footer -->
-        <footer class="sticky-footer bg-white">
-            <div class="container my-auto">
-                <div class="copyright text-center my-auto">
-                    <span> </span>
-                </div>
-            </div>
-        </footer>
-        <!-- End of Footer -->
-    </div>
-    <!-- Scroll to Top Button-->
-    <a class="scroll-to-top rounded" href="#page-top">
-        <i class="fas fa-angle-up"></i>
-    </a>
-
-
-
-
-
     <div class="modal fade upload-modal" id="viewAgentdetails" tabindex="-1" role="dialog"
         aria-labelledby="Edit_CompetitorLabel" aria-hidden="true"></div>
     <div class="modal fade upload-modal" id="printAgentdetails" tabindex="-1" role="dialog"

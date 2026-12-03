@@ -39,6 +39,7 @@ use App\Repositories\Message\MessageMediaInterface;
 use Intervention\Image\Drivers\Gd\Driver as GdDriver;
 use App\Http\Requests\Escort\StoreAvailabilityRequest;
 use App\Http\Requests\Escort\StoreGalleryMediaRequest;
+use Illuminate\Support\Facades\Artisan;
 use App\Models\MediaVerification;
 
 //use Illuminate\Http\Request;
@@ -688,6 +689,7 @@ class MassageGalleryController extends AppController
                 'submited_by' => $user->id,
                 'user_type' => '2',
             ]);
+            Artisan::queue('profile:sync-status'); // update profile verification status
 
             MassageMedia::where('user_id', $user->id)
                 ->whereIn('varified', ['0', '2'])

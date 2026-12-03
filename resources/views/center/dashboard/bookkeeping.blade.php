@@ -203,7 +203,7 @@
 </style>
 @endsection
 @section('content')
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5 wrong_pin_hide_details bank-details-container">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4 wrong_pin_hide_details bank-details-container">
    <!--middle content end here-->
    <div class="row">
       <div class="col-md-12 custom-heading-wrapper">
@@ -265,9 +265,6 @@
 {{-- <button class="btn-success-modal" data-toggle="modal" data-target="#AddNewAccountConfirm">New Bank Account added </button>
 <button class="btn-success-modal" data-toggle="modal" data-target="#AddPayId">PayID </button>
 <button class="btn-success-modal" data-toggle="modal" data-target="#EFTInstructions">EFT Instructions </button> --}}
-
-</div>
-</div>
 
 <div class="modal fade upload-modal" id="commission-report" tabindex="-1" role="dialog" aria-labelledby="CompetitorLabel" aria-hidden="true" style="display: none">
    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable" role="document">

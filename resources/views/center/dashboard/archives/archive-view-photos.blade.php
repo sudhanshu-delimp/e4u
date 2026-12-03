@@ -129,7 +129,7 @@
     </style>
 @endsection
 @section('content')
-    <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
         <div class="row">
             <div class="col-lg-12">
                 <div class="d-sm-flex align-items-center justify-content-between">
@@ -180,6 +180,7 @@
                 </div>
             </div>
         </div>
+        
         <div class="row">    
             
             <div class="col-md-12 mb-3 d-flex justify-content-end gap-10">
@@ -630,6 +631,7 @@
             </div>
 
         </div>
+    </div>
         <div class="modal delete" id="pesrmissionModal" tabindex="-1" role="dialog"
             aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
@@ -762,9 +764,14 @@
                                 <div class="tab-pane fade" id="default" role="tabpanel" aria-labelledby="default-tab">
 
                                     <div class="modal-tab">
+                                        @php
+                                         $banners = getMassageBannerTemplates(1);
+                                        @endphp
+                                        @foreach($banners as $keyId => $banner)
                                         <div class="item2">
-                                            <img src="{{ asset('assets/dashboard/img/mc_banner.jpg') }}" class="img-thumbnail" alt="MC Banner">
+                                            <img src="{{ asset($banner->path) }}" data-id="{{$banner->id}}" data-position="{{$banner->position ? $banner->position : ''}}" class="img-thumbnail" alt="MC Banner">
                                         </div>
+                                        @endforeach
                                     </div>
                                 </div>
                                 {{-- end --}}

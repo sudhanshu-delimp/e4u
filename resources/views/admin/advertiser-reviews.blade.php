@@ -21,12 +21,6 @@
         .paging_simple_numbers {
             margin-top: 18px;
         }
-
-        /*
-                    .dataTables_info {
-                        margin-top: 18px;
-                    } */
-
         .table-report-info tr td {
             border: 0;
         }
@@ -46,7 +40,7 @@
     </style>
 @endsection
 @section('content')
-    <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4" id="common-container">
         <!--middle content-->
         <div class="row">
             <div class="custom-heading-wrapper col-md-12">
@@ -266,12 +260,6 @@
         </div>
     </div>
 
-    <!--middle content end here-->
-    <!--right side bar start from here-->
-    </div>
-    <!--right side bar end-->
-    </div>
-
     {{-- confirm modal --}}
     <div class="modal fade upload-modal" id="confirm-popup" tabindex="-1" role="dialog"
         aria-labelledby="confirmPopupLabel" aria-hidden="true">
@@ -348,7 +336,6 @@
     </div>
 @endsection
 @push('script')
-    </script>
 
     <script>
 
@@ -386,27 +373,37 @@
 
         $("#print-advertiser-reviews").slideUp();
 
-        $(document).on('click', '.view_member_report', function(e) {
-            e.preventDefault();
+      $(document).on('click', '.view_member_report', function(e) {
+    e.preventDefault();
 
-            // Get the data-id value
-            var reviewId = $(this).data('id');
-            $("#printReportId").val(reviewId);
-            console.log("Report ID:", reviewId);
-            let routeUrl = '{{ route('admin.single-member-reviews.ajax') }}';
+    var reviewId = $(this).data('id');
+    $("#printReportId").val(reviewId);
+    let routeUrl = '{{ route('admin.single-member-reviews.ajax') }}';
+
+    viewMemberReportAjax(reviewId, routeUrl);
+
             $("#print-advertiser-reviews")
-                .stop(true, true) // stop any current animation
-                .slideUp(0) // instantly hide
-                .slideDown(800); // slide down again
+                .stop(true, true)
+                .hide()
+                .slideDown(500, function() {
+                    var $container = $('#common-container');
 
-            viewMemberReportAjax(reviewId, routeUrl);
+                    if ($container.length && $container[0].scrollHeight > $container[0].clientHeight && $container.css('overflow-y') !== 'visible') {
+                        var maxScroll = $container[0].scrollHeight - $container[0].clientHeight;
+                        var targetScroll = Math.max(0, maxScroll - 250);
 
-            $('html, body').animate({
-                scrollTop: $("#print-advertiser-reviews").offset().top
-            }, 500); // 500ms for smooth scroll
+                        $container.stop(true).animate({
+                            scrollTop: targetScroll
+                        }, 1200, 'swing');
+                    } else {
+                        var maxPageScroll = $(document).height() - $(window).height();
+                        var targetPageScroll = Math.max(0, maxPageScroll - 250);
 
-
-
+                        $('html, body').stop(true).animate({
+                            scrollTop: targetPageScroll
+                        }, 1200, 'swing');
+                    }
+                });
         });
 
         $(document).on('click', '.update-review-status', function(e) {

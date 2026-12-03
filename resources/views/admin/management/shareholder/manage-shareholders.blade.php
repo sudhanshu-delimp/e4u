@@ -11,63 +11,56 @@ $addAccessEnabled = isset($addAccess['yesNo']) && $addAccess['yesNo'] == 'yes';
 $max_shareholder_key_contact_create = config('constants.max_shareholder_key_contact_create');
 $max_shareholder_key_contact_create = $max_shareholder_key_contact_create+1;
 @endphp
-<div id="wrapper">
-    <div id="content-wrapper" class="d-flex flex-column">
-        <div id="content">
-
-            <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
-                <div class="row">
-                    <div class="custom-heading-wrapper col-md-12">
-                        <h1 class="h1">Manage Shareholders</h1>
-                        <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"><b>Help?</b> </span>
-                    </div>
-                    <div class="col-md-12 mb-5">
-                        <div class="card collapse" id="notes">
-                            <div class="card-body">
-                                <h3 class="NotesHeader"><b>Notes:</b> </h3>
-                                <ol class="level-1">
-                                    <li>Create and manage Shareholders here.</li>
-                                    <li>Shareholdings are managed from <a href="{{ route('admin.shareholder') }}"
-                                            class="custom_links_design">Share Register</a>. </li>
-                                </ol>
-                            </div>
-                        </div>
-                    </div>
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+    <div class="row">
+        <div class="custom-heading-wrapper col-md-12">
+            <h1 class="h1">Manage Shareholders</h1>
+            <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"><b>Help?</b> </span>
+        </div>
+        <div class="col-md-12">
+            <div class="card collapse" id="notes">
+                <div class="card-body">
+                    <h3 class="NotesHeader"><b>Notes:</b> </h3>
+                    <ol class="level-1">
+                        <li>Create and manage Shareholders here.</li>
+                        <li>Shareholdings are managed from <a href="{{ route('admin.shareholder') }}"
+                                class="custom_links_design">Share Register</a>. </li>
+                    </ol>
                 </div>
+            </div>
+        </div>
+    </div>
 
-                <div class="row pb-3">
+    <div class="row pb-3">
 
-                    <div class="col-lg-12 col-md-12 col-sm-12 mb-3">
-                        @if ($addAccessEnabled)
-                        <div class="bothsearch-form" style="gap: 10px;">
-                            <button type="button" class="btn-common" data-toggle="modal"
-                                data-target="#addShareholder">Add New Shareholder</button>
-                        </div>
-                        @endif
-                    </div>
+        <div class="col-lg-12 col-md-12 col-sm-12 mb-3">
+            @if ($addAccessEnabled)
+            <div class="bothsearch-form" style="gap: 10px;">
+                <button type="button" class="btn-common" data-toggle="modal"
+                    data-target="#addShareholder">Add New Shareholder</button>
+            </div>
+            @endif
+        </div>
 
-                    <div class="col-sm-12">
-                        <div class="table-responsive">
-                            <table class="table mb-3 w-100" id="manage_shareholder_table">
-                                <thead class="table-bg">
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Shareholder</th>
-                                        <th>Contact</th>
-                                        <th>Mobile</th>
-                                        <th>Email</th>
-                                        <th>Logins</th>
-                                        <th>Last Login</th>
-                                        <th>Status</th>
-                                        <th>Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="table-content">
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
+        <div class="col-sm-12">
+            <div class="table-responsive common-card">
+                <table class="table mb-3 w-100" id="manage_shareholder_table">
+                    <thead class="table-bg">
+                        <tr>
+                            <th>ID</th>
+                            <th>Shareholder</th>
+                            <th>Contact</th>
+                            <th>Mobile</th>
+                            <th>Email</th>
+                            <th>Logins</th>
+                            <th>Last Login</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table-content">
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

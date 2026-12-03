@@ -61,7 +61,7 @@
 </style>
 @endsection
 @section('content')
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
 
 
     <div class="d-sm-flex align-items-center justify-content-between">
@@ -134,7 +134,7 @@
                             <button style="padding: 10px;" class="btn btn-bump-up"
                                 data-toggle="modal" data-target="#bumpup_profile" id="btn_bumpup_profile"> Bump
                                 Up
-                                
+
                             </button>
 
                             <button class="btn upgrade-btn" data-toggle="modal"
@@ -160,11 +160,11 @@
                         </div>
                         <button class="btn brb-btn" data-toggle="modal" data-target="#add_brb"
                             id="btn_add_brb">Add BRB
-                            
+
                         </button>
                     </div>
                 </div>
-                
+
                 @endif
                 <div class="table-responsive">
                     <table class="table w-100" id="sailorTable">
@@ -177,6 +177,7 @@
                                 <th class="w-auto">Membership</th>
                                 <th class="w-auto">Start Date</th>
                                 <th class="w-auto">Date Created</th>
+                                <th class="w-auto">Thumbnail</th>
                                 <th>Status</th>
                                 <th class="text-center">Action</th>
                             </tr>
@@ -186,13 +187,10 @@
                     </table>
                 </div>
 
-                <div>
-                </div>
+
             </div>
         </div>
     </div>
-    <!--middle content end here-->
-    <!--right side bar start from here-->
 </div>
 
 <!-- extend profile modal start here -->
@@ -350,6 +348,7 @@
     </div>
 </div>
 
+<!-- Modal -->
 
 @if ($type != 'past')
 @include('escort.dashboard.profile.modal.index')
@@ -358,6 +357,7 @@
 @include('escort.dashboard.partials.playmates-modal')
 @include('escort.dashboard.partials.duplicate-profile-modal')
 @include('escort.dashboard.partials.suspend-profile-modal')
+@include('modal.listed-profile-gallery')
 @endsection
 @prepend('script')
 <script type="text/javascript" src="{{ asset('assets/plugins/select2/select2.min.js') }}"></script>
@@ -366,9 +366,19 @@
 </script>
 
 <script>
-
-    const tooltips = [        
-        {
+    function initializeThumbnailTooltip() {
+        addTooltip(
+            '.ec_listing_thumb',
+            'Click to enlarge',
+            'top',
+            'center'
+        );
+    }
+    $('#sailorTable').on('draw.dt', function() {
+        initializeThumbnailTooltip();
+    });
+    
+    const tooltips = [{
             element: '#btn_bumpup_profile',
             text: 'Bump your Listing up to <br> the top of the Listings',
             position: 'top',
@@ -404,13 +414,33 @@
             position: 'top',
             align: 'center'
         },
-       
+        
+        {
+            element: '.imgStatus',
+            text: (target) => target.dataset.tooltip,
+            position: 'top',
+            align: 'center'
+        },
+        {
+            element: '.imgStatus2',
+            text: (target) => target.dataset.tooltip,
+            position: 'left',
+            align: 'center'
+        },
     ];
 
     // Initialize all tooltips
-    tooltips.forEach(({ element, text, position, align, color }) => {
+    tooltips.forEach(({
+        element,
+        text,
+        position,
+        align,
+        color
+    }) => {
         addTooltip(element, text, position, align, color);
     });
+
+
     var table;
     $(".listingActionButtons button").attr('disabled', 'disabled');
     $.ajaxSetup({
@@ -607,11 +637,20 @@
                     defaultContent: 'NA'
                 },
                 {
+                    data: 'thumbnail',
+                    name: 'thumbnail',
+                    searchable: false,
+                    orderable: false,
+                    defaultContent: 'NA',
+                    class: 'text-center'
+                },
+                {
                     data: 'statusBtn',
                     name: 'statusBtn',
                     searchable: false,
                     orderable: false,
-                    defaultContent: 'NA'
+                    defaultContent: 'NA',
+                    class: 'text-center'
                 },
                 {
                     data: 'action',
@@ -649,7 +688,7 @@
             });
         });
 
-       
+
 
     });
 

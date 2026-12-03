@@ -132,7 +132,7 @@
                                 <h6 class="invoice-section-title">Notes</h6>
 
                                 <div class="invoice-notes">
-                                    <div>1. Quantity can be either days or units.</div>
+                                    <div>1. Quantity can be either days, months or units.</div>
                                     <div>2. Card debited with your authority.</div>
                                 </div>
 

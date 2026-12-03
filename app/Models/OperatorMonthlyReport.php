@@ -17,13 +17,16 @@ class OperatorMonthlyReport extends Model
         'country_id',
         'spend',
         'fees',
+        'commission_amount',
+        'amount_type',
         'agent_ids',
         'agent_fees',
         'status',
         'report_approved',
         'approved_by',
         'created_by',
-        'updated_by'
+        'updated_by',
+
     ];
 
     protected $casts = [
@@ -53,6 +56,11 @@ class OperatorMonthlyReport extends Model
     public function operatorMonthlyReportQuery()
     {
         return $this->hasMany('App\Models\OperatorMonthlyReportQuery', 'fee_report_id', 'id');
+    }
+
+    public function monthlyReportQuery()
+    {
+        return $this->hasMany('App\Models\MonthlyReportQuery', 'fee_report_id', 'id');
     }
 
 

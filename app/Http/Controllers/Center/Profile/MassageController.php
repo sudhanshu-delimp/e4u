@@ -236,7 +236,9 @@ class MassageController extends Controller
 
             $listingStatus = ($row->mainPurchase && $row->mainPurchase->activeSuspendProfile->count() > 0) ? 'Suspended' : (($is_live) ? 'Active' : 'Inactive');
             $listingStatusClass = getStatusBadgeClass(strtolower($listingStatus));
+             $slug = isset($row->slug) ? $row->slug : $row->id;
             return [
+                'slug' => $slug,
                 'is_live' => $is_live ? 1 : 0,
                 'id' => $row->id,
                 'profile_name' => $profile_name,
@@ -244,6 +246,7 @@ class MassageController extends Controller
                 'business_no' => $row->business_no,
                 'phone' => $row->phone ?? null,
                 'created_at' => date('d M Y', strtotime($row->created_at)),
+                'thumbnail' => "<a href='' class='ec_listing_thumb' data-target='#viewThumbnail' data-toggle='modal' data-advertiser-type='massage'  data-advertiser-id='".$row->id."'><img src='".asset($row->imagePosition(1))."' alt='Thumbnail'></a>",
                 'status' => "<span class='custom_badge {$listingStatusClass}'>{$listingStatus}</span>",
                 'action' => $action
 
@@ -1662,9 +1665,10 @@ class MassageController extends Controller
                     <small class="listing-tag-tooltip-desc">Suspend from ' . date("d-m-Y", strtotime($activeUpcomingSuspend['start_date'])) . " to " . date("d-m-Y", strtotime($activeUpcomingSuspend['end_date'])) . '</small>
                     </sup>';
             }
-
+            $slug = isset($row->massageprofile->slug) ? $row->massageprofile->slug : $row->massageprofile->id;
 
             return [
+                'slug' =>$slug,
                 'id' => $row->id,
                 'profile_name' => $profile_name,
                 'address' => 'Home State', //auth()->user()->home_state,
@@ -1707,9 +1711,11 @@ class MassageController extends Controller
 
             $start_date = date('d M Y', strtotime($row->start_date));
             $end_date = date('d M Y', strtotime($row->end_date));
+            $slug = isset($row->massageprofile->slug) ? $row->massageprofile->slug : $row->massageprofile->id;
 
 
             return [
+                'slug' =>$slug,
                 'id' => $row->id,
                 'profile_name' => $row->massageprofile->profile_name,
                 'address' => auth()->user()->home_state,

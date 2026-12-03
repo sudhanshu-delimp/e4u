@@ -296,6 +296,16 @@ class MassageProfile extends Model
     //     }
     //     return $result;
     // }
+
+    public function gallerymediaPositionDetail($val){
+        if ($media = $this->gallary()->wherePivot('position', $val)->first()) {
+                return $media;
+        }
+        else{
+            return false;
+        }
+    }
+    
     public function imagePosition($val)
     {
         if ($val == 1) {

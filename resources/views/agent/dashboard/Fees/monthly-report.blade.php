@@ -9,15 +9,12 @@
 
         }
     </style>
-    <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
-        <!--middle content end here-->
-
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
         <div class="row">
-            {{-- Page Heading   --}}
             <div class="d-flex align-items-center justify-content-between col-md-12">
                     <div class="custom-heading-wrapper">
-                    <h1 class="h1">Monthly Fee Reports</h1>
-                    <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" aria-expanded="true"><b>Help?</b></span>
+                        <h1 class="h1">Monthly Fee Reports</h1>
+                        <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" aria-expanded="true"><b>Help?</b></span>
                     </div>                    
                     @if (request('from') == 'dashboard')
                         <div class="back-to-dashboard">
@@ -27,8 +24,8 @@
                         </div>
                     @endif
             </div>
-            <div class="col-md-12 mb-4">
-                <div class="card collapse" id="notes" style="">
+            <div class="col-md-12">
+                <div class="card collapse" id="notes">
                     <div class="card-body">
                        <h3 class="NotesHeader"><b>Notes:</b></h3>
                         <ol>
@@ -55,26 +52,23 @@
                                     <li>a Resolved Query will be included in the following Monthly Report.</li>
                                 </ol>
                             </li>
-                            <li>All Fees paid to you under the Agent Agreement will be paid into your nominated Bank
-                                Account, by the Operator. Fees are exclusive of GST.
+                            <li>All Fees paid to you under the Agent Agreement will be paid into your nominated Bank Account, by the Operator. Fees are inclusive of GST.
                             </li>
                         </ol>
                     </div>
                 </div>
             </div>
         </div>
-        {{-- end --}}
         <div class="row">
             <div class="col-md-12">
-
-                <div class="table-responsive-xl common-card">
-                    <table class="table " id="commissionStatementTable">
+                <div class="table-responsive common-card">
+                    <table class="table w-100" id="commissionStatementTable">
                         <thead class="table-bg">
                             <tr>
                                 <th>Report Date</th>
                                 <th>Billing Period</th>
                                 {{-- <th>Agent ID</th>
-                     <th>Territory</th> --}}
+                                <th>Territory</th> --}}
                                 <th>Spend</th>
                                 <th>Fees</th>
                                 <th>Status</th>
@@ -83,14 +77,12 @@
                             </tr>
                         </thead>
                         <tbody class="table-content"></tbody>
-
                     </table>
-
                 </div>
             </div>
         </div>
-
-        {{-- View Report --}}
+    </div>
+        <!-- View Report -->
         <div class="modal fade upload-modal" id="viewMonthlyReportModel" tabindex="-1" role="dialog"
             aria-labelledby="viewMonthlyReportModelLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
             <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable" role="document">
@@ -121,61 +113,9 @@
                 </div>
             </div>
         </div>
-        {{-- Raise query --}}
-        <div class="modal fade upload-modal" id="raiseQueryModel" tabindex="-1" role="dialog"
-            aria-labelledby="raiseQueryModelLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
-            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title text-white"><img src="{{ asset('assets/dashboard/img/admin-report.png') }}"
-                                class="custompopicon"><span id="reportendDate">Query<span></h5>
-                        <a href="" class="close" data-dismiss="modal" aria-label="Close">
-                            <img src="{{ asset('assets/app/img/newcross.png') }}" class="opr-close-btn">
-                        </a>
-                    </div>
-                    <div class="modal-body">
-                        <form name="queryForm" id="queryForm">
-                            {{ csrf_field() }}
-                            <input type="hidden" name="fee_id" id="fee_id" value="">
-                            <input type="hidden" name="fee_status" id="fee_status" value="">
-                            <label class="form-check-label" for="query_note">Query</label>
-                            <textarea name="query_note" id="query_note" class="form-control" cols="4" rows="4"></textarea>
 
-                        </form>
-                        <div class="modal-footer">
-                            <button type="button" class="print-btn m-0" id="submitQuery">Submit</button>
-                            <button type="button" class="btn-cancel-modal" data-dismiss="modal"
-                                aria-label="Close">Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        {{-- view query --}}
-        <div class="modal fade upload-modal" id="viewMonthlyQueryModel" tabindex="-1" role="dialog"
-            aria-labelledby="viewMonthlyQueryModelLabel" aria-hidden="true" data-backdrop="static"
-            data-keyboard="false">
-            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title text-white"><img src="{{ asset('assets/dashboard/img/admin-report.png') }}"
-                                class="custompopicon"><span id="reportendDate">Query<span></h5>
-                        <a href="" class="close" data-dismiss="modal" aria-label="Close">
-                            <img src="{{ asset('assets/app/img/newcross.png') }}" class="opr-close-btn">
-                        </a>
-                    </div>
-                    <div class="modal-body">
-                        <!-- content area -->
-                        <div id="renderMonthlyRaiseQuery"></div>
-                        <!-- End content area -->
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn-cancel-modal" data-dismiss="modal"
-                            aria-label="Close">Close</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+    
+     @include('modal.monthly_report_query', ['console'=>'agent', 'reportFor' => 'agent', 'dataTableId' => "commissionStatementTable"])
     @endsection
     @push('script')
         <!-- file upload plugin start here -->
@@ -298,15 +238,6 @@
                     });
                 });
 
-                $(document).on('click', '#openQueryModel', function() {
-                    $('#queryForm')[0].reset();
-                    let id = $(this).data('id');
-                    let status = $(this).data('status');
-                    $('#fee_id').val(id);
-                    $('#fee_status').val(status);
-                    $('#raiseQueryModel').modal('show');
-                });
-
                 /*** call monthly detail */
                 $(document).on('click', '#updateMonthlyReportStatus', async function(e) {
 
@@ -317,15 +248,7 @@
 
                 });
 
-                /*** call monthly detail */
-                $(document).on('click', '#submitQuery', async function(e) {
-
-                    let id = $('#fee_id').val();
-                    let status = $('#fee_status').val();
-                    let note = $('#query_note').val();
-                    submitStatus(table, id, status, note);
-
-                });
+               
 
                 /*** Query detail */
                 $(document).on('click', '.getSubmittedQuery', function() {

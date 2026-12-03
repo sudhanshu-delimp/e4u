@@ -20,34 +20,19 @@
             height: 52px !important;
         }
 
-
-        /* ============= PRINT STYLES ================= */
-
-
-        
-       
-
-
         </style>
 @endsection
 @section('content')
 
-
-    <!-- Data Table -->
-    <div id="wrapper">
-        <div id="content-wrapper" class="d-flex flex-column">
-            <div id="content">
-                <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
-                    <!--middle content-->
-                    {{-- Page Heading   --}}
+                <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
                     <div class="row">
                         <div class="custom-heading-wrapper col-lg-12">
                             <h1 class="h1">Tour Summary</h1>
                             <span class="helpNoteLink font-weight-bold" data-toggle="collapse" data-target="#notes"
                                 aria-expanded="true">Help?</span>
                         </div>
-                        <div class="col-md-12 mb-4">
-                            <div class="card collapse" id="notes" style="">
+                        <div class="col-md-12">
+                            <div class="card collapse" id="notes">
                                 <div class="card-body">
                                    <h3 class="NotesHeader"><b>Notes:</b></h3>
                                     <ol>
@@ -58,14 +43,13 @@
                             </div>
                         </div>
                     </div>
-                    {{-- end --}}
                     <div class="row">
                         <div class="col-sm-12 col-md-12 col-lg-12">
                             <div class="d-flex justify-content-end my-3">
                                 <button class="btn-common mr-0" type="button" data-target="#printReport"
                                     data-toggle="modal">Print Report</button>
                             </div>
-                            <div class="table-responsive">
+                            <div class="table-responsive common-card">
                                 <table class="table w-100 listing-table" id="advProfileSummaryTable">
                                     <thead class="table-bg">
                                         <tr>
@@ -91,9 +75,6 @@
                     </div>
                     <!--right side bar end-->
                 </div>
-            </div>
-        </div>
-    </div>
   
     <!-- Print Tour Report Modal -->
     <div class="modal fade upload-modal programmatic" id="printReport" tabindex="-1" role="dialog"

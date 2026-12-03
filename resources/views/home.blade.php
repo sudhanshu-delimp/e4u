@@ -1,7 +1,7 @@
 @extends('layouts.webHome')
 @section('content')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('assets/app/css/homepage.css?v1.07') }}">
+    <link rel="stylesheet" href="{{ asset('assets/app/css/homepage.css?v1.08') }}">
     <style>
         #parsley-id-5 li {
             margin-left: 0 !important;
@@ -145,7 +145,7 @@
                     </div>
 
                     <p>
-                        Browse Australia's premium directory featuring verified Independent Escorts and Massage Centres. Direct contact, privacy and premium listings. The only platform where you pay by the day!
+                        Browse Australia's premium directory featuring verified Independent Escorts and Massage Centres. Direct contact, privacy and premium listings. The only platform where Advertisers pay by the day!
 
                     </p>
                     <!-- Trust Badges -->

@@ -2,8 +2,7 @@
 @section('style')
 @endsection
 @section('content')
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
-    <!--middle content end here-->{{-- Page Heading   --}}
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
     <div class="row">
         <div class="d-flex align-items-center justify-content-between col-md-12">
             <div class="custom-heading-wrapper">
@@ -20,7 +19,7 @@
             @endif
         </div>
         <div class="col-md-12">
-            <div class="card collapse" id="notes" style="">
+            <div class="card collapse" id="notes">
                 <div class="card-body">
                     <h3 class="NotesHeader"><b>Notes:</b></h3>
                     <ol>
@@ -32,14 +31,14 @@
             </div>
         </div>
     </div>
-    {{-- end --}}
+   
     <div class="row">
         <div class="col-md-12 d-flex align-items-center justify-content-end flex-wrap gap-10 my-3">
             <button class="btn-success-modal" type="button" data-target="#upload_data_file"
                 data-toggle="modal">Upload</button>
         </div>
         <div class="col-lg-12">
-            <div class="table-responsive-xl">
+            <div class="table-responsive common-card">
                 <table class="table mb-3" id="databaseCentreTable">
                     <thead class="table-bg">
                         <tr>

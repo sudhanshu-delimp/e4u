@@ -31,18 +31,15 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 @endsection
 @section('content')
-    <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
-        <!--middle content end here-->
-
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
         <div class="row">
-            {{-- Page Heading   --}}
             <div class="custom-heading-wrapper col-lg-12">
                 <h1 class="h1">Bank Account</h1>
                 <span class="helpNoteLink font-weight-bold" data-toggle="collapse" data-target="#notes"
                     aria-expanded="true">Help?</span>
             </div>
-            <div class="col-md-12 mb-4">
-                <div class="card collapse" id="notes" style="">
+            <div class="col-md-12">
+                <div class="card collapse" id="notes">
                     <div class="card-body">
                        <h3 class="NotesHeader"><b>Notes:</b></h3>
                         <ol>
@@ -66,7 +63,6 @@
                     </div>
                 </div>
             </div>
-            {{-- end --}}
             <div class="col-md-12">
                 
                 <div class="row mb-2">
@@ -98,7 +94,6 @@
                 </div>
             </div>
         </div>
-
     </div>
 
     <div class="modal fade upload-modal" id="commission-report" tabindex="-1" role="dialog"

@@ -36,7 +36,7 @@
 </style>
 @endsection
 @section('content')
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4" id="common-container">
     <!--middle content-->
     <div class="row">
         <div class="custom-heading-wrapper col-md-12">
@@ -454,26 +454,60 @@
 
         $("#print-advertiser-report").slideUp();
 
+        // $(document).on('click', '.view_member_report', function(e) {
+        //     e.preventDefault();
+
+        //     // Get the data-id value
+        //     var reportId = $(this).data('id');
+        //     $("#printReportId").val(reportId);
+        //     console.log("Report ID:", reportId);
+        //     let routeUrl = '{{route("admin.single-member-reports.ajax")}}';
+        //     $("#print-advertiser-report")
+        //         .stop(true, true) // stop any current animation
+        //         .slideUp(0) // instantly hide
+        //         .slideDown(800); // slide down again
+
+        //     $('html, body').animate({
+        //         scrollTop: $("#print-advertiser-report").offset().top
+        //     }, 500); // 500ms for smooth scroll
+
+        //     viewMemberReportAjax(reportId, routeUrl);
+
+        // });
         $(document).on('click', '.view_member_report', function(e) {
-            e.preventDefault();
+    e.preventDefault();
 
-            // Get the data-id value
-            var reportId = $(this).data('id');
-            $("#printReportId").val(reportId);
-            console.log("Report ID:", reportId);
-            let routeUrl = '{{route("admin.single-member-reports.ajax")}}';
-            $("#print-advertiser-report")
-                .stop(true, true) // stop any current animation
-                .slideUp(0) // instantly hide
-                .slideDown(800); // slide down again
+    // Get the data-id value
+    var reportId = $(this).data('id');
+    $("#printReportId").val(reportId);
+    console.log("Report ID:", reportId);
+    let routeUrl = '{{ route("admin.single-member-reports.ajax") }}';
 
-            $('html, body').animate({
-                scrollTop: $("#print-advertiser-report").offset().top
-            }, 500); // 500ms for smooth scroll
+    viewMemberReportAjax(reportId, routeUrl);
 
-            viewMemberReportAjax(reportId, routeUrl);
+    $("#print-advertiser-report")
+        .stop(true, true)
+        .hide()
+        .slideDown(500, function() {
+            var $container = $('#common-container');
 
+            if ($container.length && $container[0].scrollHeight > $container[0].clientHeight && $container.css('overflow-y') !== 'visible') {
+                var maxScroll = $container[0].scrollHeight - $container[0].clientHeight;
+                var targetScroll = Math.max(0, maxScroll - 250);
+
+                $container.stop(true).animate({
+                    scrollTop: targetScroll
+                }, 1200, 'swing');
+            } else {
+                var maxPageScroll = $(document).height() - $(window).height();
+                var targetPageScroll = Math.max(0, maxPageScroll - 250);
+
+                $('html, body').stop(true).animate({
+                    scrollTop: targetPageScroll
+                }, 1200, 'swing');
+            }
         });
+});
 
         $(document).on('click', '.update-member-status', function(e) {
             e.preventDefault();

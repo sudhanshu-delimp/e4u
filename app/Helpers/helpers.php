@@ -1501,7 +1501,7 @@ if (!function_exists('getListingRefundAmount')) {
             $remaining_days = $purchase->left_listing_days;
             list($usedDicount, $usedAmount) = calculateTotalFee($membership, ($total_days - $remaining_days), $escortDetail->user, $purchase);
             $refundAmount = $purchase->paid_rate - $usedAmount;
-            $gstAmount = getGSTAmount($refundAmount);
+            $gstAmount = 0;
             $refundAmount = $refundAmount + $gstAmount;
         }
         return number_format($refundAmount, 2, '.', '');
@@ -1552,7 +1552,7 @@ if (!function_exists('getSuspendRefundAmount')) {
 
             $netAmount = number_format($costTillSuspendEnd - $costBeforeSuspendStart, 2, '.', '');
             $refundAmount = min($piadAmount, $netAmount);
-            $gstAmount = getGSTAmount($refundAmount);
+            $gstAmount = 0;
             $refundAmount = $refundAmount + $gstAmount;
         }
         return number_format($refundAmount, 2, '.', '');
@@ -2645,13 +2645,27 @@ if (!function_exists('formatIndianNumber')) {
 
 
     if (!function_exists('get_profile_verification_status')) {
-        function get_profile_verification_status($profileId)
-        {
-            return DB::table('profile_verification_status')
-                ->where('profile_id', $profileId)
-                ->value('status') ?? '0'; // default Pending
+    /**
+     * @param int         $profileId Escort or massage profile id
+     * @param string|null $type      '3' = escort, '4' = massage
+     */
+    function get_profile_verification_status($profileId, $type = null)
+    {
+        $query = DB::table('profile_verification_status')
+            ->where('profile_id', $profileId);
+
+        if ($type !== null) {
+            $query->where('type', (string) $type);
         }
+
+        $status = $query->value('status');
+
+        // Default: pending
+        return $status === null ? '0' : (string) $status;
     }
+}
+
+
 
     if (!function_exists('get_masseur_data_by_id')) {
         function get_masseur_data_by_id($masseur_id)

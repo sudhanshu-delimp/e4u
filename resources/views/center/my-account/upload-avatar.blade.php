@@ -20,7 +20,7 @@
     </style>
 @stop
 @section('content')
-            <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+            <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
                 <!--middle content start here-->
                 <div class="row">
                     <div class="col-md-12 custom-heading-wrapper">
@@ -28,8 +28,8 @@
                         <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"
                             aria-expanded="true"><b>Help?</b></span>
                     </div>
-                    <div class="col-md-12 mb-4" id="profile_and_tour_options">
-                        <div class="card collapse" id="notes" style="">
+                    <div class="col-md-12" id="profile_and_tour_options">
+                        <div class="card collapse" id="notes">
                             <div class="card-body">
                                <h3 class="NotesHeader"><b>Notes:</b></h3>
                                 <ol>

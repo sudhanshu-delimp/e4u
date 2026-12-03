@@ -55,6 +55,7 @@ use App\Http\Controllers\Admin\VisaMigrationRequestController;
 use App\Http\Controllers\Admin\SeoManagementController;
 use App\Http\Controllers\Admin\StatisticsController;
 use App\Http\Controllers\Admin\Administration\SupportServicController;
+use App\Http\Controllers\Admin\EmailServiceController;
 use App\Http\Controllers\Admin\Management\ReportingController as ManagementReportingController;
 use App\Http\Controllers\Escort\PaymentController as EscortPaymentController;
 
@@ -739,9 +740,11 @@ Route::get('/Analytics/publicpages', function () {
 //     return view('admin.Analytics.consoles');
 // })->name('consoles');
 
-Route::get('/Concierge/email-service-request', function () {
-  return view('admin.Concierge.email-service-request');
-})->name('email-service-request');
+// Route::get('/Concierge/email-service-request', function () {
+//   return view('admin.Concierge.email-service-request');
+// })->name('email-service-request');
+
+// Route::prefix('Concierge')->group(function () {});
 
 Route::get('/Concierge/mobile-sim-request', function () {
   return view('admin.Concierge.mobile-sim-request');
@@ -763,6 +766,14 @@ Route::get('/concierge/visa-migration-request', [VisaMigrationRequestController:
 Route::get('/concierge/visa-migration-request/lists', [VisaMigrationRequestController::class, 'lists'])->name('admin.visa.migration.lists');
 Route::post('/concierge/visa-migration-request/update/status', [VisaMigrationRequestController::class, 'updateStatus'])->name('admin.visa.migration.update.status');
 
+Route::get('concierge/email-service-request', [EmailServiceController::class, 'index'])
+  ->name('admin.email-service-request');
+
+Route::get('concierge/email-service-request/list', [EmailServiceController::class, 'list'])
+  ->name('admin.email-service-request.list');
+
+Route::post('concierge/email-service-request', [EmailServiceController::class, 'updateStatus'])
+  ->name('admin.email-service-request.status');
 
 
 Route::get('/reporting/email-request', function () {
@@ -809,10 +820,9 @@ Route::prefix('management')
       Route::get('/concierge-payments', [ConciergeReportController::class, 'index'])->name('concierge_payments');
       Route::get('/report-credit', [ManagementReportingController::class, 'creditReport'])->name('credit');
     });
-
   });
 
-  Route::prefix('administration')
+Route::prefix('administration')
   ->name('administration.')
   ->group(function () {
     Route::prefix('support-services')->name('support-services.')->group(function () {
@@ -823,7 +833,7 @@ Route::prefix('management')
   });
 
 
-  Route::get('support-services/financial-report', function () {
+Route::get('support-services/financial-report', function () {
   return view('admin.support-services.financial-report');
 })->name('admin.financial-report');
 

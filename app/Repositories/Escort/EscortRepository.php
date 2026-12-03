@@ -347,6 +347,7 @@ class EscortRepository extends BaseRepository implements EscortInterface
             $item->statusText = $listingStatus;
             $item->render_profile_name = view('escort.dashboard.profile.partials.profile.table_listed_profieName_cell', compact('item'))->render();
             $item->render_stage_name = view('escort.dashboard.profile.partials.profile.table_listed_stageName_cell', compact('item'))->render();
+            $item->thumbnail = view('escort.dashboard.profile.partials.profile.table_listed_thumbnail_cell', compact('item'))->render();
             $i++;
         }
 

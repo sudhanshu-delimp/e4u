@@ -39,13 +39,32 @@
             <td align="center" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; text-align:center;">{{ !empty($payment->created_at) ? $payment->created_at->format('d-m-Y')  : '---' }}</td>
             <td align="center" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; text-align:center;">{{ $payment?->service ?? '---' }}</td>
             <td align="left" valign="top" style="padding: 10px 6px; border: 1px solid #cbd5e1; font-size: 11px; line-height: 1.4;text-align:left;">
-                {!! $item->product->description !!}
+                {!! $item->product->description??'' !!}
             </td>
             <td align="center" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; text-align:center;">{{$item->quantity}}</td>
             <td align="right" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{{formatCurrency($item->price)}}</td>
             <td align="right" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{{formatCurrency(0)}}</td>
             <td align="right" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{{formatCurrency(($item->price*10) / 100)}}</td>
             <td align="right" valign="top" style="padding: 10px 6px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;"> {{ formatCurrency($item->total)}}</td>
+            </tr>
+        @endforeach
+         @elseif($payment->service === 'Email Hosting')
+              @foreach($payment->items as $key => $paymentItem)
+            @php 
+            $item = $paymentItem->item;
+            @endphp
+            <tr style="background-color: #ffffff;">
+            <td align="center" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; text-align:center;">{{ !empty($payment->created_at) ? $payment->created_at->format('d-m-Y')  : '---' }}</td>
+            <td align="center" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; text-align:center;">{{ $payment?->service ?? '---' }}</td>
+            <td align="left" valign="top" style="padding: 10px 6px; border: 1px solid #cbd5e1; font-size: 11px; line-height: 1.4;text-align:left;">
+                Email Hosting 
+            </td>
+            {{-- <td align="center" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; text-align:center; white-space:nowrap">{{ \Carbon\Carbon::parse($item['start_date'])->diffInDays(\Carbon\Carbon::parse($item['end_date'])) }} Days</td> --}}
+            <td align="center" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; text-align:center; white-space:nowrap">{{ $item['period_required'] ?? 0 }} {{ ($item['period_unit'] ?? 'months') }}</td>
+            <td align="right" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{{formatCurrency($item['monthly_fee'] )}}</td>
+            <td align="right" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{{formatCurrency($payment->wallet_amount)}}</td>
+            <td align="right" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{{formatCurrency(($payment->gst_amount))}}</td>
+            <td align="right" valign="top" style="padding: 10px 6px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;"> {{ formatCurrency($payment->total_payable_amount)}}</td>
             </tr>
         @endforeach
     @elseif($payment->service === 'Support Service')    
@@ -70,6 +89,24 @@
             <td align="right" valign="top" style="padding: 10px 6px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;"> {{ formatCurrency($price)}}</td>
             </tr>
         @endforeach
+    @elseif($payment->service === 'Wallet Credit') 
+            @php 
+                $paymentItem = $payment->items[0];
+                $item = $paymentItem->item;
+            @endphp
+            <tr style="background-color: #ffffff;">
+            <td align="center" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; text-align:center;">{{ !empty($payment->created_at) ? $payment->created_at->format('d-m-Y')  : '---' }}</td>
+            <td align="center" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; text-align:center;">{{ $payment?->service ?? '---' }}</td>
+            <td align="left" valign="top" style="padding: 10px 6px; border: 1px solid #cbd5e1; font-size: 11px; line-height: 1.4;text-align:left;">
+                {{ $item?->description ?? '---' }}
+            </td>
+            <td align="center" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; text-align:center;">{{1}}</td>
+            <td align="right" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{{ formatCurrency($payment?->total_payable_amount ?? 0) }}</td>
+            <td align="right" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{{formatCurrency(0)}}</td>
+            <td align="right" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{{ formatCurrency($payment?->gst_amount ?? 0) }}</td>
+            <td align="right" valign="top" style="padding: 10px 6px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{{ formatCurrency($payment?->total_payable_amount ?? 0) }}</td>
+            </tr>
+
     @else 
         @php 
             $paymentItem = $payment->items[0];
@@ -115,7 +152,7 @@
                     <td valign="top" style="border:0; padding:0px;">
                         <div style="min-width:400px; border: 1px dashed #22c55e; border-radius: 4px; padding: 6px 10px; font-size: 10px; color: #15803d; line-height: 1.4; background-color: #ffffff;">
                             <strong style="display: block; font-size: 11px; margin-bottom: 2px;">Notes:</strong>
-                            1. Quantity can be either days or units.<br />
+                            1. Quantity can be either days, months or units.<br />
                             2. Card debited with your authority.<br />
                             3. Balance due does not include any monies applied from your Wallet (See Transaction Summary).
                         </div>
@@ -147,7 +184,7 @@
 
 <!-- Balance Due Row -->
 <tr style="background-color: #fafbfc;">
-    <td colspan="2" align="left" style="padding: 9px 8px; border: 2px solid #0c223d; font-size: 13px; font-weight: 700; color: #0c223d; text-align:left;">Balance Due:</td>
-    <td align="right" style="padding: 9px 6px; border: 2px solid #0c223d; font-size: 13px; font-weight: 700; color: #0c223d; white-space: nowrap; text-align:right;">{{ formatCurrency($payment?->total_payable_amount ?? 0) }}</td>
+    <td colspan="2" align="left" style="padding: 9px 8px; border: 2px solid #0c223d; font-size: 12px; font-weight: 700; color: #0c223d; text-align:left;">Balance Due<sup>(3)</sup>:</td>
+    <td align="right" style="padding: 9px 6px; border: 2px solid #0c223d; font-size: 12px; font-weight: 700; color: #0c223d; white-space: nowrap; text-align:right;">{{ formatCurrency($payment?->total_payable_amount ?? 0) }}</td>
 </tr>
 @endif

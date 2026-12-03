@@ -55,9 +55,9 @@ class CalculateAgentMonthlyFee extends Command
      */
     public function handle()
     {
-        $AddRefNumberToExistingRecordsService = new AddRefNumberToExistingRecordsService();
+        /*$AddRefNumberToExistingRecordsService = new AddRefNumberToExistingRecordsService();
         $AddRefNumberToExistingRecordsService->updateReferenceNumber();
-        $this->info("Unique reference number generated");die();
+        $this->info("Unique reference number generated");die();*/
 
         $reportObj = (new AgentMonthlyReport);
         // Write code for email report
@@ -69,9 +69,9 @@ class CalculateAgentMonthlyFee extends Command
         $billingStartDate = Carbon::now()->subMonthNoOverflow()->startOfMonth()->format('Y-m-d');
         $billingEndDate = Carbon::now()->subMonthNoOverflow()->endOfMonth()->format('Y-m-d');
         $reportDate = Carbon::now()->subMonthNoOverflow()->startOfMonth()->format('m-Y');
-        $billingStartDate = '2026-11-01';
-        $billingEndDate = '2026-11-30';
-        $reportDate = '11-2026';
+        //$billingStartDate = '2026-11-01';
+        //$billingEndDate = '2026-11-30';
+        //$reportDate = '11-2026';
 
         //$this->info("billingStartDate: $billingStartDate ,  billingEndDate  $billingEndDate");die;
         
@@ -162,6 +162,7 @@ class CalculateAgentMonthlyFee extends Command
 
             $variable =  VariablAgentOperator::where('fee_for', 'operator')->first();
             $commission = 2;
+            $amountType = "percent";
             if ($variable) {
                 $commission = (is_null($variable->amount)) ? 2 : $variable->amount;
                 $amountType = $variable->amount_type;
@@ -252,6 +253,8 @@ class CalculateAgentMonthlyFee extends Command
                         $reportObj->country_id = $countryId;
                         $reportObj->spend = $totalSpend;
                         $reportObj->fees = $operatorFees;
+                        $reportObj->commission_amount = $commission;
+                        $reportObj->amount_type = $amountType;
                         if ($reportObj->save()) {
                             // Write code for email report
                             $notification = (new Notification);

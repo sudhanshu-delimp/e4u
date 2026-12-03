@@ -1,9 +1,7 @@
 @extends('layouts.agent')
 @section('content')
-    <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
-        <!-- Page Heading -->
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
         <div class="row">
-            <!-- Page Heading -->
             <div class="d-flex align-items-center justify-content-between col-md-12">
                 <div class="custom-heading-wrapper">
                     <h1 class="h1">My Income</h1>
@@ -19,8 +17,8 @@
                     </div>
                 @endif
             </div>
-            <div class="col-md-12 mb-4">
-                <div class="card collapse" id="notes" style="">
+            <div class="col-md-12">
+                <div class="card collapse" id="notes">
                     <div class="card-body">
                         <h3 class="NotesHeader"><b>Notes:</b></h3>
                         <ol>
@@ -32,7 +30,7 @@
                 </div>
             </div>
         </div>
-        {{-- end --}}
+        
         <div class="row">
             <div class="col-md-12">
                 <div class="common-grid">
@@ -159,6 +157,7 @@
                 </div>
             </div>
         </div>
+    </div>
     @endsection
     @section('script')
     @endsection

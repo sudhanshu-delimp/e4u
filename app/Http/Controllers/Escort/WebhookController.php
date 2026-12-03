@@ -8,6 +8,7 @@ use App\Jobs\ProcessListingFeaturesPostPayment;
 use App\Models\PaymentHistory;
 use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
+use App\Services\EmailHostingRequestService;
 use App\Services\Massage\MassagePaymentWebhookService;
 use App\Services\PinPaymentService;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\Log;
 class WebhookController extends Controller
 {
 
-  function handle(Request $request, PinPaymentService $pinPaymentService)
+  function handle(Request $request, PinPaymentService $pinPaymentService,EmailHostingRequestService $emailHostingRequestService)
   {
 
     $signatureHeader = $request->header('Pin-Signature');
@@ -95,6 +96,11 @@ class WebhookController extends Controller
           case 'escort-listing': {
               Log::warning('event', ['event' => $event,  'type' => $type]);
               ProcessListingFeaturesPostPayment::dispatch($paymentObject);
+            }
+            break;
+          case 'email-hosting': {
+              Log::warning('event', ['event' => $event,  'type' => $type]);
+              $emailHostingRequestService->handleSuccessfulEmailHostingPayment($paymentObject);
             }
             break;
 

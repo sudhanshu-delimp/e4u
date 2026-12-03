@@ -978,8 +978,7 @@ $ocLavel = 'Developer';
                     <a class="collapse-item" href="{{ route('admin.agents-monthly-report') }}">
                         <img src="{{ asset('assets/dashboard/img/menu-icon/reports.png') }}">
                         <span
-                            style="{{ request()->segment(4) == 'monthly-report' ? 'color: #FF3C5F;' : '' }}">Monthly
-                            Report</span>
+                            style="{{ request()->segment(4) == 'monthly-report' ? 'color: #FF3C5F;' : '' }}">Monthly Fee Report</span>
                     </a>
 
                 </div>

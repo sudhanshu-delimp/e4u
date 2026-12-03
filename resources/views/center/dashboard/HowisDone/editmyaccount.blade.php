@@ -2,14 +2,14 @@
 @section('style')
 @endsection
 @section('content')
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
     <div class="row">
         <div class="custom-heading-wrapper col-lg-12">
             <h1 class="h1">Edit Our Account</h1>
             <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"><b>Help?</b> </span>
         </div>
-        <div class="col-md-12 ">
-            <div class="card collapse  mb-4" id="notes">
+        <div class="col-md-12">
+            <div class="card collapse" id="notes">
                 <div class="card-body">
                     <h3 class="NotesHeader"><b>Notes:</b></h3>
                     <ol>
@@ -25,7 +25,7 @@
         </div>
     </div>
     <div class="row how-it-done">
-        <div class="col-md-12 mt-2 mb-5">
+        <div class="col-md-12">
             <div id="accordion" class="myacording-design">
 
                 <!-- New -->

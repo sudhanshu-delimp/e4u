@@ -22,13 +22,13 @@ $addAccessEnabled = isset($addAccess['yesNo']) && $addAccess['yesNo'] == 'yes';
 $editAccess = staffPageAccessPermission($securityLevel, 'edit');
 $editAccessEnabled = isset($editAccess['yesNo']) && $editAccess['yesNo'] == 'yes';
 @endphp
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
     <div class="row">
         <div class="custom-heading-wrapper col-md-12">
             <h1 class="h1">Email Management</h1>
             <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"><b>Help?</b> </span>
         </div>
-        <div class="col-md-12 mb-5 ">
+        <div class="col-md-12">
             <div class="card collapse" id="notes">
                 <div class="card-body">
                     <h3 class="NotesHeader"><b>Notes:</b> </h3>
@@ -69,7 +69,7 @@ $editAccessEnabled = isset($editAccess['yesNo']) && $editAccess['yesNo'] == 'yes
     </div>
     <div class="row">
         <div class="col-md-12">
-            <div class="table-responsive">
+            <div class="table-responsive common-card">
                 <table class="table w-100" id="EmailManageTable">
                     <thead class="table-bg">
                         <tr>
@@ -119,24 +119,15 @@ $editAccessEnabled = isset($editAccess['yesNo']) && $editAccess['yesNo'] == 'yes
                                 </div>
                                 @endif
                             </td>
-
-
+                        </tr>
+                    </tbody>
+                </table>    
             </div>
         </div>
     </div>
 
 
 </div>
-
-<!--right side bar end-->
-</div>
-</div>
-<a class="scroll-to-top rounded" href="#page-top">
-    <i class="fas fa-angle-up"></i>
-</a>
-
-
-<!-- End of Content Wrapper -->
 {{-- add new record --}}
 <div class="modal fade upload-modal" id="createNewrecord" tabindex="-1" role="dialog"
     aria-labelledby="createNewrecord" aria-hidden="true">
@@ -224,8 +215,6 @@ $editAccessEnabled = isset($editAccess['yesNo']) && $editAccess['yesNo'] == 'yes
     </div>
 </div>
 
-
-<!-- Scroll to Top Button-->
 
 {{-- edit new record --}}
 <div class="modal fade upload-modal" id="editNewrecord" tabindex="-1" role="dialog"

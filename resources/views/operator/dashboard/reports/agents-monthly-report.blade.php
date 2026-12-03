@@ -4,7 +4,7 @@
 @endsection
 
 
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5 opr-console">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4 opr-console">
     {{-- Page Heading --}}
     <div class="row">
         <div class="col-md-12 operator-heading-wrapper">
@@ -55,7 +55,7 @@
 
             <div class="row">
                 <div class="col-md-12 mt-2">
-                    <div id="table-sec" class="table-responsive-xl">
+                    <div id="table-sec" class="table-responsive">
                         <table class="table my_opr_table" id="AgentReportTable">
                             <thead class="opr-table-bg">
                                 <tr>

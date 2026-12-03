@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 @section('content')
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
     <!--middle content-->
     <div class="row">
         <div class="custom-heading-wrapper col-md-12">
@@ -26,30 +26,25 @@
 
 
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-12 mt-2">
+            <div id="table-sec" class="table-responsive common-card">
+                <table class="table w-100" id="AgentReportTable">
+                    <thead class="table-bg">
+                        <tr>
+                            <th>Date</th>
+                            <th>Billing Period</th>
+                            <th>Concierge</th>
+                            <th>Gross Sales</th>
+                            <th>Supplier</th>
+                            <th>Earnings</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
 
-            <div class="row">
-                <div class="col-md-12 mt-2">
-                    <div id="table-sec" class="table-responsive-xl">
-                        <table class="table w-100" id="AgentReportTable">
-                            <thead class="table-bg">
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Billing Period</th>
-                                    <th>Concierge</th>
-                                    <th>Gross Sales</th>
-                                    <th>Supplier</th>
-                                    <th>Earnings</th>
-                                    <th>Status</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

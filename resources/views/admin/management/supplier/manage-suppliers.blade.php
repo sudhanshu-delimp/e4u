@@ -17,97 +17,58 @@ $addAccessEnabled = isset($addAccess['yesNo']) && $addAccess['yesNo'] == 'yes';
 $editAccess = staffPageAccessPermission($securityLevel, 'edit');
 $editAccessEnabled = isset($editAccess['yesNo']) && $editAccess['yesNo'] == 'yes';
 @endphp
-<!-- Content Wrapper -->
-<div id="content-wrapper" class="d-flex flex-column">
-    <!-- Main Content -->
-    <div id="content">
-        <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
-            <!--middle content-->
-            <div class="row">
-                <div class="custom-heading-wrapper col-md-12">
-                    <h1 class="h1">Manage Suppliers</h1>
-                    <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"
-                        style="font-size:16px"><b>Help?</b> </span>
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+    <div class="row">
+        <div class="custom-heading-wrapper col-md-12">
+            <h1 class="h1">Manage Suppliers</h1>
+            <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"
+                style="font-size:16px"><b>Help?</b> </span>
+        </div>
+        <div class="col-md-12">
+            <div class="card collapse" id="notes">
+                <div class="card-body">
+                    <h3 class="NotesHeader"><b>Notes:</b> </h3>
+                    <ol>
+                        <li>Create and manage Suppliers here.</li>
+                        <li>Manage status of Suppliers.</li>
+                    </ol>
                 </div>
-                <div class="col-md-12">
-                    <div class="card collapse" id="notes">
-                        <div class="card-body">
-                            <h3 class="NotesHeader"><b>Notes:</b> </h3>
-                            <ol>
-                                <li>Create and manage Suppliers here.</li>
-                                <li>Manage status of Suppliers.</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="panel with-nav-tabs panel-warning">
-                        <div class="panel-body">
-                            <div class="tab-content">
-                                <div class="tab-pane fade active show" id="tab3warning">
-                                    <div class="row pb-3">
-                                        @if ($addAccessEnabled)
-                                        <div class="col-md-12 col-sm-12">
-                                            <div class="bothsearch-form" style="gap: 10px;">
-                                                <button type="button" class="create-tour-sec dctour"
-                                                    data-toggle="modal" data-target="#addNewSupplier">Add New
-                                                    Merchant</button>
-                                            </div>
-                                        </div>
-                                        @endif
-                                    </div>
-                                    <div class="table-responsive">
-                                        <table class="table w-100" id="ManageSupplierTable">
-                                            <thead class="table-bg">
-                                                <tr>
-                                                    <th scope="col">Merchant ID</th>
-                                                    <th scope="col">Merchant</th>
-                                                    <th scope="col">Location</th>
-                                                    <th scope="col">Mobile</th>
-                                                    <th scope="col">Email</th>
-                                                    <th scope="col">Status</th>
-                                                    <th scope="col">Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody class="table-content">
-
-                                            </tbody>
-
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- <div class="col-sm-12 col-md-12 col-lg-12">
-                                           <div class="timer_section">
-                                              <p>Server time: <span class="serverTime">{{ getServertime() }}</span></p>
-                                              <p>Refresh time:<span class="refreshSeconds"> 15</span></p>
-                                              <p>Up time: <span class="uptimeClass">{{ getAppUptime() }}</span></p>
-                                           </div>
-                                        </div> -->
             </div>
         </div>
-        <!--middle content end here-->
     </div>
-    <!-- Footer -->
-    <footer class="sticky-footer bg-white">
-        <div class="container my-auto">
-            <div class="copyright text-center my-auto">
-                <span> </span>
+    <div class="row">
+        @if ($addAccessEnabled)
+        <div class="col-lg-12 pb-3">
+            <div class="bothsearch-form" style="gap: 10px;">
+                <button type="button" class="create-tour-sec dctour"
+                    data-toggle="modal" data-target="#addNewSupplier">Add New
+                    Merchant</button>
             </div>
         </div>
-    </footer>
-    <!-- End of Footer -->
-</div>
-<!-- Scroll to Top Button-->
-<a class="scroll-to-top rounded" href="#page-top">
-    <i class="fas fa-angle-up"></i>
-</a>
+        @endif
+        <div class="col-md-12">
+            <div class="table-responsive common-card">
+                <table class="table w-100" id="ManageSupplierTable">
+                    <thead class="table-bg">
+                        <tr>
+                            <th scope="col">Merchant ID</th>
+                            <th scope="col">Merchant</th>
+                            <th scope="col">Location</th>
+                            <th scope="col">Mobile</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table-content">
 
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- Add Supplier From -->
 <div class="modal fade upload-modal" id="addNewSupplier" tabindex="-1" role="dialog"
     aria-labelledby="addNewMerchantLabel" aria-hidden="true">

@@ -47,7 +47,7 @@
 </style>
 @endsection
 @section('content')
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
     <!--middle content-->
     <div class="row">
         <div class="d-sm-flex align-items-center justify-content-between col-md-12">
@@ -165,11 +165,6 @@
             </div>
         </div>
     </div>
-
-    <!--middle content end here-->
-    <!--right side bar start from here-->
-</div>
-<!--right side bar end-->
 </div>
 
 <div class="modal fade upload-modal" id="confirm-popup" tabindex="-1" role="dialog"

@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 @endsection
 @section('content')
-<div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5 opr-console">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4 opr-console">
     <!--middle content end here-->
     
     <div class="row">
@@ -73,7 +73,7 @@ authentification is applied for any changes to your Bank Account details.
             </div>
             <div class="row">
                 <div class="col-md-12 mt-2">
-                    <div id="table-sec" class="table-responsive-xl">
+                    <div id="table-sec" class="table-responsive">
                         <table class="table" id="bankAccountTable">
                             <thead class="opr-table-bg">
                                 <tr>
