@@ -143,7 +143,7 @@ class AdvertiserReportContoller extends Controller
     //                 }
     //             }
     //             return '
-    //                 <div class="dropdown no-arrow ml-3">
+    //                 <div class="dropdown no-arrow">
     //                     <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
     //                     data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
     //                         <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
@@ -330,7 +330,7 @@ class AdvertiserReportContoller extends Controller
                 }
 
                 return '
-                    <div class="dropdown no-arrow ml-3">
+                    <div class="dropdown no-arrow">
                         <a class="dropdown-toggle" href="#" role="button"
                             data-toggle="dropdown">
                             <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>

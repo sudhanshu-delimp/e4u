@@ -9,1060 +9,1033 @@
 </style>
 @stop
 @section('content')
-<!-- Content Wrapper -->
-<div id="content-wrapper" class="d-flex flex-column">
-    <!-- Main Content -->
-    <div id="content">
-        <div class="container-fluid pl-3 pl-lg-5">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="v-main-heading h3">Profile Information</div>
+        </div>
+        <div class="col-md-12 mt-4">
             <div class="row">
-                <div class="col-md-12">
-                    <div class="v-main-heading h3">Profile Information</div>
-                </div>
-                <div class="col-md-12 mt-4">
-                    <div class="row">
-                        <div class="col-md-12 mb-5">
-                            <div class="card">
-                                <div class="card-body">
-                                   <h3 class="NotesHeader"><b>Notes:</b></h3>
-                                    <p>Please complete as much as you can about yourself. When creating a Massage Profile, your Profile Information will:</p>
-                                    <ul>
-                                        <li>Pre-populate the forms</li>
-                                        <li>Make the process much quicker and easier for you; and
-                                        </li>
-                                        <li>You can always elect to over-write any Profile Information when creating a Massage Profile form which will then update your Profile Information if you ellect to
-                                        </li>
-                                        <li>You can also upload photos and video into your Advertiser's archives. The benefits to you by doing this are:
-                                        </li>
-                                        <li>We will verify your photos, ensuring they are complient</li>
-                                        <li>Your photos will be immediately available to include in any of your Advertiser's Profile/s</li>
-                                        <li>Your Massage Profile can be posted immediately without the need for us to check any photos for complience</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-12">
-                    <div id="accordion" class="myacording-design mb-5">
-                        <div class="card">
-                            <div class="card-header">
-                                <a class="card-link collapsed" data-toggle="collapse" href="#additional_information" aria-expanded="false">
-                                Additional information about us
-                                </a>
-                            </div>
-                            <div id="additional_information" class="collapse" data-parent="#accordion" style="">
-                                <div class="card-body">
-                                    <div class="tab-pane fade show active" id="aboutme" role="tabpanel" aria-labelledby="home-tab">
-                                        <form id="update_about_me" action="{{ route('center.settings.about.me') }}" method="POST" enctype="multipart/form-data" novalidate="">
-                                            @csrf 
-                                            <!-- upload video  -->
-                                            <div class="about_me_drop_down_info ">
-                                                <div class="padding_20_all_side">
-                                                    <!--New Row from here-->
-                                                    <div class="row">
-                                                        <div class="col-lg-3 col-md-12 col-sm-12">
-                                                            <div class="form-group row tab-about-me-row-padding">
-                                                                <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">
-                                                                <span style="color:red">*</span>Building</label>
-                                                                <div class="col-sm-8">
-                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow" id="" name="building" required="">
-                                                                        @foreach(config('escorts.profile.Building') as $key =>$buldingName)
-                                                                        <option value="{{$key}}" {{ ($massage_profile->building == $key)? 'selected' : ''}}>{{$buldingName}}</option>
-                                                                        @endforeach
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-lg-3 col-md-12 col-sm-12">
-                                                            <div class="form-group row tab-about-me-row-padding">
-                                                                <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Parking</label>
-                                                                <div class="col-sm-8">
-                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow" id="" name="parking">
-                                                                        <option value="default" selected="">-- Not Set --</option>
-                                                                       
-                                                                        @foreach(config('escorts.profile.Parking') as $key =>$ParkingName)
-                                                                        <option value="{{$key}}" {{ ($massage_profile->parking == $key)? 'selected' : ''}} >{{$ParkingName}}</option>
-                                                                        @endforeach
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-lg-3 col-md-12 col-sm-12">
-                                                            <div class="form-group row tab-about-me-row-padding">
-                                                                <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Entry</label>
-                                                                <div class="col-sm-8">
-                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow" id="ethnicity" name="entry">
-                                                                        <option value="default" selected="">-- Not Set --</option>
-                                                                        
-                                                                        @foreach(config('escorts.profile.Entry') as $key =>$EntryName)
-                                                                        <option value="{{$key}}" {{ ($massage_profile->entry == $key)? 'selected' : ''}}>{{$EntryName}}</option>
-                                                                        @endforeach
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-lg-3 col-md-12 col-sm-12">
-                                                            <div class="form-group row tab-about-me-row-padding">
-                                                                <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Type</label>
-                                                                <div class="col-sm-8">
-                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow" id="ethnicity" name="furniture_type">
-                                                                        @foreach(config('escorts.profile.furniture_types') as $key =>$furniture_type)
-                                                                        <option value="{{$key}}" {{ ($massage_profile->furniture_type == $key)? 'selected' : ''}} >{{$furniture_type}}</option>
-                                                                        @endforeach
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-lg-3 col-md-12 col-sm-12">
-                                                            <div class="form-group row tab-about-me-row-padding">
-                                                                <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">
-                                                                <span style="color:red">*</span>Shower</label>
-                                                                <div class="col-sm-8">
-                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow" id="" name="shower" required="">
-                                                                        <option value="default" selected="">-- Not Set --</option>
-                                                                        @foreach(config('escorts.profile.Shower') as $key =>$Type)
-                                                                        <option value="{{$key}}" {{ ($massage_profile->shower == $key)? 'selected' : ''}} >{{$Type}}</option>
-                                                                        @endforeach
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-lg-3 col-md-12 col-sm-12">
-                                                            <div class="form-group row tab-about-me-row-padding">
-                                                                <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Ambiance</label>
-                                                                <div class="col-sm-8">
-                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow" id="" name="ambiance">
-                                                                        <option value="" selected="">-- Not Set --</option>
-                                                                        @foreach(config('escorts.profile.Ambiance') as $key =>$AmbianceName)
-                                                                        <option value="{{$key}}" {{ ($massage_profile->ambiance == $key)? 'selected' : ''}} >{{$AmbianceName}}</option>
-                                                                        @endforeach
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-lg-3 col-md-12 col-sm-12">
-                                                            <div class="form-group row tab-about-me-row-padding">
-                                                                <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Security</label>
-                                                                <div class="col-sm-8">
-                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow" id="ethnicity" name="security">
-                                                                        <option value="default" selected="">-- Not Set --</option>
-                                                                        @foreach(config('escorts.profile.Security') as $key =>$SecurityName)
-                                                                        <option value="{{$key}}" {{ ($massage_profile->security == $key)? 'selected' : ''}} >{{$SecurityName}}</option>
-                                                                        @endforeach
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-lg-3 col-md-12 col-sm-12">
-                                                            <div class="form-group row tab-about-me-row-padding">
-                                                                <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Payment</label>
-                                                                <div class="col-sm-8">
-                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow" id="ethnicity" name="payment">
-                                                                        <option value="" selected="">-- Not Set --</option>
-                                                                        @foreach(config('escorts.profile.Payment') as $key =>$PaymentType)
-                                                                        <option value="{{$key}}" {{ ($massage_profile->payment == $key)? 'selected' : ''}} >{{$PaymentType}}</option>
-                                                                        @endforeach>
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-lg-3 col-md-12 col-sm-12">
-                                                            <div class="form-group row tab-about-me-row-padding">
-                                                                <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Loyalty program
-                                                                </label>
-                                                                <div class="col-sm-8">
-                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow" id="ethnicity" name="loyalty">
-                                                                        <option value="default" selected="">-- Not Set --</option>
-                                                                        @foreach(config('escorts.profile.Loyalty') as $key =>$LoyaltyType)
-                                                                        <option value="{{$key}}" {{ ($massage_profile->loyalty == $key)? 'selected' : ''}} >{{$LoyaltyType}}</option>
-                                                                        @endforeach>
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-lg-3 col-md-12 col-sm-12">
-                                                            <div class="form-group row tab-about-me-row-padding">
-                                                                <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Languages
-                                                                </label>
-                                                                <div class="col-sm-8">
-                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow" id="language" name="languages">
-                                                                        <option value="" selected="">-- Not Set --</option>
-                                                                        @foreach(config('escorts.profile.languages') as $key =>$language)
-                                                                        <option value="{{$key}}"  @if(!empty($massage_profile->language)) @if(in_array($key ,$massage_profile->language)) selected @endif @endif data-name="{{ $language }}">{{$language}}</option>
-                                                                        @endforeach>
-                                                                    </select>
-                                                                    @if(!empty($massage_profile->language)) @foreach($massage_profile->language as $language)
-                                                                    <div class='selecated_languages select_lang'>
-                                                                        <span class='languages_choosed_from_drop_down'>{!!config("escorts.profile.languages.$language") !!}</span>
-                                                                    </div>
-                                                                    @endforeach @endif
-                                                                    <div id="container_language">
-                                                                    </div>
-                                                                    <div id="show_language" style="display:none">
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-md-12 text-right">
-                                                            <button id="read-more" type="submit" class="save_profile_btn">Reset</button>
-                                                            <button id="read-more" type="submit" class="save_profile_btn">Save Information</button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <div class="card-header">
-                                <a class="collapsed card-link" data-toggle="collapse" href="#my_rates">
-                                Our rates
-                                </a>
-                            </div>
-                            <div id="my_rates" class="collapse" data-parent="#accordion">
-                                <div class="card-body">
-                                    <ol class="pl-0 mb-0">
-                                        <li>By completing these settings, the information set out under My rates will by default appear in your Profile creator.</li>
-                                        <li>You can over ride these settings when creating a Profile, provided you have enabled the <span class="theme-text-color">feature</span>  (see My Account - Profile &amp; Tour options).</li>
-                                    </ol>
-                                    @include('center.my-account.partials.rate-dash-tab')
-                                    {{-- <div class="tab-pane fade" id="services" role="tabpanel" aria-labelledby="profile-tab">
-                                        <div class="about_me_drop_down_info ">
-                                            <div class="about_me_heading_in_first_tab fill_profile_headings_global">
-                                                <h2>Rates</h2>
-                                            </div>
-                                            <div class="padding_20_all_side">
-                                                <form id="storeRate" action="{{ route('center.settings.rate') }}" method="Post">
-                                                    @csrf               
-                                                     <div class="row">
-                                                        <div class="col-lg-12 col-md-12 col-sm-12 full-width-for-ipad-select horizontal-scroll-rates">
-                                                           <div class="rate_first_row row">
-                                                                <div class="col-3">
-                                                                </div>
-                                                                <div class="col-3 rate-img-center">
-                                                                    <img src="{{asset('assets/img/hand-icon.png')}}">
-                                                                </div>
-                                                                <div class="col-3 rate-img-center">
-                                                                    <img src="{{asset('assets/img/hand-icon.png')}}">
-                                                                </div>
-                                                                <div class="col-3 rate-img-center">
-                                                                    <img src="{{asset('assets/img/hand-icon.png')}}">
-                                                                </div>
-                                                            </div> 
-                                                             <div class="rate_first_row">
-                                                                <input type="hidden" name="duration_id[]" value="1">
-                                                                <div class="form-group row">
-                                                                    <label class="col-3" for="exampleFormControlSelect1">30 Minutes:</label>
-                                                                    <div class="col-3">
-                                                                        <div class="service_rate_dolor_symbol form-group">
-                                                                            <span>$</span>
-                                                                            <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="massage_price" name="massage_price[]" value="" step="10" max="200">
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-3">
-                                                                        <div class="service_rate_dolor_symbol form-group">
-                                                                            <span>$</span>
-                                                                            <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="incall_price" name="incall_price[]" value="" step="10" max="200">
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-3">
-                                                                        <div class="service_rate_dolor_symbol form-group">
-                                                                            <span>$</span>
-                                                                            <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="outcall_price" name="outcall_price[]" value="" step="10" max="200">
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="rate_first_row">
-                                                                <input type="hidden" name="duration_id[]" value="2">
-                                                                <div class="form-group row">
-                                                                    <label class="col-3" for="exampleFormControlSelect1">45 Minutes:</label>
-                                                                    <div class="col-3">
-                                                                        <div class="service_rate_dolor_symbol form-group">
-                                                                            <span>$</span>
-                                                                            <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="massage_price" name="massage_price[]" value="" step="10" max="200">
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-3">
-                                                                        <div class="service_rate_dolor_symbol form-group">
-                                                                            <span>$</span>
-                                                                            <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="incall_price" name="incall_price[]" value="" step="10" max="200">
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-3">
-                                                                        <div class="service_rate_dolor_symbol form-group">
-                                                                            <span>$</span>
-                                                                            <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="outcall_price" name="outcall_price[]" value="" step="10" max="200">
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="rate_first_row">
-                                                                <input type="hidden" name="duration_id[]" value="3">
-                                                                <div class="form-group row">
-                                                                    <label class="col-3" for="exampleFormControlSelect1">60 minutes:</label>
-                                                                    <div class="col-3">
-                                                                        <div class="service_rate_dolor_symbol form-group">
-                                                                            <span>$</span>
-                                                                            <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="massage_price" name="massage_price[]" value="" step="10" max="200">
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-3">
-                                                                        <div class="service_rate_dolor_symbol form-group">
-                                                                            <span>$</span>
-                                                                            <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="incall_price" name="incall_price[]" value="" step="10" max="200">
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-3">
-                                                                        <div class="service_rate_dolor_symbol form-group">
-                                                                            <span>$</span>
-                                                                            <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="outcall_price" name="outcall_price[]" value="" step="10" max="200">
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div> 
-                                                           
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-md-12 text-right">
-                                                            <button id="store_rate" type="submit" class="save_profile_btn">Save Rates</button>
-                                                        </div>
-                                                    </div> 
-                                                   
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div> --}}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <div class="card-header">
-                                <a class="collapsed card-link" data-toggle="collapse" href="#my_available_times">
-                                Our open times
-                                </a>
-                            </div>
-                            <div id="my_available_times" class="collapse" data-parent="#accordion">
-                                <div class="card-body">
-                                    <ol class="pl-0 mb-0">
-                                        <li>By completing these settings, the information set out under My available times will by default appear in your Profile creator.</li>
-                                        <li>Leave the time blank if you are unavailable. Select ‘By Appointment’ as an alternative to a particular time period.</li>
-                                        <li>You can over ride these settings when creating a Profile, provided you have enabled the <span class="theme-text-color">feature</span>  (see My Account - Profile &amp; Tour options).</li>
-                                    </ol>
-                                    {{-- 
-                                    
-                                    <div class="tab-pane fade" id="available" role="tabpanel" aria-labelledby="contact-tab">
-                                        <div class="about_me_drop_down_info ">
-                                            <div class="padding_20_all_side my-availability-mon">
-                                                <form class="my-availability-mon-sun" id="myability" action="{{ route('center.settings.availability') }}" method="Post" novalidate="">
-                                                    <input type="hidden" name="_token" value="tVXo0LPNVhdC8y1csTS01uA5ltKSXXKQC2qa5j0E">               
-                                                    <div class="row">
-                                                        <div class="col-12">
-                                                            <div class="form-group row">
-                                                                <label class="col-0 pr-5" for="exampleFormControlSelect1">Monday:</label>
-                                                                <input type="hidden" value="monday">
-                                                                <div class="col-11 p-0 monday">
-                                                                    <div class="row">
-                                                                        <div class="col-3">
-                                                                            <div class="service_rate_dolor_symbol form-group" @disabled(true)="">
-                                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow monday" name="mon_hh_from" id="mon_hh_from" data-parsley-gt="#mon_hh_to">
-                                                                                <option value="" selected="">HH</option>
-                                                                                <option vlaue="1">01</option>
-                                                                                <option vlaue="2">02</option>
-                                                                                <option vlaue="3">03</option>
-                                                                                <option vlaue="4">04</option>
-                                                                                <option vlaue="5">05</option>
-                                                                                <option vlaue="6">06</option>
-                                                                                <option vlaue="7">07</option>
-                                                                                <option vlaue="8">08</option>
-                                                                                <option vlaue="9">09</option>
-                                                                                <option vlaue="10">10</option>
-                                                                                <option vlaue="11">11</option>
-                                                                                <option vlaue="12">12</option>
-                                                                            </select>
-                                                                            <span>:</span>
-                                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow monday" id="mon_mm_from" name="mon_mm_from">
-                                                                                <option value="" selected="">MM</option>
-                                                                                <option value="00"> 00</option>
-                                                                                <option value="10"> 10</option>
-                                                                                <option value="20"> 20</option>
-                                                                                <option value="30"> 30</option>
-                                                                                <option value="40"> 40</option>
-                                                                                <option value="50"> 50</option>
-                                                                                <option value="59"> 59</option>
-                                                                            </select>
-                                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow monday" id="" name="mon_time_from">
-                                                                                <option value="" selected="">--</option>
-                                                                                <option value="AM">AM</option>
-                                                                                <option vlaue="PM">PM</option>
-                                                                            </select>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-0 pr-3">
-                                                                        <span>to</span>
-                                                                    </div>
-                                                                    <div class="col-3 p-0">
-                                                                        <div class="service_rate_dolor_symbol form-group">
-                                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow monday" name="mon_hh_to" id="mon_hh_to">
-                                                                                <option value="" selected="">HH</option>
-                                                                                <option vlaue="1">01</option>
-                                                                                <option vlaue="2">02</option>
-                                                                                <option vlaue="3">03</option>
-                                                                                <option vlaue="4">04</option>
-                                                                                <option vlaue="5">05</option>
-                                                                                <option vlaue="6">06</option>
-                                                                                <option vlaue="7">07</option>
-                                                                                <option vlaue="8">08</option>
-                                                                                <option vlaue="9">09</option>
-                                                                                <option vlaue="10">10</option>
-                                                                                <option vlaue="11">11</option>
-                                                                                <option vlaue="12">12</option>
-                                                                            </select>
-                                                                            <span>:</span>
-                                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow monday" name="mon_mm_to" id="mon_mm_to">
-                                                                                <option value="" selected="">MM</option>
-                                                                                <option value="00"> 00</option>
-                                                                                <option value="10"> 10</option>
-                                                                                <option value="20"> 20</option>
-                                                                                <option value="30"> 30</option>
-                                                                                <option value="40"> 40</option>
-                                                                                <option value="50"> 50</option>
-                                                                                <option value="59"> 59</option>
-                                                                            </select>
-                                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow monday" id="" name="mon_time_to">
-                                                                                <option value="" selected="">--</option>
-                                                                                <option value="AM">AM</option>
-                                                                                <option vlaue="PM">PM</option>
-                                                                            </select>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-4 pl-2">
-                                                                        <div class="form-check form-check-inline">
-                                                                            <input class="form-check-input monday" type="radio" name="availability_time[monday]" id="monday" value="unavailable" data-parsley-multiple="covidreport">
-                                                                            <label class="form-check-label" for="inlineRadio1">Unavailable</label>
-                                                                        </div>
-                                                                        <div class="form-check form-check-inline">
-                                                                            <input class="form-check-input monday" type="radio" name="availability_time[monday]" id="monday" value="By Appointment" data-parsley-multiple="covidreport">
-                                                                            <label class="form-check-label" for="inlineRadio1">By Appointment</label>
-                                                                        </div>
-                                                                        <div class="form-check form-check-inline">
-                                                                            <input class="form-check-input monday" type="radio" name="availability_time[monday]" id="monday" value="Available 24 hours" data-parsley-multiple="covidreport">
-                                                                            <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-1">
-                                                                        <div class="resetdays-icon">
-                                                                            <input type="button" value="Reset" class="resetdays" data-day="monday" id="resetMonday">
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                            </div>
-                                            <div class="row">
-                                            <div class="col-12">
-                                            <div class="form-group row">
-                                            <label class="col-0 pr-5" for="exampleFormControlSelect1">Tuesday:</label>
-                                            <input type="hidden" value="tuesday">
-                                            <div class="col-11 p-0 tuesday">
-                                            <div class="row">
-                                            <div class="col-3">
-                                            <div class="service_rate_dolor_symbol form-group">
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow tuesday" name="tue_hh_from" id="tue_hh_from">
-                                            <option value="" selected="">HH</option>
-                                            <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
-                                            <span>:</span>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow tuesday" id="tue_mm_from" name="tue_mm_from">
-                                            <option value="" selected="">MM</option>
-                                            <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow tuesday" id="" name="tue_time_from">
-                                            <option value="" selected="" disable="">--</option>
-                                            <option value="AM">AM</option>
-                                            <option vlaue="PM">PM</option>
-                                            </select>
-                                            </div>
-                                            </div>
-                                            <div class="col-0 pr-3">
-                                            <span>to</span>
-                                            </div>
-                                            <div class="col-3 p-0">
-                                            <div class="service_rate_dolor_symbol form-group">
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow tuesday" name="tue_hh_to" id="tue_hh_to">
-                                            <option value="" selected="">HH</option>
-                                            <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
-                                            <span>:</span>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow tuesday" name="tue_mm_to" id="tue_mm_to">
-                                            <option value="" selected="">MM</option>
-                                            <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow tuesday" id="" name="tue_time_to">
-                                            <option value="" selected="" disable="">--</option>
-                                            <option value="AM">AM</option>
-                                            <option vlaue="PM">PM</option>
-                                            </select>
-                                            </div>
-                                            </div>
-                                            <div class="col-4 pl-2">
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input tuesday" type="radio" name="availability_time[tuesday]" id="tuesday" value="unavailable" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">Unavailable</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input tuesday" type="radio" name="availability_time[tuesday]" id="tuesday" value="By Appointment" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">By Appointment</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input tuesday" type="radio" name="availability_time[tuesday]" id="tuesday" value="Available 24 hours" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
-                                            </div>
-                                            </div>
-                                            <div class="col-1">
-                                            <div class="resetdays-icon">
-                                            <input type="button" value="Reset" class="resetdays" data-day="tuesday" id="resetTuesday">
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            <div class="row">
-                                            <div class="col-12">
-                                            <div class="form-group row">
-                                            <label class="col-0 pr-4" for="exampleFormControlSelect1">Wednesday:</label>
-                                            <input type="hidden" value="wednesday">
-                                            <div class="col-11 p-0 wednesday">
-                                            <div class="row">
-                                            <div class="col-3">
-                                            <div class="service_rate_dolor_symbol form-group">
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow wednesday" name="wed_hh_from" id="wed_hh_from">
-                                            <option value="" selected="">HH</option>
-                                            <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
-                                            <span>:</span>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow wednesday" id="wed_mm_from" name="wed_mm_from">
-                                            <option value="" selected="">MM</option>
-                                            <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow wednesday" id="" name="wed_time_from">
-                                            <option value="" selected="">--</option>
-                                            <option value="AM">AM</option>
-                                            <option vlaue="PM">PM</option>
-                                            </select>
-                                            </div>
-                                            </div>
-                                            <div class="col-0 pr-3">
-                                            <span>to</span>
-                                            </div>
-                                            <div class="col-3 p-0">
-                                            <div class="service_rate_dolor_symbol form-group">
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow wednesday" name="wed_hh_to" id="wed_hh_to">
-                                            <option value="" selected="">HH</option>
-                                            <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
-                                            <span>:</span>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow wednesday" name="wed_mm_to" id="wed_mm_to">
-                                            <option value="" selected="">MM</option>
-                                            <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow wednesday" id="" name="wed_time_to">
-                                            <option value="" selected="">--</option>
-                                            <option value="AM">AM</option>
-                                            <option vlaue="PM">PM</option>
-                                            </select>
-                                            </div>
-                                            </div>
-                                            <div class="col-4 pl-2">
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input wednesday" type="radio" name="availability_time[wednesday]" id="wednesday" value="unavailable" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">Unavailable</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input wednesday" type="radio" name="availability_time[wednesday]" id="wednesday" value="By Appointment" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">By Appointment</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input wednesday" type="radio" name="availability_time[wednesday]" id="wednesday" value="Available 24 hours" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
-                                            </div>
-                                            </div>
-                                            <div class="col-1">
-                                            <div class="resetdays-icon">
-                                            <input type="button" value="Reset" class="resetdays" data-day="wednesday" id="resetWednesday">
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            <div class="row">
-                                            <div class="col-12">
-                                            <div class="form-group row">
-                                            <label class="col-0" for="exampleFormControlSelect1" style="padding-right: 3em;">Thursday:</label>
-                                            <input type="hidden" value="thursday">
-                                            <div class="col-11 p-0 thursday">
-                                            <div class="row">
-                                            <div class="col-3">
-                                            <div class="service_rate_dolor_symbol form-group">
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow thursday" name="thu_hh_from" id="thu_hh_from">
-                                            <option value="" selected="">HH</option>
-                                            <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
-                                            <span>:</span>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow thursday" id="thu_mm_from" name="thu_mm_from">
-                                            <option value="" selected="">MM</option>
-                                            <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow thursday" id="" name="thu_time_from">
-                                            <option value="" selected="">--</option>
-                                            <option value="AM">AM</option>
-                                            <option vlaue="PM">PM</option>
-                                            </select>
-                                            </div>
-                                            </div>
-                                            <div class="col-0 pr-3">
-                                            <span>to</span>
-                                            </div>
-                                            <div class="col-3 p-0">
-                                            <div class="service_rate_dolor_symbol form-group">
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow thursday" name="thu_hh_to" id="thu_hh_to">
-                                            <option value="" selected="">HH</option>
-                                            <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
-                                            <span>:</span>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow thursday" name="thu_mm_to" id="thu_mm_to">
-                                            <option value="" selected="">MM</option>
-                                            <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow thursday" id="" name="thu_time_to">
-                                            <option value="" selected="">--</option>
-                                            <option value="AM">AM</option>
-                                            <option vlaue="PM">PM</option>
-                                            </select>
-                                            </div>
-                                            </div>
-                                            <div class="col-4 pl-2">
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input thursday" type="radio" name="availability_time[thursday]" id="thursday" value="unavailable" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">Unavailable</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input thursday" type="radio" name="availability_time[thursday]" id="thursday" value="By Appointment" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">By Appointment</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input thursday" type="radio" name="availability_time[thursday]" id="thursday" value="Available 24 hours" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
-                                            </div>
-                                            </div>
-                                            <div class="col-1">
-                                            <div class="resetdays-icon">
-                                            <input type="button" value="Reset" class="resetdays" data-day="thursday" id="resetThursday">
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            <div class="row">
-                                            <div class="col-12">
-                                            <div class="form-group row">
-                                            <label class="col-0" for="exampleFormControlSelect1" style="padding-right: 4.5em;">Friday:</label>
-                                            <input type="hidden" value="friday">
-                                            <div class="col-11 p-0 friday">
-                                            <div class="row">
-                                            <div class="col-3">
-                                            <div class="service_rate_dolor_symbol form-group">
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow friday" name="fri_hh_from" id="fri_hh_from">
-                                            <option value="" selected="">HH</option>
-                                            <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
-                                            <span>:</span>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow friday" id="fri_mm_from" name="fri_mm_from">
-                                            <option value="" selected="">MM</option>
-                                            <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow friday" id="" name="fri_time_from">
-                                            <option value="" selected="">--</option>
-                                            <option value="AM">AM</option>
-                                            <option vlaue="PM">PM</option>
-                                            </select>
-                                            </div>
-                                            </div>
-                                            <div class="col-0 pr-3">
-                                            <span>to</span>
-                                            </div>
-                                            <div class="col-3 p-0">
-                                            <div class="service_rate_dolor_symbol form-group">
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow friday" name="fri_hh_to" id="fri_hh_to">
-                                            <option value="" selected="">HH</option>
-                                            <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
-                                            <span>:</span>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow friday" name="fri_mm_to" id="fri_mm_to">
-                                            <option value="" selected="">MM</option>
-                                            <option value="00">00</option>
-                                            <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow friday" id="" name="fri_time_to">
-                                            <option value="" selected="">--</option>
-                                            <option value="AM">AM</option>
-                                            <option vlaue="PM">PM</option>
-                                            </select>
-                                            </div>
-                                            </div>
-                                            <div class="col-4 pl-2">
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input friday" type="radio" name="availability_time[friday]" id="friday" value="unavailable" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">Unavailable</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input friday" type="radio" name="availability_time[friday]" id="friday" value="By Appointment" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">By Appointment</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input friday" type="radio" name="availability_time[friday]" id="friday" value="Available 24 hours" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
-                                            </div>
-                                            </div>
-                                            <div class="col-1">
-                                            <div class="resetdays-icon">
-                                            <input type="button" value="Reset" class="resetdays" data-day="friday" id="resetFriday">
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            <div class="row">
-                                            <div class="col-12">
-                                            <div class="form-group row">
-                                            <label class="col-0" for="exampleFormControlSelect1" style="padding-right: 3em;">Saturday:</label>
-                                            <input type="hidden" value="saturday">
-                                            <div class="col-11 p-0 saturday">
-                                            <div class="row">
-                                            <div class="col-3">
-                                            <div class="service_rate_dolor_symbol form-group">
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow saturday" name="sat_hh_from" id="sat_hh_from">
-                                            <option value="" selected="">HH</option>
-                                            <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
-                                            <span>:</span>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow saturday" id="sat_mm_from" name="sat_mm_from">
-                                            <option value="">MM</option>
-                                            <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow saturday" id="" name="sat_time_from">
-                                            <option value="" selected="">--</option>
-                                            <option value="AM">AM</option>
-                                            <option vlaue="PM">PM</option>
-                                            </select>
-                                            </div>
-                                            </div>
-                                            <div class="col-0 pr-3">
-                                            <span>to</span>
-                                            </div>
-                                            <div class="col-3 p-0">
-                                            <div class="service_rate_dolor_symbol form-group">
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow saturday" name="sat_hh_to" id="sat_hh_to">
-                                            <option value="" selected="">HH</option>
-                                            <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
-                                            <span>:</span>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow saturday" name="sat_mm_to" id="sat_mm_to">
-                                            <option value="" selected="">MM</option>
-                                            <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow saturday" id="" name="sat_time_to">
-                                            <option value="" selected="">--</option>
-                                            <option value="AM">AM</option>
-                                            <option vlaue="PM">PM</option>
-                                            </select>
-                                            </div>
-                                            </div>
-                                            <div class="col-4 pl-2">
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input saturday" type="radio" name="availability_time[saturday]" id="saturday" value="unavailable" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">Unavailable</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input saturday" type="radio" name="availability_time[saturday]" id="saturday" value="By Appointment" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">By Appointment</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input saturday" type="radio" name="availability_time[saturday]" id="saturday" value="Available 24 hours" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
-                                            </div>
-                                            </div>
-                                            <div class="col-1">
-                                            <div class="resetdays-icon">
-                                            <input type="button" value="Reset" class="resetdays" data-day="saturday" id="resetSaturday">
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            <div class="row">
-                                            <div class="col-12">
-                                            <div class="form-group row">
-                                            <label class="col-0" for="exampleFormControlSelect1" style="padding-right: 3.8em;">Sunday:</label>
-                                            <input type="hidden" value="sunday">
-                                            <div class="col-11 p-0 sunday">
-                                            <div class="row">
-                                            <div class="col-3">
-                                            <div class="service_rate_dolor_symbol form-group">
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow sunday" name="sun_hh_from" id="">
-                                            <option value="" selected="">HH</option>
-                                            <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
-                                            <span>:</span>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow sunday" id="" name="sun_mm_from">
-                                            <option value="" selected="">MM</option>
-                                            <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow sunday" id="" name="sun_time_from">
-                                            <option value="" selected="">--</option>
-                                            <option value="AM">AM</option>
-                                            <option vlaue="PM">PM</option>
-                                            </select>
-                                            </div>
-                                            </div>
-                                            <div class="col-0 pr-3">
-                                            <span>to</span>
-                                            </div>
-                                            <div class="col-3 p-0">
-                                            <div class="service_rate_dolor_symbol form-group">
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow sunday" name="sun_hh_to" id="">
-                                            <option value="" selected="">HH</option>
-                                            <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
-                                            <span>:</span>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow sunday" name="sun_mm_to" id="">
-                                            <option value="" selected="">MM</option>
-                                            <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
-                                            <select class="form-control form-control-sm select_tag_remove_box_sadow sunday" id="sun_time_to" name="sun_time_to">
-                                            <option value="">--</option>
-                                            <option value="AM">AM</option>
-                                            <option vlaue="PM">PM</option>
-                                            </select>
-                                            </div>
-                                            </div>
-                                            <div class="col-4 pl-2">
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input sunday" type="radio" name="availability_time[sunday]" id="sunday" value="unavailable" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">Unavailable</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input sunday" type="radio" name="availability_time[sunday]" id="sunday" value="By Appointment" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">By Appointment</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                            <input class="form-check-input sunday" type="radio" name="availability_time[sunday]" id="sunday" value="Available 24 hours" data-parsley-multiple="covidreport">
-                                            <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
-                                            </div>
-                                            </div>
-                                            <div class="col-1">
-                                            <div class="resetdays-icon">
-                                            <input type="button" value="Reset" class="resetdays" data-day="sunday" id="resetSunday">
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            <div class="row pt-3">
-                                            <div class="col-11 text-right">
-                                            <button id="my_abilities" type="submit" class="save_profile_btn">Save</button>
-                                            </div>
-                                            </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                    </div> --}}
-                                    @include('center.my-account.partials.available-dash-tab')
-                                </div>
-                            </div>
-                        </div>
+                <div class="col-md-12 mb-5">
                     <div class="card">
-                        <div class="card-header">
-                            <a class="collapsed card-link" data-toggle="collapse" href="#my_service_tags">
-                            Our service (tags)
-                            </a>
-                        </div>
-                        <div id="my_service_tags" class="collapse" data-parent="#accordion">
-                            <div class="card-body">
-                                <div class="tab-pane fade" id="services" role="tabpanel" aria-labelledby="profile-tab">
-                                    <div class="about_me_drop_down_info ">
-                                        <div class="fill_profile_headings_global">
-                                            <h2>My Services</h2>
-                                        </div>
-                                        <div class="padding_20_all_side">
-                                            <form id="myServices" action="{{ route('center.settings.services') }}" method="POST">
-                                                @csrf                
-                                                <div class="pt-0 pb-0">
-                                                    <div class="row">
-                                                        <div class="col-lg-6 col-md-12 col-sm-12 full-width-for-ipad-select">
-                                                            <div class="form-group row">
-                                                                <label class="font-weight-500 col-sm-5" for="exampleFormControlSelect1">Massage services </label>
-                                                                <div class="col-sm-7">
-                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow" id="service_id_one">
-                                                                        <option value="" selected="" disable="">--Select--</option>
-                                                                        @foreach(config('escorts.profile.massage-services') as $key =>$services)
-                                                                        <option id="{{ $services}}" value="{{$key}}" >{{$services}}</option>
-                                                                        
-                                                                        @endforeach
-                                                                        
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col">
-                                                            <div class="manage_tag_style">
-                                                                <ul id="selected_service_one">
-                                                                    {{-- @foreach ($massage_profile->services()->where('category_id', 1)->get() as $value) --}}
-                                                                    @foreach ($massage_profile->massage_services()->where('category_id', 1)->get() as $value)
-                                                                        <li class="mb-2" id="hideenclassOne_{{$value->service_id}}">
-                                                                            <div class='my_service_anal hideenclassOne{{$value->id}}'>
-                                                                                <span class="dollar-sign">
-                                                                                {{config('escorts.profile.massage-services')[$value->service_id]  }}
-                                                                                </span>
-                                                                                <input type='number' class='dollar-before input_border' name='price[]' placeholder='' value="{{$value->price}}" min=0 step=10 max=200>
-                                                                                <input type='hidden' name='service_id[]' value="{{$value->service_id}}" placeholder='test test '>
-                                                                                <span id="span_id" data-id="{{$value->id}}">
-                                                                                <i class='fas fa-times-circle akh1' id="id_{{$value->id}}" value="{{$value->service_id}}" data-sname="" data-val="{{$value->service_id}}"></i>
-                                                                                </span>
-                                                                            </div>
-                                                                        </li>
-                                                                        @endforeach
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="pt-2 pb-2">
-                                                    <div class="row">
-                                                        <div class="col-md-6">
-                                                            <div class="form-group row">
-                                                                <label class="font-weight-500 col-sm-5" for="exampleFormControlSelect1">Other service types </label>
-                                                                <div class="col-sm-7">
-                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow" id="service_id_two">
-                                                                        <option value="" selected="" disable="">--Select--</option>
-                                                                        @foreach(config('escorts.profile.other-services') as $key =>$services)
-                                                                        <option id="{{$services}}" value="{{$key}}" >{{$services}}</option>
-                                                                        
-                                                                        @endforeach
-                                                                        
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col">
-                                                            <div class="manage_tag_style">
-                                                                
-                                                                <ul id="selected_service_two">
-                                                                    @foreach ($massage_profile->massage_services()->where('category_id', 2)->get() as $value)
-                                                                        <li class="mb-2" id="hideenclassTwo_{{$value->service_id}}">
-                                                                            <div class='my_service_anal hideenclassTwo{{$value->id}}'>
-                                                                                <span class="dollar-sign">
-                                                                                {{config('escorts.profile.other-services')[$value->service_id]  }}
-                                                                                </span>
-                                                                                <input type='number' class='dollar-before input_border' name='price[]' placeholder='' value="{{$value->price}}" min=0 step=10 max=200>
-                                                                                <input type='hidden' name='service_id[]' value="{{$value->service_id}}" placeholder='test test '>
-                                                                                <span id="span_id" data-id="{{$value->id}}">
-                                                                                <i class='fas fa-times-circle akh2' id="id_{{$value->id}}" value="{{$value->service_id}}" data-sname="" data-val="{{$value->service_id}}"></i>
-                                                                                </span>
-                                                                            </div>
-                                                                        </li>
-                                                                        @endforeach
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-12 text-right">
-                                                        <button id="my_services" type="submit" class="save_profile_btn">Update</button>
-                                                    </div>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <a class="collapsed card-link" data-toggle="collapse" href="#my_social_media">
-                            My social media
-                            </a>
-                        </div>
-                        <div id="my_social_media" class="collapse" data-parent="#accordion">
-                            <div class="card-body">
-                                {{-- <div class="tab-pane fade" id="services" role="tabpanel" aria-labelledby="profile-tab">
-                                    <form id="socials_link" action="{{ route('center.settings.social') }}" method="POST" enctype="multipart/form-data" novalidate="">
-                                        <div class="about_me_heading_in_first_tab fill_profile_headings_global">
-                                            <h2>Social Links</h2>
-                                        </div>
-                                        <div class="padding_20_all_side">
-                                            <div class="row">
-                                                <div class="col-lg-6">
-                                                    <div class="form-group row align-items-center">
-                                                        <label class="col-sm-2 col-lg-2 col-md-2 col-2" for="exampleFormControlSelect1"><span class="manage_social_profile_icons"><i class="fab fa-facebook-f"></i></span></label>
-                                                        <div class="col-sm-7 col-lg-7 col-md-7 col-10">
-                                                            <input type="text" class="form-control form-control-sm removebox_shdow" placeholder="Facebook" name="social_links[facebook]" data-parsley-type="url" data-parsley-type-message="Please provide a valid url" value="">
-                                                        </div>
-                                                    </div>
-                                                    <div class="form-group row align-items-center">
-                                                        <label class="col-sm-2 col-lg-2 col-md-2 col-2" for="exampleFormControlSelect1"><span class="manage_social_profile_icons"><i class="fab fa-instagram"></i></span></label>
-                                                        <div class="col-sm-7 col-lg-7 col-md-7 col-10">
-                                                            <input type="text" class="form-control form-control-sm removebox_shdow" placeholder="Instagram" name="social_links[insta]" data-parsley-type="url" data-parsley-type-message="Please provide a valid url" value="">
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-lg-6">
-                                                    <div class="form-group row align-items-center">
-                                                        <label class="col-sm-2 col-lg-2 col-md-2 col-2" for="exampleFormControlSelect1"><span class="manage_social_profile_icons"><i class="fab fa-twitter"></i></span></label>
-                                                        <div class="col-sm-7 col-lg-7 col-md-7 col-10">
-                                                            <input type="text" class="form-control form-control-sm removebox_shdow" placeholder="Twitter" name="social_links[twitter]" data-parsley-type="url" data-parsley-type-message="Please provide a valid url" value="">
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-md-12 text-right"><button type="submit" class="save_profile_btn" id="escort-form-submit-btn">Save Social</button></div>
-                                            </div>
-                                        </div>
-                                    </form>
-                                </div> --}}
-                                @include('center.my-account.partials.social-media-dash-tab');
-                            </div>
+                        <div class="card-body">
+                            <h3 class="NotesHeader"><b>Notes:</b></h3>
+                            <p>Please complete as much as you can about yourself. When creating a Massage Profile, your Profile Information will:</p>
+                            <ul>
+                                <li>Pre-populate the forms</li>
+                                <li>Make the process much quicker and easier for you; and
+                                </li>
+                                <li>You can always elect to over-write any Profile Information when creating a Massage Profile form which will then update your Profile Information if you ellect to
+                                </li>
+                                <li>You can also upload photos and video into your Advertiser's archives. The benefits to you by doing this are:
+                                </li>
+                                <li>We will verify your photos, ensuring they are complient</li>
+                                <li>Your photos will be immediately available to include in any of your Advertiser's Profile/s</li>
+                                <li>Your Massage Profile can be posted immediately without the need for us to check any photos for complience</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <!--middle content end here-->
-    </div>
-    <!--middle content end here-->
-</div>
-</div>
-<!-- End of Main Content -->
-<!-- Footer -->
-<footer class="sticky-footer bg-white">
-    <div class="container my-auto">
-        <div class="copyright text-center my-auto">
-            <span> </span>
+        <div class="col-md-12">
+            <div id="accordion" class="myacording-design mb-5">
+                <div class="card">
+                    <div class="card-header">
+                        <a class="card-link collapsed" data-toggle="collapse" href="#additional_information" aria-expanded="false">
+                        Additional information about us
+                        </a>
+                    </div>
+                    <div id="additional_information" class="collapse" data-parent="#accordion" style="">
+                        <div class="card-body">
+                            <div class="tab-pane fade show active" id="aboutme" role="tabpanel" aria-labelledby="home-tab">
+                                <form id="update_about_me" action="{{ route('center.settings.about.me') }}" method="POST" enctype="multipart/form-data" novalidate="">
+                                    @csrf 
+                                    <!-- upload video  -->
+                                    <div class="about_me_drop_down_info ">
+                                        <div class="padding_20_all_side">
+                                            <!--New Row from here-->
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-12 col-sm-12">
+                                                    <div class="form-group row tab-about-me-row-padding">
+                                                        <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">
+                                                        <span style="color:red">*</span>Building</label>
+                                                        <div class="col-sm-8">
+                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow" id="" name="building" required="">
+                                                                @foreach(config('escorts.profile.Building') as $key =>$buldingName)
+                                                                <option value="{{$key}}" {{ ($massage_profile->building == $key)? 'selected' : ''}}>{{$buldingName}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-12 col-sm-12">
+                                                    <div class="form-group row tab-about-me-row-padding">
+                                                        <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Parking</label>
+                                                        <div class="col-sm-8">
+                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow" id="" name="parking">
+                                                                <option value="default" selected="">-- Not Set --</option>
+                                                                
+                                                                @foreach(config('escorts.profile.Parking') as $key =>$ParkingName)
+                                                                <option value="{{$key}}" {{ ($massage_profile->parking == $key)? 'selected' : ''}} >{{$ParkingName}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-12 col-sm-12">
+                                                    <div class="form-group row tab-about-me-row-padding">
+                                                        <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Entry</label>
+                                                        <div class="col-sm-8">
+                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow" id="ethnicity" name="entry">
+                                                                <option value="default" selected="">-- Not Set --</option>
+                                                                
+                                                                @foreach(config('escorts.profile.Entry') as $key =>$EntryName)
+                                                                <option value="{{$key}}" {{ ($massage_profile->entry == $key)? 'selected' : ''}}>{{$EntryName}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-12 col-sm-12">
+                                                    <div class="form-group row tab-about-me-row-padding">
+                                                        <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Type</label>
+                                                        <div class="col-sm-8">
+                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow" id="ethnicity" name="furniture_type">
+                                                                @foreach(config('escorts.profile.furniture_types') as $key =>$furniture_type)
+                                                                <option value="{{$key}}" {{ ($massage_profile->furniture_type == $key)? 'selected' : ''}} >{{$furniture_type}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-12 col-sm-12">
+                                                    <div class="form-group row tab-about-me-row-padding">
+                                                        <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">
+                                                        <span style="color:red">*</span>Shower</label>
+                                                        <div class="col-sm-8">
+                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow" id="" name="shower" required="">
+                                                                <option value="default" selected="">-- Not Set --</option>
+                                                                @foreach(config('escorts.profile.Shower') as $key =>$Type)
+                                                                <option value="{{$key}}" {{ ($massage_profile->shower == $key)? 'selected' : ''}} >{{$Type}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-12 col-sm-12">
+                                                    <div class="form-group row tab-about-me-row-padding">
+                                                        <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Ambiance</label>
+                                                        <div class="col-sm-8">
+                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow" id="" name="ambiance">
+                                                                <option value="" selected="">-- Not Set --</option>
+                                                                @foreach(config('escorts.profile.Ambiance') as $key =>$AmbianceName)
+                                                                <option value="{{$key}}" {{ ($massage_profile->ambiance == $key)? 'selected' : ''}} >{{$AmbianceName}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-12 col-sm-12">
+                                                    <div class="form-group row tab-about-me-row-padding">
+                                                        <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Security</label>
+                                                        <div class="col-sm-8">
+                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow" id="ethnicity" name="security">
+                                                                <option value="default" selected="">-- Not Set --</option>
+                                                                @foreach(config('escorts.profile.Security') as $key =>$SecurityName)
+                                                                <option value="{{$key}}" {{ ($massage_profile->security == $key)? 'selected' : ''}} >{{$SecurityName}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-12 col-sm-12">
+                                                    <div class="form-group row tab-about-me-row-padding">
+                                                        <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Payment</label>
+                                                        <div class="col-sm-8">
+                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow" id="ethnicity" name="payment">
+                                                                <option value="" selected="">-- Not Set --</option>
+                                                                @foreach(config('escorts.profile.Payment') as $key =>$PaymentType)
+                                                                <option value="{{$key}}" {{ ($massage_profile->payment == $key)? 'selected' : ''}} >{{$PaymentType}}</option>
+                                                                @endforeach>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-12 col-sm-12">
+                                                    <div class="form-group row tab-about-me-row-padding">
+                                                        <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Loyalty program
+                                                        </label>
+                                                        <div class="col-sm-8">
+                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow" id="ethnicity" name="loyalty">
+                                                                <option value="default" selected="">-- Not Set --</option>
+                                                                @foreach(config('escorts.profile.Loyalty') as $key =>$LoyaltyType)
+                                                                <option value="{{$key}}" {{ ($massage_profile->loyalty == $key)? 'selected' : ''}} >{{$LoyaltyType}}</option>
+                                                                @endforeach>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-12 col-sm-12">
+                                                    <div class="form-group row tab-about-me-row-padding">
+                                                        <label class="col-sm-4 font-weight-500" for="exampleFormControlSelect1">Languages
+                                                        </label>
+                                                        <div class="col-sm-8">
+                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow" id="language" name="languages">
+                                                                <option value="" selected="">-- Not Set --</option>
+                                                                @foreach(config('escorts.profile.languages') as $key =>$language)
+                                                                <option value="{{$key}}"  @if(!empty($massage_profile->language)) @if(in_array($key ,$massage_profile->language)) selected @endif @endif data-name="{{ $language }}">{{$language}}</option>
+                                                                @endforeach>
+                                                            </select>
+                                                            @if(!empty($massage_profile->language)) @foreach($massage_profile->language as $language)
+                                                            <div class='selecated_languages select_lang'>
+                                                                <span class='languages_choosed_from_drop_down'>{!!config("escorts.profile.languages.$language") !!}</span>
+                                                            </div>
+                                                            @endforeach @endif
+                                                            <div id="container_language">
+                                                            </div>
+                                                            <div id="show_language" style="display:none">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12 text-right">
+                                                    <button id="read-more" type="submit" class="save_profile_btn">Reset</button>
+                                                    <button id="read-more" type="submit" class="save_profile_btn">Save Information</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <a class="collapsed card-link" data-toggle="collapse" href="#my_rates">
+                        Our rates
+                        </a>
+                    </div>
+                    <div id="my_rates" class="collapse" data-parent="#accordion">
+                        <div class="card-body">
+                            <ol class="pl-0 mb-0">
+                                <li>By completing these settings, the information set out under My rates will by default appear in your Profile creator.</li>
+                                <li>You can over ride these settings when creating a Profile, provided you have enabled the <span class="theme-text-color">feature</span>  (see My Account - Profile &amp; Tour options).</li>
+                            </ol>
+                            @include('center.my-account.partials.rate-dash-tab')
+                            {{-- <div class="tab-pane fade" id="services" role="tabpanel" aria-labelledby="profile-tab">
+                                <div class="about_me_drop_down_info ">
+                                    <div class="about_me_heading_in_first_tab fill_profile_headings_global">
+                                        <h2>Rates</h2>
+                                    </div>
+                                    <div class="padding_20_all_side">
+                                        <form id="storeRate" action="{{ route('center.settings.rate') }}" method="Post">
+                                            @csrf               
+                                                <div class="row">
+                                                <div class="col-lg-12 col-md-12 col-sm-12 full-width-for-ipad-select horizontal-scroll-rates">
+                                                    <div class="rate_first_row row">
+                                                        <div class="col-3">
+                                                        </div>
+                                                        <div class="col-3 rate-img-center">
+                                                            <img src="{{asset('assets/img/hand-icon.png')}}">
+                                                        </div>
+                                                        <div class="col-3 rate-img-center">
+                                                            <img src="{{asset('assets/img/hand-icon.png')}}">
+                                                        </div>
+                                                        <div class="col-3 rate-img-center">
+                                                            <img src="{{asset('assets/img/hand-icon.png')}}">
+                                                        </div>
+                                                    </div> 
+                                                        <div class="rate_first_row">
+                                                        <input type="hidden" name="duration_id[]" value="1">
+                                                        <div class="form-group row">
+                                                            <label class="col-3" for="exampleFormControlSelect1">30 Minutes:</label>
+                                                            <div class="col-3">
+                                                                <div class="service_rate_dolor_symbol form-group">
+                                                                    <span>$</span>
+                                                                    <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="massage_price" name="massage_price[]" value="" step="10" max="200">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-3">
+                                                                <div class="service_rate_dolor_symbol form-group">
+                                                                    <span>$</span>
+                                                                    <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="incall_price" name="incall_price[]" value="" step="10" max="200">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-3">
+                                                                <div class="service_rate_dolor_symbol form-group">
+                                                                    <span>$</span>
+                                                                    <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="outcall_price" name="outcall_price[]" value="" step="10" max="200">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="rate_first_row">
+                                                        <input type="hidden" name="duration_id[]" value="2">
+                                                        <div class="form-group row">
+                                                            <label class="col-3" for="exampleFormControlSelect1">45 Minutes:</label>
+                                                            <div class="col-3">
+                                                                <div class="service_rate_dolor_symbol form-group">
+                                                                    <span>$</span>
+                                                                    <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="massage_price" name="massage_price[]" value="" step="10" max="200">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-3">
+                                                                <div class="service_rate_dolor_symbol form-group">
+                                                                    <span>$</span>
+                                                                    <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="incall_price" name="incall_price[]" value="" step="10" max="200">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-3">
+                                                                <div class="service_rate_dolor_symbol form-group">
+                                                                    <span>$</span>
+                                                                    <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="outcall_price" name="outcall_price[]" value="" step="10" max="200">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="rate_first_row">
+                                                        <input type="hidden" name="duration_id[]" value="3">
+                                                        <div class="form-group row">
+                                                            <label class="col-3" for="exampleFormControlSelect1">60 minutes:</label>
+                                                            <div class="col-3">
+                                                                <div class="service_rate_dolor_symbol form-group">
+                                                                    <span>$</span>
+                                                                    <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="massage_price" name="massage_price[]" value="" step="10" max="200">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-3">
+                                                                <div class="service_rate_dolor_symbol form-group">
+                                                                    <span>$</span>
+                                                                    <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="incall_price" name="incall_price[]" value="" step="10" max="200">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-3">
+                                                                <div class="service_rate_dolor_symbol form-group">
+                                                                    <span>$</span>
+                                                                    <input min="0" type="number" class="form-control form-control-sm select_tag_remove_box_sadow" id="outcall_price" name="outcall_price[]" value="" step="10" max="200">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div> 
+                                                    
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12 text-right">
+                                                    <button id="store_rate" type="submit" class="save_profile_btn">Save Rates</button>
+                                                </div>
+                                            </div> 
+                                            
+                                        </form>
+                                    </div>
+                                </div>
+                            </div> --}}
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <a class="collapsed card-link" data-toggle="collapse" href="#my_available_times">
+                        Our open times
+                        </a>
+                    </div>
+                    <div id="my_available_times" class="collapse" data-parent="#accordion">
+                        <div class="card-body">
+                            <ol class="pl-0 mb-0">
+                                <li>By completing these settings, the information set out under My available times will by default appear in your Profile creator.</li>
+                                <li>Leave the time blank if you are unavailable. Select ‘By Appointment’ as an alternative to a particular time period.</li>
+                                <li>You can over ride these settings when creating a Profile, provided you have enabled the <span class="theme-text-color">feature</span>  (see My Account - Profile &amp; Tour options).</li>
+                            </ol>
+                            {{-- 
+                            
+                            <div class="tab-pane fade" id="available" role="tabpanel" aria-labelledby="contact-tab">
+                                <div class="about_me_drop_down_info ">
+                                    <div class="padding_20_all_side my-availability-mon">
+                                        <form class="my-availability-mon-sun" id="myability" action="{{ route('center.settings.availability') }}" method="Post" novalidate="">
+                                            <input type="hidden" name="_token" value="tVXo0LPNVhdC8y1csTS01uA5ltKSXXKQC2qa5j0E">               
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <div class="form-group row">
+                                                        <label class="col-0 pr-5" for="exampleFormControlSelect1">Monday:</label>
+                                                        <input type="hidden" value="monday">
+                                                        <div class="col-11 p-0 monday">
+                                                            <div class="row">
+                                                                <div class="col-3">
+                                                                    <div class="service_rate_dolor_symbol form-group" @disabled(true)="">
+                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow monday" name="mon_hh_from" id="mon_hh_from" data-parsley-gt="#mon_hh_to">
+                                                                        <option value="" selected="">HH</option>
+                                                                        <option vlaue="1">01</option>
+                                                                        <option vlaue="2">02</option>
+                                                                        <option vlaue="3">03</option>
+                                                                        <option vlaue="4">04</option>
+                                                                        <option vlaue="5">05</option>
+                                                                        <option vlaue="6">06</option>
+                                                                        <option vlaue="7">07</option>
+                                                                        <option vlaue="8">08</option>
+                                                                        <option vlaue="9">09</option>
+                                                                        <option vlaue="10">10</option>
+                                                                        <option vlaue="11">11</option>
+                                                                        <option vlaue="12">12</option>
+                                                                    </select>
+                                                                    <span>:</span>
+                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow monday" id="mon_mm_from" name="mon_mm_from">
+                                                                        <option value="" selected="">MM</option>
+                                                                        <option value="00"> 00</option>
+                                                                        <option value="10"> 10</option>
+                                                                        <option value="20"> 20</option>
+                                                                        <option value="30"> 30</option>
+                                                                        <option value="40"> 40</option>
+                                                                        <option value="50"> 50</option>
+                                                                        <option value="59"> 59</option>
+                                                                    </select>
+                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow monday" id="" name="mon_time_from">
+                                                                        <option value="" selected="">--</option>
+                                                                        <option value="AM">AM</option>
+                                                                        <option vlaue="PM">PM</option>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-0 pr-3">
+                                                                <span>to</span>
+                                                            </div>
+                                                            <div class="col-3 p-0">
+                                                                <div class="service_rate_dolor_symbol form-group">
+                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow monday" name="mon_hh_to" id="mon_hh_to">
+                                                                        <option value="" selected="">HH</option>
+                                                                        <option vlaue="1">01</option>
+                                                                        <option vlaue="2">02</option>
+                                                                        <option vlaue="3">03</option>
+                                                                        <option vlaue="4">04</option>
+                                                                        <option vlaue="5">05</option>
+                                                                        <option vlaue="6">06</option>
+                                                                        <option vlaue="7">07</option>
+                                                                        <option vlaue="8">08</option>
+                                                                        <option vlaue="9">09</option>
+                                                                        <option vlaue="10">10</option>
+                                                                        <option vlaue="11">11</option>
+                                                                        <option vlaue="12">12</option>
+                                                                    </select>
+                                                                    <span>:</span>
+                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow monday" name="mon_mm_to" id="mon_mm_to">
+                                                                        <option value="" selected="">MM</option>
+                                                                        <option value="00"> 00</option>
+                                                                        <option value="10"> 10</option>
+                                                                        <option value="20"> 20</option>
+                                                                        <option value="30"> 30</option>
+                                                                        <option value="40"> 40</option>
+                                                                        <option value="50"> 50</option>
+                                                                        <option value="59"> 59</option>
+                                                                    </select>
+                                                                    <select class="form-control form-control-sm select_tag_remove_box_sadow monday" id="" name="mon_time_to">
+                                                                        <option value="" selected="">--</option>
+                                                                        <option value="AM">AM</option>
+                                                                        <option vlaue="PM">PM</option>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-4 pl-2">
+                                                                <div class="form-check form-check-inline">
+                                                                    <input class="form-check-input monday" type="radio" name="availability_time[monday]" id="monday" value="unavailable" data-parsley-multiple="covidreport">
+                                                                    <label class="form-check-label" for="inlineRadio1">Unavailable</label>
+                                                                </div>
+                                                                <div class="form-check form-check-inline">
+                                                                    <input class="form-check-input monday" type="radio" name="availability_time[monday]" id="monday" value="By Appointment" data-parsley-multiple="covidreport">
+                                                                    <label class="form-check-label" for="inlineRadio1">By Appointment</label>
+                                                                </div>
+                                                                <div class="form-check form-check-inline">
+                                                                    <input class="form-check-input monday" type="radio" name="availability_time[monday]" id="monday" value="Available 24 hours" data-parsley-multiple="covidreport">
+                                                                    <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-1">
+                                                                <div class="resetdays-icon">
+                                                                    <input type="button" value="Reset" class="resetdays" data-day="monday" id="resetMonday">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </div>
+                                    <div class="row">
+                                    <div class="col-12">
+                                    <div class="form-group row">
+                                    <label class="col-0 pr-5" for="exampleFormControlSelect1">Tuesday:</label>
+                                    <input type="hidden" value="tuesday">
+                                    <div class="col-11 p-0 tuesday">
+                                    <div class="row">
+                                    <div class="col-3">
+                                    <div class="service_rate_dolor_symbol form-group">
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow tuesday" name="tue_hh_from" id="tue_hh_from">
+                                    <option value="" selected="">HH</option>
+                                    <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
+                                    <span>:</span>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow tuesday" id="tue_mm_from" name="tue_mm_from">
+                                    <option value="" selected="">MM</option>
+                                    <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow tuesday" id="" name="tue_time_from">
+                                    <option value="" selected="" disable="">--</option>
+                                    <option value="AM">AM</option>
+                                    <option vlaue="PM">PM</option>
+                                    </select>
+                                    </div>
+                                    </div>
+                                    <div class="col-0 pr-3">
+                                    <span>to</span>
+                                    </div>
+                                    <div class="col-3 p-0">
+                                    <div class="service_rate_dolor_symbol form-group">
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow tuesday" name="tue_hh_to" id="tue_hh_to">
+                                    <option value="" selected="">HH</option>
+                                    <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
+                                    <span>:</span>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow tuesday" name="tue_mm_to" id="tue_mm_to">
+                                    <option value="" selected="">MM</option>
+                                    <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow tuesday" id="" name="tue_time_to">
+                                    <option value="" selected="" disable="">--</option>
+                                    <option value="AM">AM</option>
+                                    <option vlaue="PM">PM</option>
+                                    </select>
+                                    </div>
+                                    </div>
+                                    <div class="col-4 pl-2">
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input tuesday" type="radio" name="availability_time[tuesday]" id="tuesday" value="unavailable" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">Unavailable</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input tuesday" type="radio" name="availability_time[tuesday]" id="tuesday" value="By Appointment" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">By Appointment</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input tuesday" type="radio" name="availability_time[tuesday]" id="tuesday" value="Available 24 hours" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
+                                    </div>
+                                    </div>
+                                    <div class="col-1">
+                                    <div class="resetdays-icon">
+                                    <input type="button" value="Reset" class="resetdays" data-day="tuesday" id="resetTuesday">
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    <div class="row">
+                                    <div class="col-12">
+                                    <div class="form-group row">
+                                    <label class="col-0 pr-4" for="exampleFormControlSelect1">Wednesday:</label>
+                                    <input type="hidden" value="wednesday">
+                                    <div class="col-11 p-0 wednesday">
+                                    <div class="row">
+                                    <div class="col-3">
+                                    <div class="service_rate_dolor_symbol form-group">
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow wednesday" name="wed_hh_from" id="wed_hh_from">
+                                    <option value="" selected="">HH</option>
+                                    <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
+                                    <span>:</span>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow wednesday" id="wed_mm_from" name="wed_mm_from">
+                                    <option value="" selected="">MM</option>
+                                    <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow wednesday" id="" name="wed_time_from">
+                                    <option value="" selected="">--</option>
+                                    <option value="AM">AM</option>
+                                    <option vlaue="PM">PM</option>
+                                    </select>
+                                    </div>
+                                    </div>
+                                    <div class="col-0 pr-3">
+                                    <span>to</span>
+                                    </div>
+                                    <div class="col-3 p-0">
+                                    <div class="service_rate_dolor_symbol form-group">
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow wednesday" name="wed_hh_to" id="wed_hh_to">
+                                    <option value="" selected="">HH</option>
+                                    <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
+                                    <span>:</span>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow wednesday" name="wed_mm_to" id="wed_mm_to">
+                                    <option value="" selected="">MM</option>
+                                    <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow wednesday" id="" name="wed_time_to">
+                                    <option value="" selected="">--</option>
+                                    <option value="AM">AM</option>
+                                    <option vlaue="PM">PM</option>
+                                    </select>
+                                    </div>
+                                    </div>
+                                    <div class="col-4 pl-2">
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input wednesday" type="radio" name="availability_time[wednesday]" id="wednesday" value="unavailable" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">Unavailable</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input wednesday" type="radio" name="availability_time[wednesday]" id="wednesday" value="By Appointment" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">By Appointment</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input wednesday" type="radio" name="availability_time[wednesday]" id="wednesday" value="Available 24 hours" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
+                                    </div>
+                                    </div>
+                                    <div class="col-1">
+                                    <div class="resetdays-icon">
+                                    <input type="button" value="Reset" class="resetdays" data-day="wednesday" id="resetWednesday">
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    <div class="row">
+                                    <div class="col-12">
+                                    <div class="form-group row">
+                                    <label class="col-0" for="exampleFormControlSelect1" style="padding-right: 3em;">Thursday:</label>
+                                    <input type="hidden" value="thursday">
+                                    <div class="col-11 p-0 thursday">
+                                    <div class="row">
+                                    <div class="col-3">
+                                    <div class="service_rate_dolor_symbol form-group">
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow thursday" name="thu_hh_from" id="thu_hh_from">
+                                    <option value="" selected="">HH</option>
+                                    <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
+                                    <span>:</span>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow thursday" id="thu_mm_from" name="thu_mm_from">
+                                    <option value="" selected="">MM</option>
+                                    <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow thursday" id="" name="thu_time_from">
+                                    <option value="" selected="">--</option>
+                                    <option value="AM">AM</option>
+                                    <option vlaue="PM">PM</option>
+                                    </select>
+                                    </div>
+                                    </div>
+                                    <div class="col-0 pr-3">
+                                    <span>to</span>
+                                    </div>
+                                    <div class="col-3 p-0">
+                                    <div class="service_rate_dolor_symbol form-group">
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow thursday" name="thu_hh_to" id="thu_hh_to">
+                                    <option value="" selected="">HH</option>
+                                    <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
+                                    <span>:</span>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow thursday" name="thu_mm_to" id="thu_mm_to">
+                                    <option value="" selected="">MM</option>
+                                    <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow thursday" id="" name="thu_time_to">
+                                    <option value="" selected="">--</option>
+                                    <option value="AM">AM</option>
+                                    <option vlaue="PM">PM</option>
+                                    </select>
+                                    </div>
+                                    </div>
+                                    <div class="col-4 pl-2">
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input thursday" type="radio" name="availability_time[thursday]" id="thursday" value="unavailable" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">Unavailable</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input thursday" type="radio" name="availability_time[thursday]" id="thursday" value="By Appointment" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">By Appointment</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input thursday" type="radio" name="availability_time[thursday]" id="thursday" value="Available 24 hours" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
+                                    </div>
+                                    </div>
+                                    <div class="col-1">
+                                    <div class="resetdays-icon">
+                                    <input type="button" value="Reset" class="resetdays" data-day="thursday" id="resetThursday">
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    <div class="row">
+                                    <div class="col-12">
+                                    <div class="form-group row">
+                                    <label class="col-0" for="exampleFormControlSelect1" style="padding-right: 4.5em;">Friday:</label>
+                                    <input type="hidden" value="friday">
+                                    <div class="col-11 p-0 friday">
+                                    <div class="row">
+                                    <div class="col-3">
+                                    <div class="service_rate_dolor_symbol form-group">
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow friday" name="fri_hh_from" id="fri_hh_from">
+                                    <option value="" selected="">HH</option>
+                                    <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
+                                    <span>:</span>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow friday" id="fri_mm_from" name="fri_mm_from">
+                                    <option value="" selected="">MM</option>
+                                    <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow friday" id="" name="fri_time_from">
+                                    <option value="" selected="">--</option>
+                                    <option value="AM">AM</option>
+                                    <option vlaue="PM">PM</option>
+                                    </select>
+                                    </div>
+                                    </div>
+                                    <div class="col-0 pr-3">
+                                    <span>to</span>
+                                    </div>
+                                    <div class="col-3 p-0">
+                                    <div class="service_rate_dolor_symbol form-group">
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow friday" name="fri_hh_to" id="fri_hh_to">
+                                    <option value="" selected="">HH</option>
+                                    <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
+                                    <span>:</span>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow friday" name="fri_mm_to" id="fri_mm_to">
+                                    <option value="" selected="">MM</option>
+                                    <option value="00">00</option>
+                                    <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow friday" id="" name="fri_time_to">
+                                    <option value="" selected="">--</option>
+                                    <option value="AM">AM</option>
+                                    <option vlaue="PM">PM</option>
+                                    </select>
+                                    </div>
+                                    </div>
+                                    <div class="col-4 pl-2">
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input friday" type="radio" name="availability_time[friday]" id="friday" value="unavailable" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">Unavailable</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input friday" type="radio" name="availability_time[friday]" id="friday" value="By Appointment" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">By Appointment</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input friday" type="radio" name="availability_time[friday]" id="friday" value="Available 24 hours" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
+                                    </div>
+                                    </div>
+                                    <div class="col-1">
+                                    <div class="resetdays-icon">
+                                    <input type="button" value="Reset" class="resetdays" data-day="friday" id="resetFriday">
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    <div class="row">
+                                    <div class="col-12">
+                                    <div class="form-group row">
+                                    <label class="col-0" for="exampleFormControlSelect1" style="padding-right: 3em;">Saturday:</label>
+                                    <input type="hidden" value="saturday">
+                                    <div class="col-11 p-0 saturday">
+                                    <div class="row">
+                                    <div class="col-3">
+                                    <div class="service_rate_dolor_symbol form-group">
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow saturday" name="sat_hh_from" id="sat_hh_from">
+                                    <option value="" selected="">HH</option>
+                                    <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
+                                    <span>:</span>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow saturday" id="sat_mm_from" name="sat_mm_from">
+                                    <option value="">MM</option>
+                                    <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow saturday" id="" name="sat_time_from">
+                                    <option value="" selected="">--</option>
+                                    <option value="AM">AM</option>
+                                    <option vlaue="PM">PM</option>
+                                    </select>
+                                    </div>
+                                    </div>
+                                    <div class="col-0 pr-3">
+                                    <span>to</span>
+                                    </div>
+                                    <div class="col-3 p-0">
+                                    <div class="service_rate_dolor_symbol form-group">
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow saturday" name="sat_hh_to" id="sat_hh_to">
+                                    <option value="" selected="">HH</option>
+                                    <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
+                                    <span>:</span>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow saturday" name="sat_mm_to" id="sat_mm_to">
+                                    <option value="" selected="">MM</option>
+                                    <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow saturday" id="" name="sat_time_to">
+                                    <option value="" selected="">--</option>
+                                    <option value="AM">AM</option>
+                                    <option vlaue="PM">PM</option>
+                                    </select>
+                                    </div>
+                                    </div>
+                                    <div class="col-4 pl-2">
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input saturday" type="radio" name="availability_time[saturday]" id="saturday" value="unavailable" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">Unavailable</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input saturday" type="radio" name="availability_time[saturday]" id="saturday" value="By Appointment" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">By Appointment</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input saturday" type="radio" name="availability_time[saturday]" id="saturday" value="Available 24 hours" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
+                                    </div>
+                                    </div>
+                                    <div class="col-1">
+                                    <div class="resetdays-icon">
+                                    <input type="button" value="Reset" class="resetdays" data-day="saturday" id="resetSaturday">
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    <div class="row">
+                                    <div class="col-12">
+                                    <div class="form-group row">
+                                    <label class="col-0" for="exampleFormControlSelect1" style="padding-right: 3.8em;">Sunday:</label>
+                                    <input type="hidden" value="sunday">
+                                    <div class="col-11 p-0 sunday">
+                                    <div class="row">
+                                    <div class="col-3">
+                                    <div class="service_rate_dolor_symbol form-group">
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow sunday" name="sun_hh_from" id="">
+                                    <option value="" selected="">HH</option>
+                                    <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
+                                    <span>:</span>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow sunday" id="" name="sun_mm_from">
+                                    <option value="" selected="">MM</option>
+                                    <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow sunday" id="" name="sun_time_from">
+                                    <option value="" selected="">--</option>
+                                    <option value="AM">AM</option>
+                                    <option vlaue="PM">PM</option>
+                                    </select>
+                                    </div>
+                                    </div>
+                                    <div class="col-0 pr-3">
+                                    <span>to</span>
+                                    </div>
+                                    <div class="col-3 p-0">
+                                    <div class="service_rate_dolor_symbol form-group">
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow sunday" name="sun_hh_to" id="">
+                                    <option value="" selected="">HH</option>
+                                    <option vlaue="1">01</option> <option vlaue="2">02</option> <option vlaue="3">03</option> <option vlaue="4">04</option> <option vlaue="5">05</option> <option vlaue="6">06</option> <option vlaue="7">07</option> <option vlaue="8">08</option> <option vlaue="9">09</option> <option vlaue="10">10</option> <option vlaue="11">11</option> <option vlaue="12">12</option>                                            </select>
+                                    <span>:</span>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow sunday" name="sun_mm_to" id="">
+                                    <option value="" selected="">MM</option>
+                                    <option value="00"> 00</option> <option value="10"> 10</option> <option value="20"> 20</option> <option value="30"> 30</option> <option value="40"> 40</option> <option value="50"> 50</option> <option value="59"> 59</option>                                            </select>
+                                    <select class="form-control form-control-sm select_tag_remove_box_sadow sunday" id="sun_time_to" name="sun_time_to">
+                                    <option value="">--</option>
+                                    <option value="AM">AM</option>
+                                    <option vlaue="PM">PM</option>
+                                    </select>
+                                    </div>
+                                    </div>
+                                    <div class="col-4 pl-2">
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input sunday" type="radio" name="availability_time[sunday]" id="sunday" value="unavailable" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">Unavailable</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input sunday" type="radio" name="availability_time[sunday]" id="sunday" value="By Appointment" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">By Appointment</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                    <input class="form-check-input sunday" type="radio" name="availability_time[sunday]" id="sunday" value="Available 24 hours" data-parsley-multiple="covidreport">
+                                    <label class="form-check-label" for="inlineRadio1">Available 24 hours</label>
+                                    </div>
+                                    </div>
+                                    <div class="col-1">
+                                    <div class="resetdays-icon">
+                                    <input type="button" value="Reset" class="resetdays" data-day="sunday" id="resetSunday">
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    <div class="row pt-3">
+                                    <div class="col-11 text-right">
+                                    <button id="my_abilities" type="submit" class="save_profile_btn">Save</button>
+                                    </div>
+                                    </div>
+                                    </form>
+                                </div>
+                            </div>
+                            </div> --}}
+                            @include('center.my-account.partials.available-dash-tab')
+                        </div>
+                    </div>
+                </div>
+            <div class="card">
+                <div class="card-header">
+                    <a class="collapsed card-link" data-toggle="collapse" href="#my_service_tags">
+                    Our service (tags)
+                    </a>
+                </div>
+                <div id="my_service_tags" class="collapse" data-parent="#accordion">
+                    <div class="card-body">
+                        <div class="tab-pane fade" id="services" role="tabpanel" aria-labelledby="profile-tab">
+                            <div class="about_me_drop_down_info ">
+                                <div class="fill_profile_headings_global">
+                                    <h2>My Services</h2>
+                                </div>
+                                <div class="padding_20_all_side">
+                                    <form id="myServices" action="{{ route('center.settings.services') }}" method="POST">
+                                        @csrf                
+                                        <div class="pt-0 pb-0">
+                                            <div class="row">
+                                                <div class="col-lg-6 col-md-12 col-sm-12 full-width-for-ipad-select">
+                                                    <div class="form-group row">
+                                                        <label class="font-weight-500 col-sm-5" for="exampleFormControlSelect1">Massage services </label>
+                                                        <div class="col-sm-7">
+                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow" id="service_id_one">
+                                                                <option value="" selected="" disable="">--Select--</option>
+                                                                @foreach(config('escorts.profile.massage-services') as $key =>$services)
+                                                                <option id="{{ $services}}" value="{{$key}}" >{{$services}}</option>
+                                                                
+                                                                @endforeach
+                                                                
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col">
+                                                    <div class="manage_tag_style">
+                                                        <ul id="selected_service_one">
+                                                            {{-- @foreach ($massage_profile->services()->where('category_id', 1)->get() as $value) --}}
+                                                            @foreach ($massage_profile->massage_services()->where('category_id', 1)->get() as $value)
+                                                                <li class="mb-2" id="hideenclassOne_{{$value->service_id}}">
+                                                                    <div class='my_service_anal hideenclassOne{{$value->id}}'>
+                                                                        <span class="dollar-sign">
+                                                                        {{config('escorts.profile.massage-services')[$value->service_id]  }}
+                                                                        </span>
+                                                                        <input type='number' class='dollar-before input_border' name='price[]' placeholder='' value="{{$value->price}}" min=0 step=10 max=200>
+                                                                        <input type='hidden' name='service_id[]' value="{{$value->service_id}}" placeholder='test test '>
+                                                                        <span id="span_id" data-id="{{$value->id}}">
+                                                                        <i class='fas fa-times-circle akh1' id="id_{{$value->id}}" value="{{$value->service_id}}" data-sname="" data-val="{{$value->service_id}}"></i>
+                                                                        </span>
+                                                                    </div>
+                                                                </li>
+                                                                @endforeach
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="pt-2 pb-2">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group row">
+                                                        <label class="font-weight-500 col-sm-5" for="exampleFormControlSelect1">Other service types </label>
+                                                        <div class="col-sm-7">
+                                                            <select class="form-control form-control-sm select_tag_remove_box_sadow" id="service_id_two">
+                                                                <option value="" selected="" disable="">--Select--</option>
+                                                                @foreach(config('escorts.profile.other-services') as $key =>$services)
+                                                                <option id="{{$services}}" value="{{$key}}" >{{$services}}</option>
+                                                                
+                                                                @endforeach
+                                                                
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col">
+                                                    <div class="manage_tag_style">
+                                                        
+                                                        <ul id="selected_service_two">
+                                                            @foreach ($massage_profile->massage_services()->where('category_id', 2)->get() as $value)
+                                                                <li class="mb-2" id="hideenclassTwo_{{$value->service_id}}">
+                                                                    <div class='my_service_anal hideenclassTwo{{$value->id}}'>
+                                                                        <span class="dollar-sign">
+                                                                        {{config('escorts.profile.other-services')[$value->service_id]  }}
+                                                                        </span>
+                                                                        <input type='number' class='dollar-before input_border' name='price[]' placeholder='' value="{{$value->price}}" min=0 step=10 max=200>
+                                                                        <input type='hidden' name='service_id[]' value="{{$value->service_id}}" placeholder='test test '>
+                                                                        <span id="span_id" data-id="{{$value->id}}">
+                                                                        <i class='fas fa-times-circle akh2' id="id_{{$value->id}}" value="{{$value->service_id}}" data-sname="" data-val="{{$value->service_id}}"></i>
+                                                                        </span>
+                                                                    </div>
+                                                                </li>
+                                                                @endforeach
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 text-right">
+                                                <button id="my_services" type="submit" class="save_profile_btn">Update</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <a class="collapsed card-link" data-toggle="collapse" href="#my_social_media">
+                    My social media
+                    </a>
+                </div>
+                <div id="my_social_media" class="collapse" data-parent="#accordion">
+                    <div class="card-body">
+                        {{-- <div class="tab-pane fade" id="services" role="tabpanel" aria-labelledby="profile-tab">
+                            <form id="socials_link" action="{{ route('center.settings.social') }}" method="POST" enctype="multipart/form-data" novalidate="">
+                                <div class="about_me_heading_in_first_tab fill_profile_headings_global">
+                                    <h2>Social Links</h2>
+                                </div>
+                                <div class="padding_20_all_side">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group row align-items-center">
+                                                <label class="col-sm-2 col-lg-2 col-md-2 col-2" for="exampleFormControlSelect1"><span class="manage_social_profile_icons"><i class="fab fa-facebook-f"></i></span></label>
+                                                <div class="col-sm-7 col-lg-7 col-md-7 col-10">
+                                                    <input type="text" class="form-control form-control-sm removebox_shdow" placeholder="Facebook" name="social_links[facebook]" data-parsley-type="url" data-parsley-type-message="Please provide a valid url" value="">
+                                                </div>
+                                            </div>
+                                            <div class="form-group row align-items-center">
+                                                <label class="col-sm-2 col-lg-2 col-md-2 col-2" for="exampleFormControlSelect1"><span class="manage_social_profile_icons"><i class="fab fa-instagram"></i></span></label>
+                                                <div class="col-sm-7 col-lg-7 col-md-7 col-10">
+                                                    <input type="text" class="form-control form-control-sm removebox_shdow" placeholder="Instagram" name="social_links[insta]" data-parsley-type="url" data-parsley-type-message="Please provide a valid url" value="">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group row align-items-center">
+                                                <label class="col-sm-2 col-lg-2 col-md-2 col-2" for="exampleFormControlSelect1"><span class="manage_social_profile_icons"><i class="fab fa-twitter"></i></span></label>
+                                                <div class="col-sm-7 col-lg-7 col-md-7 col-10">
+                                                    <input type="text" class="form-control form-control-sm removebox_shdow" placeholder="Twitter" name="social_links[twitter]" data-parsley-type="url" data-parsley-type-message="Please provide a valid url" value="">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 text-right"><button type="submit" class="save_profile_btn" id="escort-form-submit-btn">Save Social</button></div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div> --}}
+                        @include('center.my-account.partials.social-media-dash-tab');
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-</footer>
-<!-- End of Footer -->
 </div>
-<!-- End of Content Wrapper -->
-</div>
-<!-- End of Page Wrapper -->
-<!-- Scroll to Top Button-->
-<a class="scroll-to-top rounded" href="#page-top">
-<i class="fas fa-angle-up"></i>
-</a>
 @endsection
 @push('script')
 <script type="text/javascript" src="{{ asset('assets/plugins/parsley/src/extra/validator/comparison.js') }}"></script>

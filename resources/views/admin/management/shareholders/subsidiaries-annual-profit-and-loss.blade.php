@@ -1,33 +1,20 @@
 @extends('layouts.admin')
 @section('style')
-<link rel="stylesheet" type="text/css" href="{{ asset('assets/plugins/datatables/css/dataTables.bootstrap.min.css') }}">
-<style>
-   .swal-button {
-   background-color: #242a2c;
-   }
-</style>
 @stop
 @section('content')
-<!-- Content Wrapper -->
-<div id="content-wrapper" class="d-flex flex-column">
-   <div id="content">
-      <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-         {{-- Page Heading   --}}
-         <div class="row">
-            <div class="custom-heading-wrapper col-md-12">
-                   <h1 class="h1">Annual Profit & Loss</h1>
-                <span class="helpNoteLink font-weight-bold" data-toggle="collapse" data-target="#notes" aria-expanded="true">Help?</span>
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+   <div class="row">
+      <div class="custom-heading-wrapper col-md-12">
+         <h1 class="h1">Annual Profit & Loss</h1>
+         <span class="helpNoteLink font-weight-bold" data-toggle="collapse" data-target="#notes" aria-expanded="true">Help?</span>
+      </div>
+      <div class="col-md-12">
+         <div class="card collapse" id="notes">
+            <div class="card-body">
+               <h3 class="NotesHeader"><b>Notes:</b></h3>               
             </div>
-            <div class="col-md-12">
-                <div class="card collapse" id="notes" style="">
-                <div class="card-body">
-                   <h3 class="NotesHeader"><b>Notes:</b></h3>
-                    <ol></ol>
-                </div>
-                </div>
-            </div>
-        </div>
+         </div>
       </div>
    </div>
-</div>      
+</div>
 @endsection

@@ -20,83 +20,75 @@
 
 @endsection
 @section('content')
-<div id="wrapper">
-    <div id="content-wrapper" class="d-flex flex-column">
-        <div id="content">
-            <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-
-                <!--middle content-->
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-9">
+            <!-- Begin Page Content -->
+            <div class="container-fluid" style="padding: 0px 0px;">
+                <!-- Page Heading -->
+                <div class="d-sm-flex align-items-center mb-4">
+                    <a href="#" class="super-btn-bg btn-primary btn-icon-split btn-lg" style="margin-right: 10px;margin-left:0px">
+                        <span class="text">Back</span>
+                    </a>
+                    <h1 class="h3 mb-0 text-gray-800">Media - Masseurs</h1>
+                    
+                </div>
                 <div class="row">
-                    <div class="col-sm-12 col-md-12 col-lg-9">
-                        <!-- Begin Page Content -->
-                        <div class="container-fluid" style="padding: 0px 0px;">
-                            <!-- Page Heading -->
-                            <div class="d-sm-flex align-items-center mb-4">
-                                <a href="#" class="super-btn-bg btn-primary btn-icon-split btn-lg" style="margin-right: 10px;margin-left:0px">
-                                    <span class="text">Back</span>
-                                </a>
-                                <h1 class="h3 mb-0 text-gray-800">Media - Masseurs</h1>
-                                
-                            </div>
-                            <div class="row">
-                                <div class="col-lg-2 col-md-2 col-sm-6">
-                                    <div class="archive-box">
-                                        <a href="#">
-                                            <img class="img-fluid hide-on-hover" src="{{ asset('/assets/dashboard/img/folder-img.png') }}">
-                                            <img class="img-fluid show-on-hover" src="{{ asset('/assets/dashboard/img/folder-img-hover.png') }}">
-                                            <span>Masseurs01</span>
-                                                <div class="dropdown no-arrow" style="float:right">
-                                                    <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                        <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
-                                                    </a>
-                                                    <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink">
-
-                                                        <a class="dropdown-item" href="#">Edit <img src="{{ asset('/assets/dashboard/img/archives/edit.svg') }}" style="float:right"></a>
-                                                         
-                                                        <a class="dropdown-item" href="#">Delete <img src="{{ asset('/assets/dashboard/img/archives/delete.svg') }}" style="float:right"></a>
-                                                         
-                                                        <a class="dropdown-item" href="#">Duplicate <img src="{{ asset('/assets/dashboard/img/archives/duplicate.svg') }}" style="float:right"></a>
-                                                       
-                                                    </div>
-                                                </div>
+                    <div class="col-lg-2 col-md-2 col-sm-6">
+                        <div class="archive-box">
+                            <a href="#">
+                                <img class="img-fluid hide-on-hover" src="{{ asset('/assets/dashboard/img/folder-img.png') }}">
+                                <img class="img-fluid show-on-hover" src="{{ asset('/assets/dashboard/img/folder-img-hover.png') }}">
+                                <span>Masseurs01</span>
+                                    <div class="dropdown no-arrow" style="float:right">
+                                        <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
                                         </a>
-                                    </div>
-                                </div>
-                                <div class="col-lg-2 col-md-2 col-sm-6">
-                                    <div class="archive-box">
-                                        <a href="#">
-                                            <img class="img-fluid hide-on-hover" src="{{ asset('/assets/dashboard/img/folder-img.png') }}">
-                                            <img class="img-fluid show-on-hover" src="{{ asset('/assets/dashboard/img/folder-img-hover.png') }}">
-                                            <span>Masseurs02</span>
-                                            <div class="dropdown no-arrow" style="float:right">
-                                                    <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                        <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
-                                                    </a>
-                                                    <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink">
+                                        <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink">
 
-                                                        <a class="dropdown-item" href="#">Edit <img src="{{ asset('/assets/dashboard/img/archives/edit.svg') }}" style="float:right"></a>
-                                                         
-                                                        <a class="dropdown-item" href="#">Delete <img src="{{ asset('/assets/dashboard/img/archives/delete.svg') }}" style="float:right"></a>
-                                                         
-                                                        <a class="dropdown-item" href="#">Duplicate <img src="{{ asset('/assets/dashboard/img/archives/duplicate.svg') }}" style="float:right"></a>
-                                                       
-                                                    </div>
-                                                </div>
-                                        </a>
+                                            <a class="dropdown-item" href="#">Edit <img src="{{ asset('/assets/dashboard/img/archives/edit.svg') }}" style="float:right"></a>
+                                                
+                                            <a class="dropdown-item" href="#">Delete <img src="{{ asset('/assets/dashboard/img/archives/delete.svg') }}" style="float:right"></a>
+                                                
+                                            <a class="dropdown-item" href="#">Duplicate <img src="{{ asset('/assets/dashboard/img/archives/duplicate.svg') }}" style="float:right"></a>
+                                            
+                                        </div>
                                     </div>
-                                </div>
-                            </div>
+                            </a>
                         </div>
-                        
                     </div>
+                    <div class="col-lg-2 col-md-2 col-sm-6">
+                        <div class="archive-box">
+                            <a href="#">
+                                <img class="img-fluid hide-on-hover" src="{{ asset('/assets/dashboard/img/folder-img.png') }}">
+                                <img class="img-fluid show-on-hover" src="{{ asset('/assets/dashboard/img/folder-img-hover.png') }}">
+                                <span>Masseurs02</span>
+                                <div class="dropdown no-arrow" style="float:right">
+                                        <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                        </a>
+                                        <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink">
 
-                    <!--middle content end here-->
-                    <!--right side bar start from here-->
-                    <div class="col-sm-12 col-md-12 col-lg-3">
-
+                                            <a class="dropdown-item" href="#">Edit <img src="{{ asset('/assets/dashboard/img/archives/edit.svg') }}" style="float:right"></a>
+                                                
+                                            <a class="dropdown-item" href="#">Delete <img src="{{ asset('/assets/dashboard/img/archives/delete.svg') }}" style="float:right"></a>
+                                                
+                                            <a class="dropdown-item" href="#">Duplicate <img src="{{ asset('/assets/dashboard/img/archives/duplicate.svg') }}" style="float:right"></a>
+                                            
+                                        </div>
+                                    </div>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
+            
+        </div>
+
+        <!--middle content end here-->
+        <!--right side bar start from here-->
+        <div class="col-sm-12 col-md-12 col-lg-3">
+
         </div>
     </div>
 </div>

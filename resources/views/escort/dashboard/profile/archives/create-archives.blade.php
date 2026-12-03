@@ -20,126 +20,120 @@
 
 @endsection
 @section('content')
-<div id="wrapper">
-    <div id="content-wrapper" class="d-flex flex-column">
-        <div id="content">
-            <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
 
-                <!--middle content-->
+    <!--middle content-->
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-9">
+            <!-- Begin Page Content -->
+            <div class="container-fluid" style="padding: 0px 0px;">
+                <!-- Page Heading -->
+                <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                    <h1 class="h3 mb-0 text-gray-800">Archives</h1>
+                </div>
                 <div class="row">
-                    <div class="col-sm-12 col-md-12 col-lg-9">
-                        <!-- Begin Page Content -->
-                        <div class="container-fluid" style="padding: 0px 0px;">
-                            <!-- Page Heading -->
-                            <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                                <h1 class="h3 mb-0 text-gray-800">Archives</h1>
+                    <div class="col-lg-2 col-md-2 col-sm-6">
+                        <div class="archive-box">
+                            <a href="{{ route('escort.archives.profile-folder')}}">
+                                <img class="img-fluid hide-on-hover" src="{{ asset('/assets/dashboard/img/folder-img.png') }}">
+                                <img class="img-fluid show-on-hover" src="{{ asset('/assets/dashboard/img/folder-img-hover.png') }}">
+                                <span>Profiles</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-6">
+                        <div class="archive-box">
+                            <a href="{{ route('escort.archives.media-folder')}}">
+                                <img class="img-fluid hide-on-hover" src="{{ asset('/assets/dashboard/img/folder-img.png') }}">
+                                <img class="img-fluid show-on-hover" src="{{ asset('/assets/dashboard/img/folder-img-hover.png') }}">
+                                <span>Media</span>
+                            </a>
+                        </div>
+                    </div><div class="col-lg-2 col-md-2 col-sm-6">
+                        <div class="archive-box">
+                            <a href="#">
+                                <img class="img-fluid hide-on-hover" src="{{ asset('/assets/dashboard/img/folder-img.png') }}">
+                                <img class="img-fluid show-on-hover" src="{{ asset('/assets/dashboard/img/folder-img-hover.png') }}">
+                                <span>Current Listings</span>
+                            </a>
+                        </div>
+                    </div><div class="col-lg-2 col-md-2 col-sm-6">
+                        <div class="archive-box">
+                            <a href="#">
+                                <img class="img-fluid hide-on-hover" src="{{ asset('/assets/dashboard/img/folder-img.png') }}">
+                                <img class="img-fluid show-on-hover" src="{{ asset('/assets/dashboard/img/folder-img-hover.png') }}">
+                                <span>History</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                    <div id="accordion">
+                        <div class="card">
+                            <div class="card-header guidline-div" id="headingOne" style="background: none;border: none;"> 
+                            <h5 class="mb-0">
+                                <button class="btn btn-link guidline" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Guidelines
+                                </button>
+                            </h5>
                             </div>
-                            <div class="row">
-                                <div class="col-lg-2 col-md-2 col-sm-6">
-                                    <div class="archive-box">
-                                        <a href="{{ route('escort.archives.profile-folder')}}">
-                                            <img class="img-fluid hide-on-hover" src="{{ asset('/assets/dashboard/img/folder-img.png') }}">
-                                            <img class="img-fluid show-on-hover" src="{{ asset('/assets/dashboard/img/folder-img-hover.png') }}">
-                                            <span>Profiles</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-lg-2 col-md-2 col-sm-6">
-                                    <div class="archive-box">
-                                        <a href="{{ route('escort.archives.media-folder')}}">
-                                            <img class="img-fluid hide-on-hover" src="{{ asset('/assets/dashboard/img/folder-img.png') }}">
-                                            <img class="img-fluid show-on-hover" src="{{ asset('/assets/dashboard/img/folder-img-hover.png') }}">
-                                            <span>Media</span>
-                                        </a>
-                                    </div>
-                                </div><div class="col-lg-2 col-md-2 col-sm-6">
-                                    <div class="archive-box">
-                                        <a href="#">
-                                            <img class="img-fluid hide-on-hover" src="{{ asset('/assets/dashboard/img/folder-img.png') }}">
-                                            <img class="img-fluid show-on-hover" src="{{ asset('/assets/dashboard/img/folder-img-hover.png') }}">
-                                            <span>Current Listings</span>
-                                        </a>
-                                    </div>
-                                </div><div class="col-lg-2 col-md-2 col-sm-6">
-                                    <div class="archive-box">
-                                        <a href="#">
-                                            <img class="img-fluid hide-on-hover" src="{{ asset('/assets/dashboard/img/folder-img.png') }}">
-                                            <img class="img-fluid show-on-hover" src="{{ asset('/assets/dashboard/img/folder-img-hover.png') }}">
-                                            <span>History</span>
-                                        </a>
-                                    </div>
-                                </div>
+
+                            <div id="collapseOne" class="guid-line-para collapse show" aria-labelledby="headingOne" data-parent="#accordion" style="background: none;border: none;">
+                            <div class="card-body">
+                                <h6 class="guidline-bold guidline-bold">Profiles & Media Storage</h6>
+                                All of your Profiles and Media for your business and Masseurs are stored here. When editing a Profile or uploading Media, select:
+
+                                <ul>
+                                    <li> Either Massage Centre or Masseur and the relevant Masseur sub-folder the Profile is stored in. The same applies to Media</li>
+                                    <li> You can edit a posted Profile by going to the ‘Current Listings’ folder</li>
+                                    <li> The relevant Media folder for the Massage Centre or Masseur to upload or remove photos and video, or to verify Masseur photos</li>
+                                </ul>
+
+                                <h6 class="guidline-bold guidline-bold">Things you should know:</h6>
+                                All of your Profiles and Media for your business and Masseurs are stored here. When editing a Profile or uploading Media, select:
+
+                                <ul>
+                                    <li> Create multiple folders to store your Masseur Profiles and Media in</li>
+                                    <li> Copy your Profile to create other Profiles or just use the Profile creator</li>
+                                    <li> If you create two or more Massage Centre Profiles, use a good naming convention like your Location ‘Perth01’ and ‘Perth02’</li>
+                                    <li >Move your Masseur folders around into a convenient order. </li>
+                                    <li> Any Profile or Media you delete will be stored in your ‘History’ folder. Deleted Profiles and Media are stored in your History folder for 6 months and then deleted
+                                        permanently</li>
+                                    <li> Any folder you delete will be permanently deleted including all content (like a Masseur Profile folder)</li>
+                                        
+                                </ul>
+                                
+                                Some Profile & Tour tips:
+
+                                <ul>
+                                    <li> Create a Masseur Profile and Media folder for each Masseur. Much easier to manage when creating your Massage Centre Profile </li>
+                                    <li> Name your Masseur Profiles and Media folders after the Masseur’s Profile Name, like ‘Coco’ and ‘Lisa’</li>
+                                </ul>
+
+                                Some Media tips:
+
+                                <ul>
+                                    <li> Label your Masseurs photo images and videos after the Masseur’s name</li>
+                                    <li> Get your Masseur photo images verified by E4U</li>
+                                    <li> Name your image that you select to appear across the top of your Profile ‘Banner’ and your image that appears in the Profile that displays on the Search Page ‘Thumbnail’</li>
+                                </ul>
+
+
                             </div>
-                            <div class="row">
-                             <div class="col-lg-12 col-md-12 col-sm-12">
-                                <div id="accordion">
-                                    <div class="card">
-                                        <div class="card-header guidline-div" id="headingOne" style="background: none;border: none;"> 
-                                        <h5 class="mb-0">
-                                            <button class="btn btn-link guidline" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                                             Guidelines
-                                            </button>
-                                        </h5>
-                                        </div>
-
-                                        <div id="collapseOne" class="guid-line-para collapse show" aria-labelledby="headingOne" data-parent="#accordion" style="background: none;border: none;">
-                                        <div class="card-body">
-                                            <h6 class="guidline-bold guidline-bold">Profiles & Media Storage</h6>
-                                            All of your Profiles and Media for your business and Masseurs are stored here. When editing a Profile or uploading Media, select:
-
-                                            <ul>
-                                                <li> Either Massage Centre or Masseur and the relevant Masseur sub-folder the Profile is stored in. The same applies to Media</li>
-                                                <li> You can edit a posted Profile by going to the ‘Current Listings’ folder</li>
-                                                <li> The relevant Media folder for the Massage Centre or Masseur to upload or remove photos and video, or to verify Masseur photos</li>
-                                            </ul>
-
-                                            <h6 class="guidline-bold guidline-bold">Things you should know:</h6>
-                                            All of your Profiles and Media for your business and Masseurs are stored here. When editing a Profile or uploading Media, select:
-
-                                            <ul>
-                                                <li> Create multiple folders to store your Masseur Profiles and Media in</li>
-                                                <li> Copy your Profile to create other Profiles or just use the Profile creator</li>
-                                                <li> If you create two or more Massage Centre Profiles, use a good naming convention like your Location ‘Perth01’ and ‘Perth02’</li>
-                                                <li >Move your Masseur folders around into a convenient order. </li>
-                                                <li> Any Profile or Media you delete will be stored in your ‘History’ folder. Deleted Profiles and Media are stored in your History folder for 6 months and then deleted
-permanently</li>
-                                                <li> Any folder you delete will be permanently deleted including all content (like a Masseur Profile folder)</li>
-                                                 
-                                            </ul>
-                                           
-                                            Some Profile & Tour tips:
-
-                                            <ul>
-                                                <li> Create a Masseur Profile and Media folder for each Masseur. Much easier to manage when creating your Massage Centre Profile </li>
-                                                <li> Name your Masseur Profiles and Media folders after the Masseur’s Profile Name, like ‘Coco’ and ‘Lisa’</li>
-                                            </ul>
-
-                                            Some Media tips:
-
-                                            <ul>
-                                                <li> Label your Masseurs photo images and videos after the Masseur’s name</li>
-                                                <li> Get your Masseur photo images verified by E4U</li>
-                                                <li> Name your image that you select to appear across the top of your Profile ‘Banner’ and your image that appears in the Profile that displays on the Search Page ‘Thumbnail’</li>
-                                            </ul>
-
-
-                                        </div>
-                                        </div>
-                                    </div>
-                                </div>
-                             </div>
                             </div>
                         </div>
-                        
                     </div>
-
-                    <!--middle content end here-->
-                    <!--right side bar start from here-->
-                    <div class="col-sm-12 col-md-12 col-lg-3">
-
                     </div>
                 </div>
             </div>
+            
+        </div>
+
+        <!--middle content end here-->
+        <!--right side bar start from here-->
+        <div class="col-sm-12 col-md-12 col-lg-3">
+
         </div>
     </div>
 </div>

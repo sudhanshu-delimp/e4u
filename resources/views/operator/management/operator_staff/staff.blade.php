@@ -8,76 +8,55 @@ $operatorCountryId = isset(auth()->user()->operator->country_id) ? auth()->user(
 $operatorCountryName = isset(auth()->user()->operator->country->name) ? auth()->user()->operator->country->name : '';
  $staffAddEditUnderSelectedOperatorycounty = config("operator_staff.staff_add_edit_under_selected_operatory_county");
 @endphp
-    <!-- Content Wrapper -->
-    <div id="content-wrapper" class="d-flex flex-column">
-        <!-- Main Content -->
-        <div id="content">
-            <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4 opr-console">
-                <!--middle content-->
-                <div class="row">
-                    <!-- Page Heading -->
-                    <div class="operator-heading-wrapper col-md-12">
-                        <h1 class="h1">Manage Staff </h1>
-                        <span class="oprhelpNote" data-toggle="collapse" data-target="#notes"
-                            style="font-size:16px"><b>Help?</b> </span>
-                    </div>
-                    <div class=" col-md-12 mb-4">
-                        <div class="card collapse" id="notes">
-                            <div class="card-body">
-                                <h3 class="NotesHeader"><b>Notes:</b> </h3>
-                                <ol>
-                                    <li>Create and manage Staff here.</li>
-                                    <li>Set the security level for Staff as well as granting access.</li>
-                                </ol>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                                        
-                        <div class="table-responsive">
-                            <table class="table mb-3 w-100" id="staff_data_table">
-                                <thead class="opr-table-bg">
-                                    <tr>
-                                        <th scope="col">Staff ID</th>
-                                        <th scope="col">Name</th>
-                                        <th scope="col">Security</th>
-                                        <th scope="col">Position</th>
-                                        <th scope="col" style="width: 86px;">Mobile</th>
-                                        <th scope="col">Email</th>
-                                        {{-- <th scope="col">Operator</th> --}}
-                                        {{--  <th scope="col">Created By</th> --}}
-                                        <th scope="col">Logins</th>
-                                        <th scope="col" style="width: 180px;">Last Login</th>
-                                        <th scope="col">Status</th>
-                                        <th scope="col">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="table-content">
-                                </tbody>
-                            </table>
-                        </div>
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4 opr-console">
+        <!--middle content-->
+        <div class="row">
+            <!-- Page Heading -->
+            <div class="operator-heading-wrapper col-md-12">
+                <h1 class="h1">Manage Staff </h1>
+                <span class="oprhelpNote" data-toggle="collapse" data-target="#notes"
+                    style="font-size:16px"><b>Help?</b> </span>
+            </div>
+            <div class=" col-md-12 mb-4">
+                <div class="card collapse" id="notes">
+                    <div class="card-body">
+                        <h3 class="NotesHeader"><b>Notes:</b> </h3>
+                        <ol>
+                            <li>Create and manage Staff here.</li>
+                            <li>Set the security level for Staff as well as granting access.</li>
+                        </ol>
                     </div>
                 </div>
             </div>
-            <!--middle content end here-->
         </div>
-        <!-- Footer -->
-        <footer class="sticky-footer bg-white">
-            <div class="container my-auto">
-                <div class="copyright text-center my-auto">
-                    <span> </span>
+        <div class="row">
+            <div class="col-md-12">
+                                
+                <div class="table-responsive">
+                    <table class="table mb-3 w-100" id="staff_data_table">
+                        <thead class="opr-table-bg">
+                            <tr>
+                                <th scope="col">Staff ID</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Security</th>
+                                <th scope="col">Position</th>
+                                <th scope="col" style="width: 86px;">Mobile</th>
+                                <th scope="col">Email</th>
+                                {{-- <th scope="col">Operator</th> --}}
+                                {{--  <th scope="col">Created By</th> --}}
+                                <th scope="col">Logins</th>
+                                <th scope="col" style="width: 180px;">Last Login</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="table-content">
+                        </tbody>
+                    </table>
                 </div>
             </div>
-        </footer>
-        <!-- End of Footer -->
+        </div>
     </div>
-    <!-- End of Page Wrapper -->
-    <!-- Scroll to Top Button-->
-    <a class="scroll-to-top rounded" href="#page-top">
-        <i class="fas fa-angle-up"></i>
-    </a>
     <!-- add new staff member popupform -->
     <div class="modal fade opr-modal" id="addStaffnew" tabindex="-1" role="dialog" aria-labelledby="addStaffnewLabel"
         aria-hidden="true">
@@ -392,11 +371,6 @@ $operatorCountryName = isset(auth()->user()->operator->country->name) ? auth()->
             </div>
         </div>
     </div>
-
-
-
-
-
 @endsection
 @push('script')
     <script type="text/javascript" charset="utf8" src="{{ asset('assets/plugins/datatables/jquery.dataTables.min.js') }}">

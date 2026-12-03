@@ -19,38 +19,30 @@
 </style>
 @endsection
 @section('content')
-<div id="wrapper">
-    <div id="content-wrapper" class="d-flex flex-column">
-        <div id="content">
-            <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-                <!--middle content start here-->
-                <!-- Page Heading -->
-                <div class="row">
-                    <div class="custom-heading-wrapper col-md-12">
-                        <h1 class="h1">Advertiser Messaging</h1>
-                        <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" aria-expanded="true"><b>Help?</b></span>
-                    </div>
-                    <div class="col-md-12 mb-4">
-                        <div class="card collapse" id="notes" style="">
-                            <div class="card-body">
-                               <h3 class="NotesHeader"><b>Notes:</b></h3>
-                                <ol></ol>
-                            </div>
-                        </div>
-                    </div>
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+    <div class="row">
+        <div class="custom-heading-wrapper col-md-12">
+            <h1 class="h1">Advertiser Messaging</h1>
+            <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" aria-expanded="true"><b>Help?</b></span>
+        </div>
+        <div class="col-md-12 mb-4">
+            <div class="card collapse" id="notes">
+                <div class="card-body">
+                    <h3 class="NotesHeader"><b>Notes:</b></h3>
+                    <ol></ol>
                 </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <h3><b>Coming Soon...</b></h3>
-                    </div>
-                    <div class="col-md-12 mt-4">
-                        
-                    </div>
-                </div>
-                <!--middle content end here-->
             </div>
         </div>
     </div>
+    <div class="row">
+        <div class="col-md-12">
+            <h3><b>Coming Soon...</b></h3>
+        </div>
+        <div class="col-md-12 mt-4">
+            
+        </div>
+    </div>
+    <!--middle content end here-->
 </div>
 @include('escort.dashboard.partials.playmates-modal')
 @endsection
