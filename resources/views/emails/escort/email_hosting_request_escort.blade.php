@@ -71,7 +71,7 @@
                                         </ol>
                                     </li>
                                     <li>
-                                        See <a href="#" target="_blank">Terms &amp; Conditions</a> for how to use
+                                        See <a href="{{ route('pages.terms-conditions') }}#mobile-sim" target="_blank">Terms &amp; Conditions</a> for how to use
                                         this service.
                                     </li>
                                 </ol>

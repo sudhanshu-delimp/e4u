@@ -496,8 +496,8 @@
                      <span>Accommodation</span>
                  </a>
 
-                 <a class="collapse-item disabled-link {{ request()->segment(2) == 'email-hosting' ? 'menu-active' : '' }}"
-                     href="{{ route('center.email-hosting') }}">
+                 <a class="collapse-item   {{ request()->segment(2) == 'email-hosting' ? 'menu-active' : '' }}"
+                     href="{{ route('email.account') }}">
                      <img src="{{ asset('assets/dashboard/img/menu-icon/emailhosting.png') }}">
                      <span>Email Account</span>
                  </a>

@@ -204,8 +204,10 @@ class EmailHostingRequestService
         'user_id'              => auth()->user()->id ?? null,
         'order_id'              => $orderId ?? null,
         'email'                 => $data['email'],
-        'first_name'            => $data['first_name'],
-        'last_name'             => $data['last_name'],
+        'business_name'            => $data['business_name'] ?? null,
+        'p_contact'            => $data['p_contact'] ?? null,
+        'first_name'            => $data['first_name'] ?? null,
+        'last_name'             => $data['last_name'] ?? null,
         'mobile'                => $data['mobile'] ?? null,
         'contact_preference'     => $data['contact_pref'] ?? [],
         'term_condition' => filter_var($data['term_condition'] ?? false, FILTER_VALIDATE_BOOLEAN),
@@ -272,7 +274,7 @@ class EmailHostingRequestService
         'period_required'            => (string) $duration,
         'payment_type'               => 'one_time',
         'type' => 'email-hosting',
-        'console' => 'EC',
+        'console' => $data['console'],
       ];
 
 
@@ -387,19 +389,15 @@ class EmailHostingRequestService
         'console'     => $metadata['console'] ?? 'EC',
       ];
 
-      // $invoicePdf = Pdf::loadView('emails.escort.email-hosting-invoice', [
-      //   'metadata'    => $metadata,
-      //   'chargeData'  => $chargeData,
-      //   'paymentHistory'  => $paymentHistory,
-      //   'user' => $user,
-      //   'paymentDate' => now()->format('d-m-Y'),
-      // ])->output();
+   
 
-    $invoicePdf = PDF::loadView(
-        'partials.common.tax-invoice',[
-            'payment' => $paymentHistory,
-            'print' => true]
-    )->output();
+      $invoicePdf = PDF::loadView(
+        'partials.common.tax-invoice',
+        [
+          'payment' => $paymentHistory,
+          'print' => true
+        ]
+      )->output();
 
 
       $this->sendEmailHostingMail($request, $mailData, $invoicePdf);
@@ -410,6 +408,7 @@ class EmailHostingRequestService
   public function sendEmailHostingMail(object $emailHosting, array $mailData, $invoicePdf)
   {
     try {
+      
       $agent = null;
 
       if ($emailHosting->user->is_agent_assign == 1)
@@ -426,6 +425,7 @@ class EmailHostingRequestService
 
         $mail->send(new EmailHostingRequestMail($mailData, $invoicePdf));
       }
+
 
       $contactPreferences = $emailHosting->contact_preference;
       $preferredContactMethod = collect($contactPreferences)->map(fn($method) => ucfirst($method))->implode(' and ');

@@ -634,7 +634,7 @@
 
                 let duration = $("#period_required").val();
                 if (!duration || !Number.isInteger(Number(duration)) || Number(duration) <= 0) {
-                    $("#payment-error").text("Please enter a valid subscription duration.").show();
+                    $("#payment-error").text("Please enter a valid duration.").show();
                     return;
                 }
 
@@ -705,9 +705,9 @@
 
                 let duration = $("#period_required").val();
                 if (!duration) {
-                    showError("#period_required", "Please enter the subscription duration.");
+                    showError("#period_required", "Please enter the duration.");
                 } else if (!Number.isInteger(Number(duration)) || Number(duration) <= 0) {
-                    showError("#period_required", "Subscription duration must be a whole number greater than zero.");
+                    showError("#period_required", "Duration must be a whole number greater than zero.");
                 }
 
                 if (!$("#auth").is(":checked")) {
@@ -862,7 +862,7 @@
                 requestData.append('card_token', cardToken);
 
                 $.ajax({
-                    url: "{{ auth()->user()->type == 4 ? route('center.make.order.payment') : route('escort.email.hosting.request') }}",
+                    url: "{{ route('escort.email.hosting.request') }}",
                     type: "POST",
                     data: requestData,
                     processData: false,
