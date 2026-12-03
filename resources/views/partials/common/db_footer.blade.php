@@ -17,7 +17,91 @@
     </svg>
 </a>
 
+
+
+<!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.css"/>
+<script src="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.js.iife.js"></script> -->
 <script>
+    // document.addEventListener("DOMContentLoaded", function () {
+                    
+    //     if (localStorage.getItem('dashboard_tour_done') === 'true') {
+    //     return;
+    //     }
+
+    //     const driver = window.driver.js.driver;
+
+    //     const driverObj = driver({
+    //     showProgress: true,
+    //     allowClose: true, 
+
+    //     onDestroyed: () => {
+    //         localStorage.setItem('dashboard_tour_done', 'true');
+    //     },
+
+        
+    //     onPopoverRender: (popover, { state }) => {
+    //         if (state.activeIndex === 0) {
+    //         const skipBtn = document.createElement("button");
+    //         skipBtn.innerText = "No, Skip";
+    //         skipBtn.className = "driver-popover-prev-btn";
+    //         skipBtn.style.marginRight = "6px";
+    //         skipBtn.onclick = () => {
+    //             driverObj.destroy(); 
+    //         };
+    //         popover.footerButtons.prepend(skipBtn);
+    //         }
+    //     },
+
+    //     steps: [
+    //         // STEP 1: Center Popup
+    //         {
+    //         popover: {
+    //             title: 'Welcome to Dashboard!',
+    //             description: 'Would you like a quick tour to see how everything works?',
+    //             nextBtnText: 'Start Tour',
+    //             showButtons: ['next', 'close']
+    //         }
+    //         },
+            
+    //         // STEP 2: Navigation Menu
+    //         { 
+    //         element: '#sidebarToggleTop', 
+    //         popover: { 
+    //             title: 'Navigation Menu', 
+    //             description: 'Click here to show or hide the sidebar navigation menu.' 
+    //         } 
+    //         },           
+
+    //         // STEP 3: Messages
+    //         { 
+    //         element: '.messages_btn', 
+    //         popover: { 
+    //             title: 'Messages', 
+    //             description: 'Click here to view and manage all your incoming messages.' 
+    //         } 
+    //         },
+    //         // STEP 4: Profile Image
+    //         { 
+    //         element: '.img-profile', 
+    //         popover: { 
+    //             title: 'Profile & Settings', 
+    //             description: 'Click on your profile image to access account settings or log out.' 
+    //         } 
+    //         },
+    //         // STEP 5: Help
+    //         { 
+    //         element: '.helpNoteLink', 
+    //         popover: { 
+    //             title: 'Page Guides & Help', 
+    //             description: 'Click here to explore detailed guides explaining each page, its settings, and how every feature works.' 
+    //         } 
+    //         },
+    //     ]
+    //     });
+
+    //     driverObj.drive();
+    // });
+
     document.addEventListener('DOMContentLoaded', function () {
         const goToTopBtn = document.getElementById('goToTopBtn');
         if (!goToTopBtn) return;
