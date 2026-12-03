@@ -3,14 +3,15 @@
 namespace App\Services;
 
 use App\Models\EscortPinup;
-use App\Models\PaymentHistory;
-use App\Models\User;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Carbon\Carbon;
-use Illuminate\Support\Collection;
-use App\Models\Purchase;
 use App\Models\MassagePurchase;
+use App\Models\PaymentHistory;
+use App\Models\Purchase;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class FeesSummeryService
 {
@@ -450,4 +451,55 @@ class FeesSummeryService
         };
     }
 
+
+    public function fee_summury_yoy($fy3_request,$fy4_request) 
+    {
+          
+
+          
+
+            $stateConfig = config('escorts.profile.states')[Auth::user()->state_id] ?? null;
+            $tz = is_array($stateConfig) ? ($stateConfig['timeZone'] ?? 'UTC') : ($stateConfig ?: 'UTC');
+            $currentDate = Carbon::now($tz)->toDateString();
+
+
+            // $payments = PaymentHistory::query()
+            //     ->with(['user', 'items.item'])
+            //     ->whereHas('user', function ($query) {
+            //         $query->where('assigned_agent_id', Auth::id())
+            //             ->whereIn('type', ['3', '4']);
+            //     })
+            //     ->whereDate('created_at', $currentDate)
+            //     ->get();
+
+            $payments = PaymentHistory::query()
+    ->with([
+        'user',
+        'items.item' => function (MorphTo $morphTo) {
+            $morphTo->morphWith([
+                Purchase::class => ['escort.user', 'membershipPlan'],
+            ]);
+        },
+    ])
+    ->whereHas('user', function ($query) {
+        $query->where('assigned_agent_id', Auth::id())
+            ->whereIn('type', ['3', '4']);
+    })
+    ->whereDate('created_at', $currentDate)
+    ->get();
+
+
+            
+
+           
+
+            dd($payments);
+
+    }
+
 }
+
+
+
+
+

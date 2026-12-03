@@ -43,6 +43,19 @@
             color: #858796 !important;
         }
     </style>
+
+    @php
+    $currentYear = now()->year;
+    $nextYear = now()->year+1;
+    $prevYear = now()->year-1;
+    $fy3 = $currentYear.'-'.$nextYear;
+    $fy4 = $prevYear.'-'.$currentYear;
+
+    $selectedFy3 = request()->filled('fy3') ? request('fy3') : null;
+    $selectedFy4 = request()->filled('fy4') ? request('fy4') : null;
+
+    @endphp
+
     <div class="container-fluid pl-3 pl-lg-5 pr-3 pr-lg-5">
         <!--middle content end here-->
         <div class="row">
@@ -65,8 +78,20 @@
             </div>
             <div class="col-md-12 mt-4">
                 <ul class="nav nav-tabs tab-sec custom_fees_tab">
-                    <li class="active"><a href="#one" data-toggle="tab" class="active">Fees Summary (Advertiser)</a></li>
-                    <li><a href="#two" data-toggle="tab">Fees Summary (YoY)</a></li>
+
+
+                        <li class="{{ $current_tab == 'advertiser' ? 'active' : '' }}">
+                            <a href="{{ route('agent.fees.summary', ['tab' => 'advertiser',]) }}" class="{{ $current_tab == 'advertiser' ? 'active' : '' }}">
+                                Fees Summary (Advertiser)
+                            </a>
+                        </li>
+
+                        <li class="{{ $current_tab == 'yoy' ? 'active' : '' }}">
+                            <a href="{{ route('agent.fees.summary', ['tab' => 'yoy','fy3' => $fy3,'fy4' => $fy4  ]) }}"  class="{{ $current_tab == 'yoy' ? 'active' : '' }}">
+                                Fees Summary (YoY)
+                            </a>
+                        </li>
+
                 </ul>
             </div>
             <div class="col-md-12 mt-4">
