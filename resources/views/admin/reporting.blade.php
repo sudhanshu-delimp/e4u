@@ -12,163 +12,149 @@
 </style>
 @stop
 @section('content')
-<!-- Content Wrapper -->
-<div id="content-wrapper" class="d-flex flex-column">
-    <!-- Main Content -->
-    <div id="content">
-        <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-            <!--middle content-->
-            {{-- Page Heading   --}}
-            <div class="row">
-                <div class="custom-heading-wrapper col-md-12">
-                    <h1 class="h1">Reporting</h1>
-                    <span class="helpNoteLink font-weight-bold" data-toggle="collapse" data-target="#notes" aria-expanded="true">Help?</span>
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+    <div class="row">
+        <div class="custom-heading-wrapper col-md-12">
+            <h1 class="h1">Reporting</h1>
+            <span class="helpNoteLink font-weight-bold" data-toggle="collapse" data-target="#notes" aria-expanded="true">Help?</span>
+        </div>
+        <div class="col-md-12">
+            <div class="card collapse" id="notes">
+                <div class="card-body">
+                    <h3 class="NotesHeader"><b>Notes:</b></h3>
+                    <ol></ol>
                 </div>
-                <div class="col-md-12">
-                    <div class="card collapse" id="notes" style="">
-                        <div class="card-body">
-                            <h3 class="NotesHeader"><b>Notes:</b></h3>
-                            <ol></ol>
+            </div>
+        </div>
+    </div>
+    {{-- end --}}
+    <div class="row  mb-3">
+        <div class="col-lg-12">
+            <div class="panel-heading">
+                <ul class="nav nav-tabs tab-sec" style="width: 68%;">
+                    <li class="active"><a href="#tab1warning" data-toggle="tab" class="active">New Advertisers</a></li>
+                    <li><a href="#tab2warning" data-toggle="tab" class="">New Viewers</a></li>
+                    <li><a href="#tab3warning" data-toggle="tab" class="">Users Online</a></li>
+                    <li><a href="#tab4warning" data-toggle="tab" class="">Email Requests</a></li>
+                    <li><a href="#tab5warning" data-toggle="tab" class="">Mobile Sim Requests</a></li>
+                    <li><a href="#tab6warning" data-toggle="tab">Product Orders</a></li>
+
+                    <li><a href="#tab7warning" data-toggle="tab" class="">Visa Requests</a></li>
+                    <li><a href="#tab8warning" data-toggle="tab" class="">Advertiser Reviews</a></li>
+                    <li><a href="#tab9warning" data-toggle="tab" class="">Report Advertiser</a></li>
+                    <li><a href="#tab10warning" data-toggle="tab" class="">NUM Reports</a></li>
+                    <li><a href="#tab11warning" data-toggle="tab" class="">Punterbox Report</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel with-nav-tabs panel-warning">
+                <div class="panel-body">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active show" id="tab1warning">
+                            <div class="table-responsive-xl">
+                                <table class="table w-100" id="ReportTable">
+                                    <thead class="table-bg">
+                                        <tr>
+                                            <th scope="col">Email ID <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M13.6139 15.125L10.4473 11.9583H12.8223V4.04167H10.4473L13.6139 0.875L16.7806 4.04167H14.4056V11.9583H16.7806L13.6139 15.125ZM0.947266 13.5417V11.9583H8.86393V13.5417H0.947266ZM0.947266 8.79167V7.20833H6.48893V8.79167H0.947266ZM0.947266 4.04167V2.45833H4.11393V4.04167H0.947266Z" fill="white"></path>
+                                                </svg></th>
+                                            <th scope="col">User ID</th>
+                                            <th scope="col">
+                                                Email
+                                                <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M13.6139 15.125L10.4473 11.9583H12.8223V4.04167H10.4473L13.6139 0.875L16.7806 4.04167H14.4056V11.9583H16.7806L13.6139 15.125ZM0.947266 13.5417V11.9583H8.86393V13.5417H0.947266ZM0.947266 8.79167V7.20833H6.48893V8.79167H0.947266ZM0.947266 4.04167V2.45833H4.11393V4.04167H0.947266Z" fill="white"></path>
+                                                </svg>
+                                            </th>
+                                            <th scope="col">
+                                                Name
+                                            </th>
+                                            <th scope="col">Comments <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M13.6139 15.125L10.4473 11.9583H12.8223V4.04167H10.4473L13.6139 0.875L16.7806 4.04167H14.4056V11.9583H16.7806L13.6139 15.125ZM0.947266 13.5417V11.9583H8.86393V13.5417H0.947266ZM0.947266 8.79167V7.20833H6.48893V8.79167H0.947266ZM0.947266 4.04167V2.45833H4.11393V4.04167H0.947266Z" fill="white"></path>
+                                                </svg></th>
+                                            <th scope="col">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="table-content">
+                                        <tr class="row-color">
+                                            <td width="10%" class="theme-color">New Feature</td>
+                                            <td width="20%" class="theme-color">UID0097</td>
+                                            <td class="theme-color">user@gmail.com</td>
+                                            <td class="theme-color">Wheratsra</td>
+                                            <td class="theme-color">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </td>
+                                            <td class="theme-color text-center">
+                                                <div class="dropdown no-arrow">
+                                                    <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                        <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                                    </a>
+                                                    <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink" style="">
+                                                        <a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="#" data-toggle="modal" data-target="#updateBlog"> <i class="fa fa-fw fa-pen"></i> Edit </a>
+
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-            {{-- end --}}
-            <div class="row  mb-3">
-                <div class="col-lg-12">
-                    <div class="panel-heading">
-                        <ul class="nav nav-tabs tab-sec" style="width: 68%;">
-                            <li class="active"><a href="#tab1warning" data-toggle="tab" class="active">New Advertisers</a></li>
-                            <li><a href="#tab2warning" data-toggle="tab" class="">New Viewers</a></li>
-                            <li><a href="#tab3warning" data-toggle="tab" class="">Users Online</a></li>
-                            <li><a href="#tab4warning" data-toggle="tab" class="">Email Requests</a></li>
-                            <li><a href="#tab5warning" data-toggle="tab" class="">Mobile Sim Requests</a></li>
-                            <li><a href="#tab6warning" data-toggle="tab">Product Orders</a></li>
-
-                            <li><a href="#tab7warning" data-toggle="tab" class="">Visa Requests</a></li>
-                            <li><a href="#tab8warning" data-toggle="tab" class="">Advertiser Reviews</a></li>
-                            <li><a href="#tab9warning" data-toggle="tab" class="">Report Advertiser</a></li>
-                            <li><a href="#tab10warning" data-toggle="tab" class="">NUM Reports</a></li>
-                            <li><a href="#tab11warning" data-toggle="tab" class="">Punterbox Report</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="panel with-nav-tabs panel-warning">
-                        <div class="panel-body">
-                            <div class="tab-content">
-                                <div class="tab-pane fade in active show" id="tab1warning">
-                                    <div class="table-responsive-xl">
-                                        <table class="table w-100" id="ReportTable">
-                                            <thead class="table-bg">
-                                                <tr>
-                                                    <th scope="col">Email ID <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                            <path d="M13.6139 15.125L10.4473 11.9583H12.8223V4.04167H10.4473L13.6139 0.875L16.7806 4.04167H14.4056V11.9583H16.7806L13.6139 15.125ZM0.947266 13.5417V11.9583H8.86393V13.5417H0.947266ZM0.947266 8.79167V7.20833H6.48893V8.79167H0.947266ZM0.947266 4.04167V2.45833H4.11393V4.04167H0.947266Z" fill="white"></path>
-                                                        </svg></th>
-                                                    <th scope="col">User ID</th>
-                                                    <th scope="col">
-                                                        Email
-                                                        <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                            <path d="M13.6139 15.125L10.4473 11.9583H12.8223V4.04167H10.4473L13.6139 0.875L16.7806 4.04167H14.4056V11.9583H16.7806L13.6139 15.125ZM0.947266 13.5417V11.9583H8.86393V13.5417H0.947266ZM0.947266 8.79167V7.20833H6.48893V8.79167H0.947266ZM0.947266 4.04167V2.45833H4.11393V4.04167H0.947266Z" fill="white"></path>
-                                                        </svg>
-                                                    </th>
-                                                    <th scope="col">
-                                                        Name
-                                                    </th>
-                                                    <th scope="col">Comments <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                            <path d="M13.6139 15.125L10.4473 11.9583H12.8223V4.04167H10.4473L13.6139 0.875L16.7806 4.04167H14.4056V11.9583H16.7806L13.6139 15.125ZM0.947266 13.5417V11.9583H8.86393V13.5417H0.947266ZM0.947266 8.79167V7.20833H6.48893V8.79167H0.947266ZM0.947266 4.04167V2.45833H4.11393V4.04167H0.947266Z" fill="white"></path>
-                                                        </svg></th>
-                                                    <th scope="col">Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody class="table-content">
-                                                <tr class="row-color">
-                                                    <td width="10%" class="theme-color">New Feature</td>
-                                                    <td width="20%" class="theme-color">UID0097</td>
-                                                    <td class="theme-color">user@gmail.com</td>
-                                                    <td class="theme-color">Wheratsra</td>
-                                                    <td class="theme-color">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </td>
-                                                    <td class="theme-color text-center">
-                                                        <div class="dropdown no-arrow">
-                                                            <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                                <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
-                                                            </a>
-                                                            <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink" style="">
-                                                                <a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="#" data-toggle="modal" data-target="#updateBlog"> <i class="fa fa-fw fa-pen"></i> Edit </a>
-
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="tab2warning">
-                                    New Viewers
-                                </div>
-                                <div class="tab-pane fade" id="tab3warning">
-                                    <div class="table-responsive-xl">
-                                        Online Users
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="tab4warning">
-                                    <div class="table-responsive-xl">
-                                        Email Requests
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="tab5warning">
-                                    <div class="table-responsive-xl">
-                                        Mobile Sim Requests
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="tab6warning">
-                                    <div class="table-responsive-xl">
-                                        Product Orders
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="tab7warning">
-                                    <div class="table-responsive-xl">
-                                        Visa Requests
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="tab8warning">
-                                    <div class="table-responsive-xl">
-                                        Advertiser Reviews
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="tab9warning">
-                                    <div class="table-responsive-xl">
-                                        Report Advertiser
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="tab10warning">
-                                    <div class="table-responsive-xl">
-                                        NUM Reports
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="tab11warning">
-                                    <div class="table-responsive-xl">
-                                        Punterbox Report
-                                    </div>
-                                </div>
+                        <div class="tab-pane fade" id="tab2warning">
+                            New Viewers
+                        </div>
+                        <div class="tab-pane fade" id="tab3warning">
+                            <div class="table-responsive-xl">
+                                Online Users
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab4warning">
+                            <div class="table-responsive-xl">
+                                Email Requests
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab5warning">
+                            <div class="table-responsive-xl">
+                                Mobile Sim Requests
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab6warning">
+                            <div class="table-responsive-xl">
+                                Product Orders
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab7warning">
+                            <div class="table-responsive-xl">
+                                Visa Requests
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab8warning">
+                            <div class="table-responsive-xl">
+                                Advertiser Reviews
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab9warning">
+                            <div class="table-responsive-xl">
+                                Report Advertiser
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab10warning">
+                            <div class="table-responsive-xl">
+                                NUM Reports
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab11warning">
+                            <div class="table-responsive-xl">
+                                Punterbox Report
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <!--middle content end here-->
         </div>
     </div>
-    <!-- End of Main Content -->
-
+    <!--middle content end here-->
 </div>
-<!-- Scroll to Top Button-->
-<a class="scroll-to-top rounded" href="#page-top">
-    <i class="fas fa-angle-up"></i>
-</a>
 
 @endsection
 

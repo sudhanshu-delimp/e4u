@@ -1,8 +1,5 @@
 @extends('layouts.user')
 @section('content')
-<div id="wrapper">
-    <div id="content-wrapper" class="d-flex flex-column">
-        <div id="content">
             <div class="container-fluid">
 
                 <!--middle content-->
@@ -171,9 +168,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-</div>
 @endsection
 @push('script')
 <script type="text/javascript" src="{{ asset('assets/plugins/parsley/parsley.min.js') }}"></script>
