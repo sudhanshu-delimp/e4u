@@ -291,10 +291,10 @@ class ChatController extends Controller
      * An empty search returns the full list, otherwise it matches Member ID or name.
      */
     public function members(Request $request): JsonResponse
-    {   
+    {
         $me   = $request->user();
         $term = trim((string) $request->query('q', ''));
-        
+
         $query = User::query()
             ->whereIn('type', $this->eligibility->targetTypes($me))
             ->where('id', '!=', $me->id);
@@ -351,7 +351,13 @@ class ChatController extends Controller
             $query->where('enabled', 1)->where(function ($q) use ($stateIds, $adminTypes) {
                 $q->where(function ($a) use ($stateIds) {
                     $a->where('type', (string) config('chat.types.agent'))->whereIn('state_id', $stateIds);
-                })->orWhereIn('type', $adminTypes);
+                })->orWhere(function ($m) use ($adminTypes) {
+                    // Only the Managing Director
+                    $m->whereIn('type', $adminTypes)->whereIn('id', DB::table('staff_details')
+                        ->where(function ($p) {
+                            $p->where('position', 1)->orWhere('position', 'Managing Director');
+                        })->pluck('user_id'));
+                });
             });
         }
 
