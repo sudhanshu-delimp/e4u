@@ -86,30 +86,22 @@
 
 
                             <p style="margin: 20px 0 10px 0;"><strong>Notes:</strong></p>
-
-
-
-                            <ol style="padding-left: 20px; margin: 0; line-height: 22px;font-size:13px">
-
+                            
+                            <ol style="padding-left: 0px; margin: 0; line-height: 22px; font-size: 13px;">
                                 <li>
-
                                     If the Products are being sent by post:
 
-                                    <ul style="padding-left: 20px; margin-top: 10px; list-style: none;">
-                                        <li>(a) they will be dispatched on the next business day; and</li>
-                                        <li>(b) tracking information will be available.</li>
-                                    </ul>
+                                    <div style="padding-left: 15px; margin-top: 10px;">
+                                        <div>(a) they will be dispatched on the next business day; and</div>
+                                        <div>(b) tracking information will be available.</div>
+                                    </div>
                                 </li>
 
                                 <li style="margin-top: 10px;">
                                     You can view this order in your Dashboard by navigating to
                                     Transaction Summary and selecting
                                     View from the available actions.
-                                </li>
-
-                                {{-- <li style="margin-top: 10px;">
-                                    Please retain this reference number for any future enquiries regarding this order.
-                                </li> --}}
+                                </li>                               
 
                             </ol>
 
