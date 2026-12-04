@@ -8968,8 +8968,10 @@ table#myTable\ price-sec {
     height: 8px;
     border-right: 2px solid #173a61;
     border-bottom: 2px solid #173a61;
+} 
+.national .select2-container .select2-selection--single .select2-selection__rendered {
+    overflow: visible;
 }
-
 .stage span {
     width: 30% !important;
 }
