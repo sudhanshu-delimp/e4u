@@ -1154,17 +1154,23 @@ class ChatController extends Controller
     private function appointedAgentIds(User $user): array
     {
 
-        if (in_array((int) $user->type, array_merge([(int) config('chat.types.agent')], config('chat.admin_types', [])), true)) {
-            return [];
-        }
+        // An Agent's Operator (same country) is always listed, like an advertiser's appointed Agent
+        if ((int) $user->type === (int) config('chat.types.agent')) {
+            $country = (int) DB::table('states')->where('id', (int) $user->state_id)->value('country_id');
 
-        return collect([(int) $user->assigned_agent_id])
-            ->merge(DB::table('agent_escorts')->where('escort_id', $user->id)->pluck('agent_id'))
-            ->map(fn($id) => (int) $id)
-            ->filter()
-            ->unique()
-            ->values()
-            ->all();
+            if (! $country) {
+                return [];
+            }
+
+            return User::query()
+                ->where('type', (string) config('chat.types.operator'))
+                ->where('country_id', $country)
+                ->where('enabled', 1)
+                ->limit(5)
+                ->pluck('id')
+                ->map(fn($id) => (int) $id)
+                ->all();
+        }
     }
 
 
@@ -1175,7 +1181,7 @@ class ChatController extends Controller
     private function ensureAgentChats(User $me): void
     {
         foreach ($this->appointedAgentIds($me) as $agentId) {
-            $agent = User::query()->find($agentId, ['id', 'type', 'assigned_agent_id', 'state_id']);
+            $agent = User::query()->find($agentId, ['id', 'type', 'assigned_agent_id', 'state_id','country_id']);
 
             if (! $agent || ! $this->eligibility->canStart($me, $agent)['ok']) {
                 continue;
