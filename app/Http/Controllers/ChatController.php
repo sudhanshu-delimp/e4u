@@ -61,7 +61,7 @@ class ChatController extends Controller
         'mpg'  => ['video', 'video/mpeg'],
         'mpeg' => ['video', 'video/mpeg'],
 
-                // Documents
+        // Documents
         'pdf'  => ['document', 'application/pdf'],
         'doc'  => ['document', 'application/msword'],
         'docx' => ['document', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
@@ -235,7 +235,7 @@ class ChatController extends Controller
                 ],
                 'last'         => $last ? [
                     'preview'    => $this->preview($last),
-                    'created_at' => \Carbon\Carbon::parse($last->created_at)->toIso8601String(), 
+                    'created_at' => \Carbon\Carbon::parse($last->created_at)->toIso8601String(),
                     'mine'       => (int) $last->sender_id === $me->id,
                 ] : null,
                 'unread'       => (int) ($unread[$r->id] ?? 0),
@@ -252,12 +252,18 @@ class ChatController extends Controller
         // "australia" = any Australian state
         $isAustralian = fn($id) => in_array((int) $id, $australiaIds, true);
 
-                $adminTypes = config('chat.admin_types', []);
+        $adminTypes = config('chat.admin_types', []);
         $meIsAdmin  = in_array((int) $me->type, $adminTypes, true);
+        $meIsOperator = in_array((int) $me->type, config('chat.operator_types', []), true);
 
-        $data = $data->filter(function ($item) use ($location, $myLocation, $australiaIds, $meIsAdmin, $adminTypes) {
-            // The appointed Agent and E4U staff are listed under both radios, and staff see everyone
-            if ($item['is_appointed'] || $meIsAdmin || in_array($item['user']['type'], $adminTypes, true)) {
+        $data = $data->filter(function ($item) use ($location, $myLocation, $australiaIds, $meIsAdmin, $meIsOperator, $adminTypes) {
+            if (
+                $item['is_appointed']
+                || $meIsAdmin
+                || $meIsOperator
+                || in_array($item['user']['type'], $adminTypes, true)
+                || in_array((int) $item['user']['type'], config('chat.operator_types', []), true)
+            ) {
                 return true;
             }
 
@@ -313,10 +319,16 @@ class ChatController extends Controller
         $type = (int) $me->type;
 
         if ($type === (int) config('chat.types.agent')) {
-            // An Agent only sees advertisers who appointed them
-            $query->where('enabled', 1)->where(function ($q) use ($me) {
+            $agentCountry  = (int) DB::table('states')->where('id', (int) $me->state_id)->value('country_id');
+            $operatorTypes = array_map('strval', config('chat.operator_types', [7]));
+
+            // An Agent sees advertisers who appointed them, and the Operators of their country
+            $query->where('enabled', 1)->where(function ($q) use ($me, $agentCountry, $operatorTypes) {
                 $q->where('assigned_agent_id', $me->id)
-                    ->orWhereIn('id', DB::table('agent_escorts')->where('agent_id', $me->id)->pluck('escort_id'));
+                    ->orWhereIn('id', DB::table('agent_escorts')->where('agent_id', $me->id)->pluck('escort_id'))
+                    ->orWhere(function ($o) use ($agentCountry, $operatorTypes) {
+                        $o->whereIn('type', $operatorTypes)->where('country_id', $agentCountry);
+                    });
             });
         } elseif (in_array($type, [(int) config('chat.types.escort'), (int) config('chat.types.massage_center')], true)) {
             // An escort or massage centre sees viewers who have them in their Legbox, and their own Agent
@@ -331,6 +343,22 @@ class ChatController extends Controller
             });
         } elseif ($type === (int) config('chat.types.viewer')) {
             $query->whereIn('id', $this->eligibility->advertiserIdsIn($me));
+        } elseif (in_array($type, config('chat.operator_types', []), true)) {
+            $stateIds   = $this->eligibility->stateIdsOfCountry((int) $me->country_id);
+            $adminTypes = array_map('strval', config('chat.admin_types', []));
+
+            // An Operator sees Agents in their country, and E4U staff
+            $query->where('enabled', 1)->where(function ($q) use ($stateIds, $adminTypes) {
+                $q->where(function ($a) use ($stateIds) {
+                    $a->where('type', (string) config('chat.types.agent'))->whereIn('state_id', $stateIds);
+                })->orWhere(function ($m) use ($adminTypes) {
+                    // Only the Managing Director
+                    $m->whereIn('type', $adminTypes)->whereIn('id', DB::table('staff_details')
+                        ->where(function ($p) {
+                            $p->where('position', 1)->orWhere('position', 'Managing Director');
+                        })->pluck('user_id'));
+                });
+            });
         }
 
 
@@ -350,6 +378,7 @@ class ChatController extends Controller
             'type',
             'last_online_at',
             'assigned_agent_id',
+            'operator_id',
         ]);
 
         $positions = DB::table('staff_details')->whereIn('user_id', $users->pluck('id'))->pluck('position', 'user_id');
@@ -522,7 +551,7 @@ class ChatController extends Controller
         $body = isset($input['body']) ? trim($input['body']) : '';
         $body = $body === '' ? null : $body;
 
-                // A reply must point to a message of this same chat
+        // A reply must point to a message of this same chat
         $replyTo = null;
 
         if (! empty($input['reply_to'])) {
@@ -638,7 +667,7 @@ class ChatController extends Controller
         return response()->json(['data' => $payload], 201);
     }
 
-        /**
+    /**
      * Alert Centre notification for a new message. Skipped when the chat is muted,
      * or when the person still has an unseen notification from the same sender.
      */
@@ -654,7 +683,7 @@ class ChatController extends Controller
                 return;
             }
 
-           $title = 'New message from ' . ChatState::displayName($from);
+            $title = 'New message from ' . ChatState::displayName($from);
 
             $unseen = DB::table('notifications')
                 ->where('to_user', $to->id)
@@ -951,7 +980,7 @@ class ChatController extends Controller
     }
 
 
-        /**
+    /**
      * React to a message with one emoji. The same emoji again removes the reaction,
      * a different emoji replaces it.
      */
@@ -1119,22 +1148,31 @@ class ChatController extends Controller
 
 
     /**
-     * users.id of the Agents this escort or massage centre appointed.
+     * users.id of the contacts that are always in this person's list, at the top:
+     * the appointed Agent of an escort or massage centre, and the Operator of an Agent.
      */
     private function appointedAgentIds(User $user): array
     {
-        if (in_array((int) $user->type, array_merge([(int) config('chat.types.agent')], config('chat.admin_types', [])), true)) {
-            return [];
-        }
 
-        return collect([(int) $user->assigned_agent_id])
-            ->merge(DB::table('agent_escorts')->where('escort_id', $user->id)->pluck('agent_id'))
-            ->map(fn($id) => (int) $id)
-            ->filter()
-            ->unique()
-            ->values()
-            ->all();
+        // An Agent's Operator (same country) is always listed, like an advertiser's appointed Agent
+        if ((int) $user->type === (int) config('chat.types.agent')) {
+            $country = (int) DB::table('states')->where('id', (int) $user->state_id)->value('country_id');
+
+            if (! $country) {
+                return [];
+            }
+
+            return User::query()
+                ->where('type', (string) config('chat.types.operator'))
+                ->where('country_id', $country)
+                ->where('enabled', 1)
+                ->limit(5)
+                ->pluck('id')
+                ->map(fn($id) => (int) $id)
+                ->all();
+        }
     }
+
 
     /**
      * The appointed Agent always has a chat in the list, so nobody has to search for them.
@@ -1143,7 +1181,7 @@ class ChatController extends Controller
     private function ensureAgentChats(User $me): void
     {
         foreach ($this->appointedAgentIds($me) as $agentId) {
-            $agent = User::query()->find($agentId, ['id', 'type', 'assigned_agent_id']);
+            $agent = User::query()->find($agentId, ['id', 'type', 'assigned_agent_id', 'state_id','country_id']);
 
             if (! $agent || ! $this->eligibility->canStart($me, $agent)['ok']) {
                 continue;
@@ -1285,7 +1323,7 @@ class ChatController extends Controller
         };
     }
 
-        /**
+    /**
      * Work out whether an uploaded file is an image, a video or a document we accept.
      * Returns ['kind' => 'image|video|document', 'mime' => string, 'ext' => string, 'name' => string] or null.
      */
@@ -1298,8 +1336,15 @@ class ChatController extends Controller
 
         // SVG files and anything that can run as a page or a program are never accepted
         $blocked = [
-            'image/svg+xml', 'text/html', 'application/xhtml+xml', 'application/javascript', 'text/javascript',
-            'application/x-httpd-php', 'text/x-php', 'application/x-dosexec', 'application/x-executable',
+            'image/svg+xml',
+            'text/html',
+            'application/xhtml+xml',
+            'application/javascript',
+            'text/javascript',
+            'application/x-httpd-php',
+            'text/x-php',
+            'application/x-dosexec',
+            'application/x-executable',
         ];
 
         if ($ext === 'svg' || in_array($mime, $blocked, true)) {
@@ -1307,7 +1352,7 @@ class ChatController extends Controller
         }
 
         // Documents are accepted by their extension (servers report office files in many ways)
-                // Documents and audio (voice messages) are accepted by their extension
+        // Documents and audio (voice messages) are accepted by their extension
         if ($known && in_array($known[0], ['document', 'audio'], true)) {
             return ['kind' => $known[0], 'mime' => $known[1], 'ext' => $ext, 'name' => $name];
         }
@@ -1356,7 +1401,7 @@ class ChatController extends Controller
                 'preview'   => $m->replyTo->trashed() ? '' : Str::limit($this->preview($m->replyTo), 120),
                 'deleted'   => $m->replyTo->trashed(),
             ] : null,
-            'reactions'       => $deleted ? [] : $m->reactions->map(fn ($r) => [
+            'reactions'       => $deleted ? [] : $m->reactions->map(fn($r) => [
                 'user_id' => (int) $r->user_id,
                 'emoji'   => $r->emoji,
             ])->values()->all(),
