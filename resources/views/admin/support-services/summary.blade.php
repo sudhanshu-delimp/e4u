@@ -420,7 +420,7 @@
     var table = $("#transactionSummaryTable").DataTable({
         language: {
             search: "Search: _INPUT_",
-            searchPlaceholder: "Search by Ref, Service Type, Card"
+            searchPlaceholder: "Search by Ref, Card"
         },
         info: true,
         paging: true,
