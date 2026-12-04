@@ -291,10 +291,10 @@ class ChatController extends Controller
      * An empty search returns the full list, otherwise it matches Member ID or name.
      */
     public function members(Request $request): JsonResponse
-    {
+    {   
         $me   = $request->user();
         $term = trim((string) $request->query('q', ''));
-
+        
         $query = User::query()
             ->whereIn('type', $this->eligibility->targetTypes($me))
             ->where('id', '!=', $me->id);
@@ -351,13 +351,7 @@ class ChatController extends Controller
             $query->where('enabled', 1)->where(function ($q) use ($stateIds, $adminTypes) {
                 $q->where(function ($a) use ($stateIds) {
                     $a->where('type', (string) config('chat.types.agent'))->whereIn('state_id', $stateIds);
-                })->orWhere(function ($m) use ($adminTypes) {
-                    // Only the Managing Director
-                    $m->whereIn('type', $adminTypes)->whereIn('id', DB::table('staff_details')
-                        ->where(function ($p) {
-                            $p->where('position', 1)->orWhere('position', 'Managing Director');
-                        })->pluck('user_id'));
-                });
+                })->orWhereIn('type', $adminTypes);
             });
         }
 
@@ -1154,7 +1148,8 @@ class ChatController extends Controller
     private function appointedAgentIds(User $user): array
     {
 
-        // An Agent's Operator (same country) is always listed, like an advertiser's appointed Agent
+
+    // An Agent's Operator (same country) is always listed, like an advertiser's appointed Agent
         if ((int) $user->type === (int) config('chat.types.agent')) {
             $country = (int) DB::table('states')->where('id', (int) $user->state_id)->value('country_id');
 
@@ -1168,9 +1163,21 @@ class ChatController extends Controller
                 ->where('enabled', 1)
                 ->limit(5)
                 ->pluck('id')
-                ->map(fn($id) => (int) $id)
+                ->map(fn ($id) => (int) $id)
                 ->all();
         }
+
+        if (in_array((int) $user->type, array_merge([(int) config('chat.types.agent')], config('chat.admin_types', [])), true)) {
+            return [];
+        }
+
+        return collect([(int) $user->assigned_agent_id])
+            ->merge(DB::table('agent_escorts')->where('escort_id', $user->id)->pluck('agent_id'))
+            ->map(fn($id) => (int) $id)
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
     }
 
 
