@@ -98,9 +98,9 @@ class SendProductPurchaseMail implements ShouldQueue
         if ($order->createdBy &&  $order->createdBy->email &&  $order->user_id != $order->createdBy->id) {
           $agentMail = $order->createdBy->email;
           // $agentMail = "ashish.kumar+09@delimp.com";
-          Mail::to($agentMail)->cc($billingMail)->send(new OrderMailToEscort($mailData));
+          Mail::to("employee183delimp@outlook.com")->cc("employee183delimp@outlook.com")->send(new OrderMailToEscort($mailData));
         } else {
-          Mail::to($billingMail)->send(new OrderMailToEscort($mailData));
+          Mail::to("employee183delimp@outlook.com")->send(new OrderMailToEscort($mailData));
         }
 
         $mailData['communication_id'] = "";
@@ -109,7 +109,7 @@ class SendProductPurchaseMail implements ShouldQueue
 
         $e4uEmail = config('app.e4u_mail');
         // $e4uEmail = "ashish.kumar+11@delimp.com";
-        Mail::to($e4uEmail)->send(new OrderMailToE4U($mailData));
+        // Mail::to($e4uEmail)->send(new OrderMailToE4U($mailData));
         // Log::info("sent mail");
 
         $mailData['communication_id'] = "";
@@ -119,7 +119,7 @@ class SendProductPurchaseMail implements ShouldQueue
         $condommail = config('app.condom_mail');
         // $condommail = "ashish.kumar+12@delimp.com";
 
-        Mail::to($condommail)->send(new SendOrderMailToCondomMan($mailData));
+        // Mail::to($condommail)->send(new SendOrderMailToCondomMan($mailData));
       }
     } catch (\Exception $e) {
       Log::info('', [$e->getMessage()]);
