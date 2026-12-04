@@ -126,19 +126,19 @@ $chatAssetVersion = @filemtime(public_path('chat-build/js/chat.js')) ?: time();
             <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Back to conversations" title="Back to conversations">
                 <i class="bi bi-arrow-left" aria-hidden="true"></i>
             </button>
+            <div class="slected_profile">
+                <div class="header-avatar avatar" id="chatHeaderAvatar"></div>
 
-            <div class="header-avatar avatar" id="chatHeaderAvatar"></div>
+                <div class="header-user">
 
-            <div class="header-user">
+                    <h2 id="chatUserName">Select a chat</h2>
 
-                <h2 id="chatUserName">Select a chat</h2>
+                    <div class="active-status" id="chatStatus"></div>
 
-                <div class="active-status" id="chatStatus"></div>
+                    <div class="user-meta" id="chatUserMeta"></div>
 
-                <div class="user-meta" id="chatUserMeta"></div>
-
+                </div>
             </div>
-
             <div class="header-actions">
 
                 <!-- SEARCH -->
