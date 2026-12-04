@@ -56,18 +56,12 @@
                                 <ol>
                                     <li>
                                         Your Email service:
-                                        <ol style="list-style-type: none; padding-left: 0px; margin-top: 5px;">
-                                            <li style="padding-left: 25px; text-indent: -25px;">
-                                                (a)&nbsp;&nbsp;will be established within 24 hours of this request;
-                                            </li>
-                                            <li style="padding-left: 25px; text-indent: -25px;">
-                                                (b)&nbsp;&nbsp;will be active when you receive the notification; and
-                                            </li>
-                                            <li style="padding-left: 25px; text-indent: -25px;">
-                                                (c)&nbsp;&nbsp;can be accessed through a browser or by installing the
-                                                Email account on
-                                                your device.
-                                            </li>
+                                        <ol style="padding-left:0px; margin: 0; line-height: 22px; font-size: 13px;">
+                                            <div style="padding-left: 15px; margin-top: 10px; margin-bottom:10px;">
+                                                <div>(a)&nbsp;&nbsp;will be established within 24 hours of this request;</div>
+                                                <div>(b)&nbsp;&nbsp;will be active when you receive the notification; and</div>
+                                                <div>(c) &nbsp;&nbsp;can be accessed through a browser or by installing the Email account on your device.</div>
+                                            </div>
                                         </ol>
                                     </li>
                                     <li>

@@ -68,13 +68,13 @@
                             <hr style="border: 0; border-top: 1px solid #ccc;">
                             <p style="margin: 20px 0 10px 0;"><strong>Notes:</strong></p>
 
-                            <ol style="padding-left: 20px; margin: 0; line-height: 22px; font-size:13px">
+                            <ol style="padding-left: 0px; margin: 0; line-height: 22px; font-size: 13px;">
                                 <li>
                                     Your products will, if by post:
-                                    <ol style="padding-left: 20px; margin-top: 10px; list-style-type: none">
-                                        <li>(a) be dispatched on the next business day; and</li>
-                                        <li>(b) can be tracked.</li>
-                                    </ol>
+                                    <div style="padding-left: 15px; margin-top: 10px;">
+                                        <div>(a) be dispatched on the next business day; and</div>
+                                        <div>(b) can be tracked.</div>
+                                    </div>
                                 </li>
                                 <li style="margin-top: 10px;">
                                     You can view your order online by going to your Dashboard and selecting Orders
