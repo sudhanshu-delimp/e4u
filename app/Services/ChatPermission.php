@@ -53,6 +53,9 @@ class ChatPermission
      */
     public function allowedTargetTypes(User $user): array
     {
+        if (in_array((int) $user->type, config('chat.operator_types', []), true)) {
+            return array_merge(config('chat.rules.' . (int) $user->type, []), config('chat.admin_types', []));
+        }
         if ($this->isAdmin($user)) {
             return config('chat.admin_targets', []);
         }
@@ -60,7 +63,7 @@ class ChatPermission
         return config('chat.rules.' . (int) $user->type, []);
     }
 
-    
+
     public function isAdmin(User $user): bool
     {
         return in_array((int) $user->type, config('chat.admin_types', []), true);
