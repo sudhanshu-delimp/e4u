@@ -417,8 +417,15 @@
     align-items: center;
     padding: 21px 28px;
     gap: 18px;
+    flex-wrap: wrap;
 }
+.slected_profile{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
 
+}
 .header-avatar {
     width: 75px;
     height: 75px;
@@ -1667,7 +1674,9 @@ emoji-picker {
     background: var(--primary-color);;
     color: var(--white);
 }
-
+.add-member-action:hover i{
+    color: var(--white);
+}
 .add-member-action.added {
     background: #e8f8ef;
     color: #20a957;
