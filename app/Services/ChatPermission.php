@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 class ChatPermission
 {
@@ -16,6 +17,14 @@ class ChatPermission
         return in_array($toType, $rules[$fromType] ?? [], true);
     }
 
+    public function isManagingDirector(User $admin): bool
+    {
+        $position = DB::table('staff_details')->where('user_id', $admin->id)->value('position');
+
+        // The level is stored as a number (1 = Managing Director) or as text
+        return (int) $position === 1 || strcasecmp(trim((string) $position), 'Managing Director') === 0;
+    }
+
     /**
      * Two-way check: both sides must permit the pair.
      */
@@ -26,8 +35,15 @@ class ChatPermission
         }
 
         // E4U staff can chat with the allowed user types, and those users can answer them
-        if ($this->isAdmin($a) || $this->isAdmin($b)) {
+       if ($this->isAdmin($a) || $this->isAdmin($b)) {
+            $admin = $this->isAdmin($a) ? $a : $b;
             $other = $this->isAdmin($a) ? $b : $a;
+
+            // Operators can only chat with the Managing Director, not with Directors or Staff
+            if (in_array((int) $other->type, config('chat.operator_types', []), true)
+                && ! $this->isManagingDirector($admin)) {
+                return false;
+            }
 
             return in_array((int) $other->type, config('chat.admin_targets', []), true);
         }
