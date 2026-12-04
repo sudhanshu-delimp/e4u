@@ -109,6 +109,7 @@ Route::prefix('common')->name('common.')->group(function () {
  Route::post('payments/detail', [CommonController::class, 'paymentDetail'])->name('payment.detail');
  Route::get('payments/{payment}/{action}/print', [CommonController::class, 'printPaymentDetail'])->name('payment.detail.print');
  Route::get('advertiser/profile-gallery/{advertiser_type}/{advertiser_id}', [CommonController::class, 'getProfileGallery'])->name('advertiser-profile-gallery');
+ Route::get('support-service/{item}', [CommonController::class, 'supportServiceDetail'])->name('support-service.detail');
 });
 
 Route::middleware('auth')->group(function () {

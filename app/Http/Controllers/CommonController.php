@@ -9,6 +9,7 @@ use App\Models\MassageProfile;
 use App\Models\SuspendProfile;
 use App\Models\MassageSuspendProfile;
 use App\Models\PaymentHistory;
+use App\Models\SupportService;
 use Illuminate\Http\Request;
 use DataTables;
 use PDF;
@@ -218,6 +219,54 @@ class CommonController extends Controller
                 'message' => 'Gallery fetched successfully'
             ]);
         }  catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Listing not found'
+            ], 404);
+        } catch (\InvalidArgumentException $e) {
+
+        return response()->json([
+            'status' => false,
+            'message' => $e->getMessage()
+        ], 400);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'status'  => false,
+                'message' => 'Something went wrong',
+                'error'   => $e->getMessage(),
+                'line'    => $e->getLine(),
+                'file'    => $e->getFile(),
+            ], 500);
+        }
+    }
+
+    public function supportServiceDetail(SupportService $item)
+    {
+        try {
+
+            if (!$this->account) {
+                throw new \InvalidArgumentException('User is not authenticated');
+            }
+
+            if (in_array($this->account->type, ['0'])) {
+                throw new \InvalidArgumentException('Invalid user type');
+            }
+           
+            $html = view('modal.payment.support-service-items', compact('item'))->render();
+            return response()->json([
+                'status' => true,
+                'html'   => $html,
+                'message' => 'Detail fetched successfully'
+            ]);
+        } catch (\Illuminate\Contracts\Encryption\DecryptException $e) {
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Invalid listing id'
+            ], 400);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
 
             return response()->json([
                 'status' => false,
