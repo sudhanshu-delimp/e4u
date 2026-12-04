@@ -1,14 +1,4 @@
 <style>
-    .section-title {
-        background: #f8f9fa;
-        border-left: 4px solid #1f2732;
-        padding: 10px 15px;
-        margin: 20px 0 10px;
-        font-size: 18px;
-        font-weight: 600;
-    }
-
-
     body {
         font-size: 12px;
         color: #212529;
@@ -84,7 +74,7 @@
     /* Your section heading */
     .section-title {
         background: #f8f9fa;
-        border-left: 4px solid #1f2732;
+        border-left: 4px solid #ff3c5f;
         padding: 10px 15px;
         margin: 20px 0 10px;
         font-size: 18px;
@@ -306,7 +296,7 @@
         }
     @endphp
     <div class="modal-footer">
-        <button type="button" class="btn btn-primary"> <a target="_blank" href="{{ $route }}">
+        <button type="button" class="btn btn-primary"> <a target="_blank" href="{{ $route }}" style="color: #fff;">
                 🖨️ Print
             </a>
         </button>
