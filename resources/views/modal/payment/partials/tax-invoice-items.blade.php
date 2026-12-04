@@ -25,7 +25,7 @@
             </td>
             <td align="center" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; text-align:center;">{{$purchase->days_number}}</td>
             <td align="right" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{{formatCurrency($purchase->rate)}}</td>
-            <td align="right" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{!!formatCurrency($paymentItem->amount - $purchase->total_rate - $paymentItem->adjustment_amount)!!}</td>
+            <td align="right" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{!!formatCurrency($paymentItem->amount - $purchase->total_rate)!!}</td>
             <td align="right" valign="top" style="padding: 10px 4px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;">{{formatCurrency(($paymentItem->net_amount*10) / 100)}}</td>
             <td align="right" valign="top" style="padding: 10px 6px; border: 1px solid #cbd5e1; font-size: 11px; white-space: nowrap; text-align:right;"> {{ formatCurrency($paymentItem->net_amount)}}</td>
             </tr>
