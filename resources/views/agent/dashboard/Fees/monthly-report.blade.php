@@ -116,6 +116,7 @@
 
     
      @include('modal.monthly_report_query', ['console'=>'agent', 'reportFor' => 'agent', 'dataTableId' => "commissionStatementTable"])
+     @include('modal.monthly_report.monthly_tax_invoice', ['console'=>'agent', 'reportFor' => 'agent'])
     @endsection
     @push('script')
         <!-- file upload plugin start here -->

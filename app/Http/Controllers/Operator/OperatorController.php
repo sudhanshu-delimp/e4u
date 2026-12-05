@@ -31,6 +31,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use PDF;
 use App\Models\MonthlyReportQuery;
+use App\Mail\monthlyReport\MonthlyTaxInvoiceEmail;
 
 class OperatorController extends BaseController
 {

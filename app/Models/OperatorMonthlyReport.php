@@ -26,6 +26,7 @@ class OperatorMonthlyReport extends Model
         'approved_by',
         'created_by',
         'updated_by',
+        'invoice_number'
 
     ];
 

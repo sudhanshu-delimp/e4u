@@ -70,7 +70,7 @@
                     {{ csrf_field() }}
                     <input type="hidden" name="fee_print_id" id="fee_print_id" value="">
                     <button type="submit" class="print-btn m-0">🖨️ Print Report</button>
-                    <button type="button" class="btn-cancel-modal" data-dismiss="modal"
+                    <button type="button" class="btn-cancel-modal close-model" data-dismiss="modal"
                         aria-label="Close">Close</button>
                 </form>
                 {{--  <button type="button" class="btn-success-modal" data-dismiss="modal">Query</button>
@@ -79,60 +79,7 @@
         </div>
     </div>
 </div>
-{{-- Raise query --}}
-{{-- <div class="modal fade upload-modal opr-modal" id="raiseQueryModel" tabindex="-1" role="dialog"
-    aria-labelledby="raiseQueryModelLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-white"><img src="{{ asset('assets/dashboard/img/operator/report.png') }}"
-                        class="custompopicon"><span id="reportendDate">Query<span></h5>
-                <a href="" class="close" data-dismiss="modal" aria-label="Close">
-                    <img src="{{ asset('assets/dashboard/img/operator/close.png') }}" class="opr-close-btn">
-                </a>
-            </div>
-            <div class="modal-body">
-                <form name="queryForm" id="queryForm">
-                    {{ csrf_field() }}
-                    <input type="hidden" name="fee_id" id="fee_id" value="">
-                    <input type="hidden" name="fee_status" id="fee_status" value="">
-                    <label class="form-check-label" for="query_note">Query</label>
-                    <textarea name="query_note" id="query_note" class="form-control" cols="4" rows="4"></textarea>
 
-                </form>
-                <div class="modal-footer">
-                    <button type="button" class="print-btn m-0" id="submitQuery">Submit</button>
-                    <button type="button" class="btn-cancel-modal" data-dismiss="modal"
-                        aria-label="Close">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div> --}}
-{{-- view query --}}
-{{-- <div class="modal fade upload-modal opr-modal" id="viewMonthlyQueryModel" tabindex="-1" role="dialog"
-    aria-labelledby="viewMonthlyQueryModelLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-white"><img src="{{ asset('assets/dashboard/img/operator/report.png') }}"
-                        class="custompopicon"><span id="reportendDate">Query<span></h5>
-                <a href="" class="close" data-dismiss="modal" aria-label="Close">
-                    <img src="{{ asset('assets/dashboard/img/operator/close.png') }}" class="opr-close-btn">
-                </a>
-            </div>
-            <div class="modal-body">
-                <!-- content area -->
-                <div id="renderMonthlyRaiseQuery"></div>
-                <!-- End content area -->
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-cancel-modal" data-dismiss="modal"
-                    aria-label="Close">Close</button>
-            </div>
-        </div>
-    </div>
-</div> --}}
 {{-- Payment Authorisation --}}
 
 <div class="modal fade upload-modal opr-modal" id="payAgentreport" tabindex="-1" role="dialog"
@@ -186,7 +133,7 @@
                                 {{ csrf_field() }}
                                 <input type="hidden" name="monthly_report_id" id="monthly_report_id" value="">
                                 <button type="submit" class="btn-success-modal">Print</button>
-                                <button type="button" class="btn-cancel-modal" data-dismiss="modal">
+                                <button type="button" class="btn-cancel-modal close-model" data-dismiss="modal">
                                     Close
                                 </button>
                             </form>

@@ -10,6 +10,7 @@ use App\Models\PaymentHistory;
 use App\Models\PaymentItem;
 use App\Models\User;
 use App\Services\CalculateAgentFeeService;
+use App\Mail\monthlyReport\MonthlyTaxInvoiceEmail;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -142,6 +143,7 @@ class MonthlyReportController extends BaseController
 
         $divider = '<div class="dropdown-divider"></div>';
       } else if ($item->status == 'approved') {
+        $queryTitle = "View Query";
         //
       } else if ($item->status == 'paid') {
 
@@ -158,6 +160,12 @@ class MonthlyReportController extends BaseController
       } else if ($item->status == 'query_resolved') {
         //Approve
         $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Approve</a><div class="dropdown-divider"></div>';
+      }
+
+      if (in_array($item->status, ['approved', 'paid', 'bbt_paid', 'authorise', 'manual_pay'])) {
+
+        //View Invoice
+        $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
       }
 
       //View Query
@@ -217,20 +225,20 @@ class MonthlyReportController extends BaseController
       $report = AgentMonthlyReport::where('id', $id)->first();
       if ($report) {
         $report->status = $status;
+        
+
+        
         if ($status == 'approved') {
+          $invoiceNumber = "INV-" . now()->format('Ymd') . 'A'. str_pad( $id , 4, '0', STR_PAD_LEFT);
           $report->report_approved = now();
+          $report->invoice_number = $invoiceNumber;
+          // Send email with attachment to the BBT
+          try {
+          } catch (\Throwable $e) {
+            \Log::error('Monthly report invoice not found for view. ' . $e->getMessage());
+          }
         }
         if ($report->save()) {
-          if ($status == 'query' || $status == 'query_resolved') {
-            $reportQueryObj = (new MonthlyReportQuery);
-            $reportQueryObj->fee_report_id = $id;
-            $reportQueryObj->status = $status;
-            $reportQueryObj->submitted_by = $agentId;
-            $reportQueryObj->user_type = 5;
-            $reportQueryObj->report_date = date('Y-m-d H:i:s');;
-            $reportQueryObj->notes = $note;
-            //$reportQueryObj->save();
-          }
 
           return $this->successResponse('Monthly fee report status successfully updated.');
         }

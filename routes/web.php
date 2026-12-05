@@ -294,10 +294,14 @@ Route::middleware('auth')->group(function () {
     ################ End All Authencated User Url #################################
     Route::get('back-to-agent', [ImpersonateController::class, 'backToParent'])->name('agent.back-to-parent');
 
-    Route::post('monthly-report-query', [MonthlyReportQueryController::class, 'monthlyReportQuery'])
-        ->whereNumber('message')->name('web.monthly.report.query');
-    Route::post('monthly-report-view-query', [MonthlyReportQueryController::class, 'viewQuery'])
-        ->whereNumber('message')->name('web.monthly.report.view.query');
+    /** Monthly Report */
+    Route::post('monthly-report-query', [MonthlyReportQueryController::class, 'monthlyReportQuery'])->name('web.monthly.report.query');
+    Route::post('monthly-report-view-query', [MonthlyReportQueryController::class, 'viewQuery'])->name('web.monthly.report.view.query');
+
+    Route::post('view-monthly-report-tax-invoice', [MonthlyReportQueryController::class, 'viewMonthlyTaxInvoice'])->name('web.view.monthly.report.tax.invoice'); 
+    Route::post('print-monthly-report-tax-invoice', [MonthlyReportQueryController::class, 'printMonthlyTaxInvoice'])->name('web.print.monthly.report.text.invoice');
+    Route::post('send-monthly-report-tax-invoice', [MonthlyReportQueryController::class, 'viewQuery'])->name('web.send.monthly.report.tax.invoice');
+
 });
 
 Route::post('state-name', [App\Http\Controllers\HomeController::class, 'getGioLocation'])->name('web.state.name');

@@ -151,5 +151,17 @@ return [
 
  'escort_list_base_slug'   => env('ESCORT_LIST_BASE_SLUG', 'find_escorts'),
  'massage_list_base_slug'   => env('MASSAGE_LIST_BASE_SLUG', 'find_massage_centres'),
+
+
+
+  'country_currency_symbol' => [
+        14 => ['name' => 'Australia', 'currency' => 'AUD', 'symbol' => '$'],
+        158 => ['name' => 'New Zealand', 'currency' => 'NZD', 'symbol' => '$'],
+        39 => ['name' => 'Canada', 'currency' => 'CAD', 'symbol' => '$'],
+        101 => ['name' => 'India', 'currency' => 'INR', 'symbol' => '₹'],
+        102 => ['name' => 'Indonesia', 'currency' => 'IDR', 'symbol' => '$'],
+        231 => ['name' => 'UAE', 'currency' => 'AED', 'symbol' => 'د.إ'],
+        232 => ['name' => 'United Kingdom', 'currency' => 'GBP', 'symbol' => '₤'],
+    ],
 ];
 

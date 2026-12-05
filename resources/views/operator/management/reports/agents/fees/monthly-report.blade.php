@@ -103,8 +103,7 @@
                             {{ csrf_field() }}
                             <input type="hidden" name="fee_print_id" id="fee_print_id" value="">
                             <button type="submit" class="btn-success-modal">🖨️ Print Report</button>
-                            <button type="button" class="btn-success-modal" data-dismiss="modal"
-                                aria-label="Close">Close</button>
+                            <button type="button" class="btn-success-modal close-model" data-dismiss="modal" aria-label="Close">Close</button>
                         </form>
                         {{--  <button type="button" class="btn-success-modal" data-dismiss="modal">Query</button>
                         <button type="button" class="btn-success-modal" data-dismiss="modal">Approve</button> --}}
@@ -174,7 +173,7 @@
                                 {{ csrf_field() }}
                                 <input type="hidden" name="monthly_report_id" id="monthly_report_id" value="">
                                 <button type="submit" class="btn-success-modal">Print</button>
-                                <button type="button" class="btn-success-modal" data-dismiss="modal">
+                                <button type="button" class="btn-success-modal  close-model" data-dismiss="modal">
                                     Close
                                 </button>
                             </form>
@@ -184,6 +183,8 @@
             </div>
         </div>
 @include('modal.monthly_report_query', ['console'=>'operator', 'reportFor' => 'agent', 'dataTableId' => "commissionStatementTable"])
+
+@include('modal.monthly_report.monthly_tax_invoice', ['console'=>'operator', 'reportFor' => 'agent'])
         {{-- end --}}
     @endsection
     @push('script')

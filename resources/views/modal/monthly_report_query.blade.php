@@ -210,7 +210,7 @@
                 $('#original_status').val(origin_status);
                 
                 $("#showHideQueryForm").show();
-                 if(origin_status == 'paid') {
+                 if(origin_status == 'paid' || origin_status == 'approved') {
                     $("#queryForm").hide();
                     $("#queryTitle").text("View Query");
                  }
