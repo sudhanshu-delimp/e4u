@@ -3768,8 +3768,11 @@ button.btn:focus {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 100%;
     margin-right: 0px !important;
+    border-radius: 100% !important;
+}
+.ec_listing_thumb.active{
+    background-color: var(--primary-color);
 }
 .viewThumbnailEnlarge{
     width: 100%;
@@ -6809,6 +6812,7 @@ div.myacording-design .card .card-body p {
 
 .request-active {
     color: #027f00 !important;
+    font-weight: 600;
 }
 
 form.v-form-design .form-group {
@@ -8964,8 +8968,10 @@ table#myTable\ price-sec {
     height: 8px;
     border-right: 2px solid #173a61;
     border-bottom: 2px solid #173a61;
+} 
+.national .select2-container .select2-selection--single .select2-selection__rendered {
+    overflow: visible;
 }
-
 .stage span {
     width: 30% !important;
 }

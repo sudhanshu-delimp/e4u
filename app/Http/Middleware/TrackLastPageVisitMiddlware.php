@@ -139,9 +139,12 @@ class TrackLastPageVisitMiddlware
                  
             } elseif(auth()->user()->type == 9) {
                 
-               if (auth()->check() && !request()->is('operator-dashboard*')) {
-                   return redirect()->route('operator.index');
-            }
+                // if (auth()->check() && !request()->is('operator-dashboard*')) {
+                //    return redirect()->route('operator.index');
+                // }
+                if (auth()->check() && !request()->is('operator-dashboard*') && !request()->is('chat/*')) {
+                    return redirect()->route('operator.index');
+                }
                 $idle_preference_time = (auth()->user()->operator_staff_setting && auth()->user()->operator_staff_setting->idle_preference_time) ? auth()->user()->operator_staff_setting->idle_preference_time : '60';
                 if($defaultIdleTime > 0) {
                     $idle_preference_time = $defaultIdleTime;

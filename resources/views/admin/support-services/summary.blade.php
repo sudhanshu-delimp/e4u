@@ -398,64 +398,7 @@
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td>2026061900113</td>
-
-                            <td>
-                                <div class="profile_list">
-                                    <span class="text-ellipsis"
-                                        style="max-width: 135px;">
-                                        Complete Media Verification
-                                    </span>
-
-                                    <a class="badge badge-warning"
-                                        href="javascript:void(0)"
-                                        data-toggle="modal"
-                                        data-target="#view-listing"
-                                        id="selectedServices">
-                                        6 more
-                                    </a>
-                                </div>
-                            </td>
-
-                            <td>19 Jun 2026, 06:00 PM</td>
-                            <td>$44.41</td>
-                            <td>XXXX-XXXX-XXXX-0000</td>
-                            <td>E60511</td>
-
-                            <td class="text-center">
-                                <div class="dropdown no-arrow">
-                                    <a class="dropdown-toggle"
-                                        href="#"
-                                        role="button"
-                                        data-toggle="dropdown"
-                                        aria-haspopup="true"
-                                        aria-expanded="false">
-                                        <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
-                                    </a>
-
-                                    <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in">
-
-                                        <a class="dropdown-item d-flex align-items-center"
-                                            href="javascript:void(0)"
-                                            data-toggle="modal"
-                                            data-target="#view-listing">
-                                            <i class="fa fa-eye mr-2"></i>
-                                            View Summary
-                                        </a>
-                                        <div class="dropdown-divider"></div>
-                                        <a class="dropdown-item d-flex align-items-center"
-                                            href="javascript:void(0)"
-                                            data-toggle="modal"
-                                            data-target="#view-invoice">
-                                            <i class="fa fa-file-invoice mr-2"></i>
-                                            View Invoice
-                                        </a>
-
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
+                        
                     </tbody>
                 </table>
             </div>
@@ -464,8 +407,9 @@
 </div>
 
 <!-- Existing Transaction Summary modal: preserve existing functionality -->
-@include('admin.support-services.modal.transaction-summary')
-@include('admin.support-services.modal.tax-invoice')
+@include('modal.payment.transaction-summary')
+@include('modal.payment.tax-invoice')
+@include('modal.payment.support-service-items')
 
 
 
@@ -473,19 +417,21 @@
 
 @push('script')
 <script>
-    // Existing DataTable configuration preserved.
     var table = $("#transactionSummaryTable").DataTable({
         language: {
             search: "Search: _INPUT_",
-            searchPlaceholder: "Search by Ref, Service Type, Card"
+            searchPlaceholder: "Search by Ref, Card"
         },
         info: true,
         paging: true,
         lengthChange: true,
         searching: true,
         bStateSave: true,
-
-        columns: [{
+        ajax: {
+            url: "{{ route('administration.support-services.summary_data') }}",
+            type: "GET",
+        },
+         columns: [{
                 data: 'ref_no',
                 name: 'ref_no',
                 searchable: true,
@@ -507,8 +453,8 @@
                 defaultContent: 'NA'
             },
             {
-                data: 'amount',
-                name: 'amount',
+                data: 'total_payable_amount',
+                name: 'total_payable_amount',
                 searchable: true,
                 orderable: true,
                 defaultContent: 'NA'

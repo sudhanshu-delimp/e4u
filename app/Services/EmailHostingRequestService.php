@@ -345,8 +345,8 @@ class EmailHostingRequestService
       $paymentHistory = PaymentHistory::create([
         'user_id'        => $metadata['user_id'],
         'completed_by'   => $metadata['completed_by'] ?? null,
-        'created_at'   => $metadata['user_id'] ?? null,
-        'updated_at'   => $metadata['user_id'] ?? null,
+        'created_by'   => $metadata['user_id'] ?? null,
+        'updated_by'   => $metadata['user_id'] ?? null,
         'ref_no'         => $metadata['ref_no'] ?? null,
         'amount'         => (float) ($metadata['amount'] ?? 0),
         'gst_amount'     => (float) ($metadata['gst_amount'] ?? 0),
@@ -383,16 +383,23 @@ class EmailHostingRequestService
         'ref'         => $request->ref_number,
         'member_id'   => $user->member_id,
         'member_name' => $user->name,
+        'payment' => $paymentHistory,
         'console'     => $metadata['console'] ?? 'EC',
       ];
 
-      $invoicePdf = Pdf::loadView('emails.escort.email-hosting-invoice', [
-        'metadata'    => $metadata,
-        'chargeData'  => $chargeData,
-        'paymentHistory'  => $paymentHistory,
-        'user' => $user,
-        'paymentDate' => now()->format('d-m-Y'),
-      ])->output();
+      // $invoicePdf = Pdf::loadView('emails.escort.email-hosting-invoice', [
+      //   'metadata'    => $metadata,
+      //   'chargeData'  => $chargeData,
+      //   'paymentHistory'  => $paymentHistory,
+      //   'user' => $user,
+      //   'paymentDate' => now()->format('d-m-Y'),
+      // ])->output();
+
+    $invoicePdf = PDF::loadView(
+        'partials.common.tax-invoice',[
+            'payment' => $paymentHistory,
+            'print' => true]
+    )->output();
 
 
       $this->sendEmailHostingMail($request, $mailData, $invoicePdf);

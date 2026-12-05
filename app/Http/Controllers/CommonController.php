@@ -4,9 +4,12 @@ namespace App\Http\Controllers;
 
 use Carbon\Carbon;
 use App\Models\User;
+use App\Models\Escort;
+use App\Models\MassageProfile;
 use App\Models\SuspendProfile;
 use App\Models\MassageSuspendProfile;
 use App\Models\PaymentHistory;
+use App\Models\SupportService;
 use Illuminate\Http\Request;
 use DataTables;
 use PDF;
@@ -138,6 +141,7 @@ class CommonController extends Controller
             $id = decrypt($request->id);
             $payment = PaymentHistory::findOrFail($id);
             $template = $request->action === 'transaction-summary' ? 'modal.payment.transaction-summary' : 'modal.payment.tax-invoice';
+           
             $html = view($template, compact('payment'))->render();
             return response()->json([
                 'status' => true,
@@ -181,5 +185,108 @@ class CommonController extends Controller
         $template = $request->action === 'transaction-summary' ? 'modal.payment.transaction-summary' : 'modal.payment.tax-invoice';
         $pdf = PDF::loadView($template, compact('payment', 'print'));
         return $pdf->stream($payment->user->member_id . '_'.str_replace(' ','_',ucwords(str_replace('-',' ',$request->action))).'_' . $payment->ref_no . '.pdf');
+    }
+
+    
+    public function getProfileGallery(Request $request, $advertiser_type, $advertiser_id)
+    {
+        try {
+            if (!$this->account) {
+                throw new \InvalidArgumentException('User is not authenticated');
+            }
+
+            if (in_array($this->account->type, ['0'])) {
+                throw new \InvalidArgumentException('Invalid user type');
+            }
+
+            switch ($advertiser_type) {
+                case 'escort':
+                    $advertiser = Escort::findOrFail($advertiser_id);
+                break;
+
+                case 'massage':
+                    $advertiser = MassageProfile::findOrFail($advertiser_id);
+                break;
+
+                default:
+                    throw new \InvalidArgumentException('Invalid advertiser type');
+            }
+            
+            $html = view('modal.listed-profile-gallery', compact('advertiser'))->render();
+            return response()->json([
+                'status' => true,
+                'html'   => $html,
+                'message' => 'Gallery fetched successfully'
+            ]);
+        }  catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Listing not found'
+            ], 404);
+        } catch (\InvalidArgumentException $e) {
+
+        return response()->json([
+            'status' => false,
+            'message' => $e->getMessage()
+        ], 400);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'status'  => false,
+                'message' => 'Something went wrong',
+                'error'   => $e->getMessage(),
+                'line'    => $e->getLine(),
+                'file'    => $e->getFile(),
+            ], 500);
+        }
+    }
+
+    public function supportServiceDetail(SupportService $item)
+    {
+        try {
+
+            if (!$this->account) {
+                throw new \InvalidArgumentException('User is not authenticated');
+            }
+
+            if (in_array($this->account->type, ['0'])) {
+                throw new \InvalidArgumentException('Invalid user type');
+            }
+           
+            $html = view('modal.payment.support-service-items', compact('item'))->render();
+            return response()->json([
+                'status' => true,
+                'html'   => $html,
+                'message' => 'Detail fetched successfully'
+            ]);
+        } catch (\Illuminate\Contracts\Encryption\DecryptException $e) {
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Invalid listing id'
+            ], 400);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Listing not found'
+            ], 404);
+        } catch (\InvalidArgumentException $e) {
+
+        return response()->json([
+            'status' => false,
+            'message' => $e->getMessage()
+        ], 400);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'status'  => false,
+                'message' => 'Something went wrong',
+                'error'   => $e->getMessage(),
+                'line'    => $e->getLine(),
+                'file'    => $e->getFile(),
+            ], 500);
+        }
     }
 }

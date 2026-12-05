@@ -123,7 +123,8 @@ $(document).on('click', '.switch-user-btn', async function (e) {
                     $('.deleteimg').css({'display':'none'});
                 }, 200);
 
-                $('#content *').css({'pointer-events': 'none','user-select': 'none'});
+                // $('#content *').css({'pointer-events': 'none','user-select': 'none'});
+                $('.upload-photo-sec *').css({'pointer-events': 'none','user-select': 'none'});
                 $('#js_profile_media_gallery, #js_profile_media_gallery *').css({'pointer-events': 'auto','user-select': 'auto'});
                 $('#defaultImage').css({'pointer-events': 'auto','user-select': 'auto'});
                 $('#masseur_frm_media').css({'pointer-events': 'auto','user-select': 'auto'});

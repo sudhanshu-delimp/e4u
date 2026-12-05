@@ -36,10 +36,10 @@ class EmailHostingRequestMail extends Mailable
       ->view('emails.escort.email_hosting_request_escort')
       ->with(['data' => $this->data])->attachData(
         $this->invoicePdf,
-        'Email-Hosting-Invoice-' . ($this->mailData['ref'] ?? 'invoice') . '.pdf',
+        'payment-' . str_replace(' ', '_', $this->data['payment']->service) . '_' . $this->data['payment']->ref_no . '.pdf',
         [
           'mime' => 'application/pdf',
         ]
-      );; // <-- Pass to view
+      );
   }
 }

@@ -794,290 +794,286 @@
 </style>
 @stop 
 @section('content')
-<div id="content-wrapper" class="d-flex flex-column">
-    <div id="content">
-        <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-            <div class="row">
-                <div class="custom-heading-wrapper col-md-12">
-                    <h1 class="h1">SEO Settings</h1>
-                    <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" style="font-size:16px"><b>Help?</b> </span>
-                </div>
-                <div class="col-md-12">
-                    <div class="card collapse" id="notes">
-                        <div class="card-body">
-                            <h3 class="NotesHeader"><b>Notes:</b> </h3>
-                            <ol>
-                                <li>Optimize your page for search engines and social sharing.</li>
-                            </ol>
-                        </div>
-                    </div>
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+    <div class="row">
+        <div class="custom-heading-wrapper col-md-12">
+            <h1 class="h1">SEO Settings</h1>
+            <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" style="font-size:16px"><b>Help?</b> </span>
+        </div>
+        <div class="col-md-12">
+            <div class="card collapse" id="notes">
+                <div class="card-body">
+                    <h3 class="NotesHeader"><b>Notes:</b> </h3>
+                    <ol>
+                        <li>Optimize your page for search engines and social sharing.</li>
+                    </ol>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-lg-12">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
 
-                    <div class="seo-wrapper">
+            <div class="seo-wrapper">
 
-                        <form id="seoForm" method="POST" action="{{ route('admin.seo.save') }}" enctype="multipart/form-data">
-                            @csrf
-                            <input type="hidden" name="route_name" id="seoRouteName" value="">
-                            <input type="hidden" name="url" id="seoUrl" value="{{ request('url') }}">
+                <form id="seoForm" method="POST" action="{{ route('admin.seo.save') }}" enctype="multipart/form-data">
+                    @csrf
+                    <input type="hidden" name="route_name" id="seoRouteName" value="">
+                    <input type="hidden" name="url" id="seoUrl" value="{{ request('url') }}">
 
-                         <!--  HEADER  -->
-                            <div class="page-header">
+                    <!--  HEADER  -->
+                    <div class="page-header">
 
-                                <div class="header-actions">
+                        <div class="header-actions">
 
-                            
-                                    <button type="submit" class="save-btn" id="saveSeoBtn">
-                                        <svg width="15px" height="15px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    
+                            <button type="submit" class="save-btn" id="saveSeoBtn">
+                                <svg width="15px" height="15px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round">
+                                    </g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <path fill="#ffffff" fill-rule="evenodd" d="M1 3.25A2.25 2.25 0 013.25 1h6.879a2.25 2.25 0 011.59.659l2.622 2.621c.422.422.659.995.659 1.591v6.879A2.25 2.25 0 0112.75 15h-9.5A2.25 2.25 0 011 12.75v-9.5zm2.25-.75a.75.75 0 00-.75.75v9.5c0 .414.336.75.75.75h.8V9.25a1.2 1.2 0 011.2-1.2h5.5a1.2 1.2 0 011.2 1.2v4.25h.8a.75.75 0 00.75-.75V5.871a.75.75 0 00-.22-.53L10.66 2.72a.75.75 0 00-.53-.22H5.45v2.05h3.8a.7.7 0 010 1.4h-4a1.2 1.2 0 01-1.2-1.2V2.5h-.8zm7.3 11h-5.1V9.45h5.1v4.05z"
+                                        clip-rule="evenodd"></path>
+                                    </g>
+                                </svg>
+                                Save
+                            </button>
+                        </div>
+                    </div>
+
+                    <!--  MAIN LAYOUT  -->
+                    <div class="seo-layout">
+                        <!-- SEARCH -->
+                        <aside class="search-panel">
+                            <!-- Page List -->
+                            <div class="page-list" id="pageList">
+                                @php $seoGroupedRoutes = getSeoGroupedRoutes(); @endphp
+                                @if($seoGroupedRoutes)
+                                    @foreach ($seoGroupedRoutes as $groupName => $groupRoutes)
+                                        @if (!empty($groupRoutes))
+                                            <div class="page-group">
+                                                <button type="button" class="page-group-toggle" data-group-name="{{ $groupName }}">
+                                                    <span>{{ $groupName }}</span>
+                                                    <span class="caret">
+                                                        <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M9 6L15 12L9 18" stroke="#0c223d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                                                    </span>
+                                                </button>
+                                                <div class="page-sub-group is-collapsed">
+                                                    @if (array_values($groupRoutes) === $groupRoutes)
+                                                        @foreach ($groupRoutes as $item)
+                                                            <button type="button" class="page-item page-sub-item" data-route-name="{{ $item['route_name'] }}" data-url-name="{{ $item['uri'] }}">
+                                                                <span class="page-name">{{ $item['seo_label'] }}</span>
+                                                            </button>
+                                                        @endforeach
+                                                    @else
+                                                        @foreach ($groupRoutes as $subGroupName => $subGroupRoutes)
+                                                            <div class="page-group page-sub-group-nested">
+                                                                <button type="button" class="page-group-toggle page-sub-group-toggle" data-group-name="{{ $groupName }}-{{ $subGroupName }}">
+                                                                    <span>{{ $subGroupName }}</span>
+                                                                    <span class="caret">
+                                                                        <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M9 6L15 12L9 18" stroke="#0c223d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                                                                    </span>
+                                                                </button>
+                                                                <div class="page-sub-group is-collapsed">
+                                                                    @foreach ($subGroupRoutes as $item)
+                                                                        <button type="button" class="page-item page-sub-item" data-route-name="{{ $item['route_name'] }}" data-url-name="{{ $item['uri'] }}">
+                                                                            <span class="page-name">{{ $item['seo_label'] }}</span>
+                                                                        </button>
+                                                                    @endforeach
+                                                                </div>
+                                                            </div>
+                                                        @endforeach
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                @endif
+                            </div>
+                        </aside>
+                        <!--  CONTENT  -->
+                        <main class="content-panel">
+                            <!--  META TAGS  -->
+                            <section class="seo-card">
+                                <div class="section-heading">
+                                    <div class="section-icon">
+                                        <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round">
-                                            </g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
                                             <g id="SVGRepo_iconCarrier">
-                                                <path fill="#ffffff" fill-rule="evenodd" d="M1 3.25A2.25 2.25 0 013.25 1h6.879a2.25 2.25 0 011.59.659l2.622 2.621c.422.422.659.995.659 1.591v6.879A2.25 2.25 0 0112.75 15h-9.5A2.25 2.25 0 011 12.75v-9.5zm2.25-.75a.75.75 0 00-.75.75v9.5c0 .414.336.75.75.75h.8V9.25a1.2 1.2 0 011.2-1.2h5.5a1.2 1.2 0 011.2 1.2v4.25h.8a.75.75 0 00.75-.75V5.871a.75.75 0 00-.22-.53L10.66 2.72a.75.75 0 00-.53-.22H5.45v2.05h3.8a.7.7 0 010 1.4h-4a1.2 1.2 0 01-1.2-1.2V2.5h-.8zm7.3 11h-5.1V9.45h5.1v4.05z"
-                                                clip-rule="evenodd"></path>
+                                                <path d="M12.32 19.98C11.74 19.98 11.16 19.76 10.72 19.32L4.24 12.85C4.1 12.71 4.02 12.52 4.02 12.32V4.77002C4.02 4.36002 4.36 4.02002 4.77 4.02002H12.31C12.51 4.02002 12.7 4.10002 12.84 4.24002L19.32 10.72C20.19 11.6 20.19 13.03 19.32 13.91L13.91 19.32C13.47 19.76 12.89 19.98 12.31 19.98H12.32ZM5.52 12.01L11.78 18.26C12.08 18.55 12.56 18.55 12.85 18.26L18.26 12.85C18.55 12.56 18.55 12.08 18.26 11.78L12 5.52002H5.52V12V12.01ZM8.5 9.75002C7.81 9.75002 7.25 9.19002 7.25 8.50002C7.25 7.81002 7.81 7.25002 8.5 7.25002C9.19 7.25002 9.75 7.81002 9.75 8.50002C9.75 9.19002 9.19 9.75002 8.5 9.75002Z"
+                                                fill="#ff3c5f"></path>
                                             </g>
                                         </svg>
-                                        Save
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!--  MAIN LAYOUT  -->
-                            <div class="seo-layout">
-                                <!-- SEARCH -->
-                                <aside class="search-panel">
-                                    <!-- Page List -->
-                                    <div class="page-list" id="pageList">
-                                        @php $seoGroupedRoutes = getSeoGroupedRoutes(); @endphp
-                                        @if($seoGroupedRoutes)
-                                            @foreach ($seoGroupedRoutes as $groupName => $groupRoutes)
-                                                @if (!empty($groupRoutes))
-                                                    <div class="page-group">
-                                                        <button type="button" class="page-group-toggle" data-group-name="{{ $groupName }}">
-                                                            <span>{{ $groupName }}</span>
-                                                            <span class="caret">
-                                                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M9 6L15 12L9 18" stroke="#0c223d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
-                                                            </span>
-                                                        </button>
-                                                        <div class="page-sub-group is-collapsed">
-                                                            @if (array_values($groupRoutes) === $groupRoutes)
-                                                                @foreach ($groupRoutes as $item)
-                                                                    <button type="button" class="page-item page-sub-item" data-route-name="{{ $item['route_name'] }}" data-url-name="{{ $item['uri'] }}">
-                                                                        <span class="page-name">{{ $item['seo_label'] }}</span>
-                                                                    </button>
-                                                                @endforeach
-                                                            @else
-                                                                @foreach ($groupRoutes as $subGroupName => $subGroupRoutes)
-                                                                    <div class="page-group page-sub-group-nested">
-                                                                        <button type="button" class="page-group-toggle page-sub-group-toggle" data-group-name="{{ $groupName }}-{{ $subGroupName }}">
-                                                                            <span>{{ $subGroupName }}</span>
-                                                                            <span class="caret">
-                                                                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M9 6L15 12L9 18" stroke="#0c223d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
-                                                                            </span>
-                                                                        </button>
-                                                                        <div class="page-sub-group is-collapsed">
-                                                                            @foreach ($subGroupRoutes as $item)
-                                                                                <button type="button" class="page-item page-sub-item" data-route-name="{{ $item['route_name'] }}" data-url-name="{{ $item['uri'] }}">
-                                                                                    <span class="page-name">{{ $item['seo_label'] }}</span>
-                                                                                </button>
-                                                                            @endforeach
-                                                                        </div>
-                                                                    </div>
-                                                                @endforeach
-                                                            @endif
-                                                        </div>
-                                                    </div>
-                                                @endif
-                                            @endforeach
-                                        @endif
                                     </div>
-                                </aside>
-                                <!--  CONTENT  -->
-                                <main class="content-panel">
-                                    <!--  META TAGS  -->
-                                    <section class="seo-card">
-                                        <div class="section-heading">
-                                            <div class="section-icon">
-                                                <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                                                    <g id="SVGRepo_iconCarrier">
-                                                        <path d="M12.32 19.98C11.74 19.98 11.16 19.76 10.72 19.32L4.24 12.85C4.1 12.71 4.02 12.52 4.02 12.32V4.77002C4.02 4.36002 4.36 4.02002 4.77 4.02002H12.31C12.51 4.02002 12.7 4.10002 12.84 4.24002L19.32 10.72C20.19 11.6 20.19 13.03 19.32 13.91L13.91 19.32C13.47 19.76 12.89 19.98 12.31 19.98H12.32ZM5.52 12.01L11.78 18.26C12.08 18.55 12.56 18.55 12.85 18.26L18.26 12.85C18.55 12.56 18.55 12.08 18.26 11.78L12 5.52002H5.52V12V12.01ZM8.5 9.75002C7.81 9.75002 7.25 9.19002 7.25 8.50002C7.25 7.81002 7.81 7.25002 8.5 7.25002C9.19 7.25002 9.75 7.81002 9.75 8.50002C9.75 9.19002 9.19 9.75002 8.5 9.75002Z"
-                                                        fill="#ff3c5f"></path>
-                                                    </g>
-                                                </svg>
-                                            </div>
-                                            <h2>Meta Tags</h2>
-                                        </div>
-                                        <!-- Meta Title -->
-                                        <div class="form-group">
-                                            <label for="metaTitle">
-                                                Meta Title
-                                            </label>
-                                            <div class="input-counter">
-                                                <input type="text" id="metaTitle" name="meta_title" maxlength="60" value=" ">
-                                                <span id="titleCount" class="counter good">
-                                                        44 / 60
-                                                    </span>
-                                            </div>
-                                        </div>
+                                    <h2>Meta Tags</h2>
+                                </div>
+                                <!-- Meta Title -->
+                                <div class="form-group">
+                                    <label for="metaTitle">
+                                        Meta Title
+                                    </label>
+                                    <div class="input-counter">
+                                        <input type="text" id="metaTitle" name="meta_title" maxlength="60" value=" ">
+                                        <span id="titleCount" class="counter good">
+                                                44 / 60
+                                            </span>
+                                    </div>
+                                </div>
 
 
-                                        <!-- Meta Description -->
-                                        <div class="form-group">
-                                            <label for="metaDescription">
-                                                Meta Description
-                                            </label>
-                                            <div class="textarea-counter">
-                                                <textarea id="metaDescription" name="meta_description" maxlength="160" rows="3">Shop handcrafted leather bags made in small batches. Free shipping over $50 and a 30-day return policy.</textarea>
-                                                <span id="descriptionCount" class="counter good">
-                                                        108 / 160
-                                                    </span>
-                                            </div>
-                                        </div>
+                                <!-- Meta Description -->
+                                <div class="form-group">
+                                    <label for="metaDescription">
+                                        Meta Description
+                                    </label>
+                                    <div class="textarea-counter">
+                                        <textarea id="metaDescription" name="meta_description" maxlength="160" rows="3">Shop handcrafted leather bags made in small batches. Free shipping over $50 and a 30-day return policy.</textarea>
+                                        <span id="descriptionCount" class="counter good">
+                                                108 / 160
+                                            </span>
+                                    </div>
+                                </div>
 
 
-                                        <!-- Google Preview -->
-                                        <div class="google-preview">
-                                            <div class="preview-label">
-                                                Google Preview
-                                            </div>
-                                            <div class="preview-url">
-                                                {{url('')}} &gt; ...
-                                            </div>
-                                            <div class="preview-title" id="googleTitle">
-                                                Buy handmade leather bags online | Acme Co.
-                                            </div>
-                                            <div class="preview-description" id="googleDescription">
-                                                Shop handcrafted leather bags made in small batches. Free shipping over $50 and a 30-day return policy.
-                                            </div>
-                                        </div>
-                                    </section>
-                                    <!--  OPEN GRAPH  -->
-                                    <section class="seo-card">
-                                        <div class="section-heading">
-                                            <div class="section-icon">
-                                                <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                                                    <g id="SVGRepo_iconCarrier">
-                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M23 5.5C23 7.98528 20.9853 10 18.5 10C17.0993 10 15.8481 9.36007 15.0228 8.35663L9.87308 10.9315C9.95603 11.2731 10 11.63 10 11.9971C10 12.3661 9.9556 12.7247 9.87184 13.0678L15.0228 15.6433C15.8482 14.6399 17.0993 14 18.5 14C20.9853 14 23 16.0147 23 18.5C23 20.9853 20.9853 23 18.5 23C16.0147 23 14 20.9853 14 18.5C14 18.1319 14.0442 17.7742 14.1276 17.4318L8.97554 14.8558C8.1502 15.8581 6.89973 16.4971 5.5 16.4971C3.01472 16.4971 1 14.4824 1 11.9971C1 9.51185 3.01472 7.49713 5.5 7.49713C6.90161 7.49713 8.15356 8.13793 8.97886 9.14254L14.1275 6.5682C14.0442 6.2258 14 5.86806 14 5.5C14 3.01472 16.0147 1 18.5 1C20.9853 1 23 3.01472 23 5.5ZM16.0029 5.5C16.0029 6.87913 17.1209 7.99713 18.5 7.99713C19.8791 7.99713 20.9971 6.87913 20.9971 5.5C20.9971 4.12087 19.8791 3.00287 18.5 3.00287C17.1209 3.00287 16.0029 4.12087 16.0029 5.5ZM16.0029 18.5C16.0029 19.8791 17.1209 20.9971 18.5 20.9971C19.8791 20.9971 20.9971 19.8791 20.9971 18.5C20.9971 17.1209 19.8791 16.0029 18.5 16.0029C17.1209 16.0029 16.0029 17.1209 16.0029 18.5ZM5.5 14.4943C4.12087 14.4943 3.00287 13.3763 3.00287 11.9971C3.00287 10.618 4.12087 9.5 5.5 9.5C6.87913 9.5 7.99713 10.618 7.99713 11.9971C7.99713 13.3763 6.87913 14.4943 5.5 14.4943Z"
-                                                        fill="#ff3c5f"></path>
-                                                    </g>
-                                                </svg>
-                                            </div>
-                                            <h2>Open Graph / Social</h2>
-                                        </div>
-                                        <div class="og-layout">
-                                            <!-- Upload -->
-                                            <div class="image-upload">
-                                                <input type="file" id="ogImage" name="og_image" accept="image/*" hidden>
-                                                <label for="ogImage">
-                                                    <i class="fa-regular fa-image"></i>
-                                                    <span>Upload Image</span>
-                                                </label>
-                                            </div>
-                                            <!-- OG Fields -->
-                                            <div class="og-fields">
-                                                <div class="form-group">
-                                                    <label for="ogTitle">
-                                                        OG Title
-                                                    </label>
-                                                    <input type="text" id="ogTitle" name="og_title" value="">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </section>
-                                    <!--  SCHEMA  -->
-                                    <section class="seo-card">
-                                        <div class="schema-heading">
-                                            <div class="section-heading">
-                                                <div class="section-icon">
-                                                    <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                                                        <g id="SVGRepo_iconCarrier">
-                                                            <path d="M7 8L3 11.6923L7 16M17 8L21 11.6923L17 16M14 4L10 20" stroke="#ff3c5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                        </g>
-                                                    </svg>
-                                                </div>
-                                                <h2>Schema Markup</h2>
-                                            </div>
-                                        </div>
-                                        <textarea class="schema-code" id="schemaScript" name="schema_script" rows="8"></textarea>
-                                        <p class="schema-help">
-                                            Fields above generate this automatically. No JSON editing needed.
-                                        </p>
-                                    </section>
-                                </main>
-                                <!--  RIGHT SIDEBAR  -->
-                                <aside class="right-panel">
-                                    <!-- Sitemap -->
-                                    <section class="side-card">
-                                        <div class="side-heading">
-                                            <div class="section-icon">
-                                                <svg width="24px" height="24px" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="#000000">
-                                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                                                    <g id="SVGRepo_iconCarrier">
-                                                        <path fill="var(--ci-primary-color, #ff3c5f)" d="M472,328H448V264a24.027,24.027,0,0,0-24-24H272V176h32a24.028,24.028,0,0,0,24-24V80a24.028,24.028,0,0,0-24-24H208a24.028,24.028,0,0,0-24,24v72a24.028,24.028,0,0,0,24,24h32v64H88a24.027,24.027,0,0,0-24,24v64H40a24.028,24.028,0,0,0-24,24v72a24.028,24.028,0,0,0,24,24h80a24.028,24.028,0,0,0,24-24V352a24.028,24.028,0,0,0-24-24H96V272H240v56H216a24.028,24.028,0,0,0-24,24v72a24.028,24.028,0,0,0,24,24h80a24.028,24.028,0,0,0,24-24V352a24.028,24.028,0,0,0-24-24H272V272H416v56H392a24.028,24.028,0,0,0-24,24v72a24.028,24.028,0,0,0,24,24h80a24.028,24.028,0,0,0,24-24V352A24.028,24.028,0,0,0,472,328ZM216,88h80v56H216ZM112,360v56H48V360Zm176,0v56H224V360Zm176,56H400V360h64Z"
-                                                        class="ci-primary"></path>
-                                                    </g>
-                                                </svg>
-                                            </div>
-                                            <h2>Sitemap.xml</h2>
-                                        </div>
-                                        <!-- Checkbox -->
-                                        <label class="checkbox-row">
-                                            <input type="hidden" name="sitemap_include" value="0">
-                                            <input type="checkbox" name="sitemap_include" value="1" checked>
-                                            <span class="custom-checkbox">
-                                                    <i class="fa-solid fa-check"></i>
-                                                </span>
-                                            <span>
-                                                    Include this page
-                                                </span>
+                                <!-- Google Preview -->
+                                <div class="google-preview">
+                                    <div class="preview-label">
+                                        Google Preview
+                                    </div>
+                                    <div class="preview-url">
+                                        {{url('')}} &gt; ...
+                                    </div>
+                                    <div class="preview-title" id="googleTitle">
+                                        Buy handmade leather bags online | Acme Co.
+                                    </div>
+                                    <div class="preview-description" id="googleDescription">
+                                        Shop handcrafted leather bags made in small batches. Free shipping over $50 and a 30-day return policy.
+                                    </div>
+                                </div>
+                            </section>
+                            <!--  OPEN GRAPH  -->
+                            <section class="seo-card">
+                                <div class="section-heading">
+                                    <div class="section-icon">
+                                        <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                            <g id="SVGRepo_iconCarrier">
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M23 5.5C23 7.98528 20.9853 10 18.5 10C17.0993 10 15.8481 9.36007 15.0228 8.35663L9.87308 10.9315C9.95603 11.2731 10 11.63 10 11.9971C10 12.3661 9.9556 12.7247 9.87184 13.0678L15.0228 15.6433C15.8482 14.6399 17.0993 14 18.5 14C20.9853 14 23 16.0147 23 18.5C23 20.9853 20.9853 23 18.5 23C16.0147 23 14 20.9853 14 18.5C14 18.1319 14.0442 17.7742 14.1276 17.4318L8.97554 14.8558C8.1502 15.8581 6.89973 16.4971 5.5 16.4971C3.01472 16.4971 1 14.4824 1 11.9971C1 9.51185 3.01472 7.49713 5.5 7.49713C6.90161 7.49713 8.15356 8.13793 8.97886 9.14254L14.1275 6.5682C14.0442 6.2258 14 5.86806 14 5.5C14 3.01472 16.0147 1 18.5 1C20.9853 1 23 3.01472 23 5.5ZM16.0029 5.5C16.0029 6.87913 17.1209 7.99713 18.5 7.99713C19.8791 7.99713 20.9971 6.87913 20.9971 5.5C20.9971 4.12087 19.8791 3.00287 18.5 3.00287C17.1209 3.00287 16.0029 4.12087 16.0029 5.5ZM16.0029 18.5C16.0029 19.8791 17.1209 20.9971 18.5 20.9971C19.8791 20.9971 20.9971 19.8791 20.9971 18.5C20.9971 17.1209 19.8791 16.0029 18.5 16.0029C17.1209 16.0029 16.0029 17.1209 16.0029 18.5ZM5.5 14.4943C4.12087 14.4943 3.00287 13.3763 3.00287 11.9971C3.00287 10.618 4.12087 9.5 5.5 9.5C6.87913 9.5 7.99713 10.618 7.99713 11.9971C7.99713 13.3763 6.87913 14.4943 5.5 14.4943Z"
+                                                fill="#ff3c5f"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <h2>Open Graph / Social</h2>
+                                </div>
+                                <div class="og-layout">
+                                    <!-- Upload -->
+                                    <div class="image-upload">
+                                        <input type="file" id="ogImage" name="og_image" accept="image/*" hidden>
+                                        <label for="ogImage">
+                                            <i class="fa-regular fa-image"></i>
+                                            <span>Upload Image</span>
                                         </label>
-                                    </section>
-                                    <!-- Robots.txt -->
-                                    {{-- <section class="side-card">
-                                        <div class="side-heading">
-                                            <div class="section-icon">
-                                                <i class="fa-solid fa-robot"></i>
-                                            </div>
-                                            <h2>Robots.txt</h2>
+                                    </div>
+                                    <!-- OG Fields -->
+                                    <div class="og-fields">
+                                        <div class="form-group">
+                                            <label for="ogTitle">
+                                                OG Title
+                                            </label>
+                                            <input type="text" id="ogTitle" name="og_title" value="">
                                         </div>
-                                        <textarea class="schema-code" id="robotsTxt" name="robots_txt" rows="8"></textarea>
-                                    </section> --}}
-                                
-                                    
-                                    <!-- SEO Tip -->
-                                    <section class="tip-card">
-                                        <div class="tip-icon">
-                                            <svg width="24px" height="24px" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="none">
+                                    </div>
+                                </div>
+                            </section>
+                            <!--  SCHEMA  -->
+                            <section class="seo-card">
+                                <div class="schema-heading">
+                                    <div class="section-heading">
+                                        <div class="section-icon">
+                                            <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                                                 <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
                                                 <g id="SVGRepo_iconCarrier">
-                                                    <path fill="#ff3c5f" fill-rule="evenodd" d="M10 3a7 7 0 100 14 7 7 0 000-14zm-9 7a9 9 0 1118 0 9 9 0 01-18 0zm8-4a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1zm.01 8a1 1 0 102 0V9a1 1 0 10-2 0v5z">
-                                                    </path>
+                                                    <path d="M7 8L3 11.6923L7 16M17 8L21 11.6923L17 16M14 4L10 20" stroke="#ff3c5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
                                                 </g>
                                             </svg>
                                         </div>
-                                        <p>
-                                            Make sure your meta title and description are unique and relevant to get better visibility on search engines.
-                                        </p>
-                                    </section>
-                                </aside>
-                            </div>
-                        </form>
+                                        <h2>Schema Markup</h2>
+                                    </div>
+                                </div>
+                                <textarea class="schema-code" id="schemaScript" name="schema_script" rows="8"></textarea>
+                                <p class="schema-help">
+                                    Fields above generate this automatically. No JSON editing needed.
+                                </p>
+                            </section>
+                        </main>
+                        <!--  RIGHT SIDEBAR  -->
+                        <aside class="right-panel">
+                            <!-- Sitemap -->
+                            <section class="side-card">
+                                <div class="side-heading">
+                                    <div class="section-icon">
+                                        <svg width="24px" height="24px" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="#000000">
+                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                            <g id="SVGRepo_iconCarrier">
+                                                <path fill="var(--ci-primary-color, #ff3c5f)" d="M472,328H448V264a24.027,24.027,0,0,0-24-24H272V176h32a24.028,24.028,0,0,0,24-24V80a24.028,24.028,0,0,0-24-24H208a24.028,24.028,0,0,0-24,24v72a24.028,24.028,0,0,0,24,24h32v64H88a24.027,24.027,0,0,0-24,24v64H40a24.028,24.028,0,0,0-24,24v72a24.028,24.028,0,0,0,24,24h80a24.028,24.028,0,0,0,24-24V352a24.028,24.028,0,0,0-24-24H96V272H240v56H216a24.028,24.028,0,0,0-24,24v72a24.028,24.028,0,0,0,24,24h80a24.028,24.028,0,0,0,24-24V352a24.028,24.028,0,0,0-24-24H272V272H416v56H392a24.028,24.028,0,0,0-24,24v72a24.028,24.028,0,0,0,24,24h80a24.028,24.028,0,0,0,24-24V352A24.028,24.028,0,0,0,472,328ZM216,88h80v56H216ZM112,360v56H48V360Zm176,0v56H224V360Zm176,56H400V360h64Z"
+                                                class="ci-primary"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <h2>Sitemap.xml</h2>
+                                </div>
+                                <!-- Checkbox -->
+                                <label class="checkbox-row">
+                                    <input type="hidden" name="sitemap_include" value="0">
+                                    <input type="checkbox" name="sitemap_include" value="1" checked>
+                                    <span class="custom-checkbox">
+                                            <i class="fa-solid fa-check"></i>
+                                        </span>
+                                    <span>
+                                            Include this page
+                                        </span>
+                                </label>
+                            </section>
+                            <!-- Robots.txt -->
+                            {{-- <section class="side-card">
+                                <div class="side-heading">
+                                    <div class="section-icon">
+                                        <i class="fa-solid fa-robot"></i>
+                                    </div>
+                                    <h2>Robots.txt</h2>
+                                </div>
+                                <textarea class="schema-code" id="robotsTxt" name="robots_txt" rows="8"></textarea>
+                            </section> --}}
+                        
+                            
+                            <!-- SEO Tip -->
+                            <section class="tip-card">
+                                <div class="tip-icon">
+                                    <svg width="24px" height="24px" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="none">
+                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                        <g id="SVGRepo_iconCarrier">
+                                            <path fill="#ff3c5f" fill-rule="evenodd" d="M10 3a7 7 0 100 14 7 7 0 000-14zm-9 7a9 9 0 1118 0 9 9 0 01-18 0zm8-4a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1zm.01 8a1 1 0 102 0V9a1 1 0 10-2 0v5z">
+                                            </path>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <p>
+                                    Make sure your meta title and description are unique and relevant to get better visibility on search engines.
+                                </p>
+                            </section>
+                        </aside>
                     </div>
-                </div>
+                </form>
             </div>
-
         </div>
     </div>
+
 </div>
 @endsection @push('script')
 <script>

@@ -117,8 +117,11 @@ class Purchase extends Model
     public function getDaysNumberAttribute()
     {
         $lastDescendant = $this->last_descendant;
-        return Carbon::parse($this->start_date)
-            ->diffInDays(Carbon::parse($lastDescendant->end_date)) + 1;
+
+        $days = Carbon::parse($this->start_date)
+            ->diffInDays(Carbon::parse($lastDescendant->end_date));
+
+        return $this->parent_id > 0 ? $days : $days + 1;
     }
 
     public function getDaysLeftAttribute()

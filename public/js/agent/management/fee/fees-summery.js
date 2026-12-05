@@ -108,8 +108,19 @@ $(document).on('click', '.view-advertiser-report', function (event) {
 $(document).on('change', '#display_type, #select-fy', function(){
     let fy = $('#select-fy').val();
     let displayType = $('#display_type').val();
-    window.location.href =  `${endpoint.agent_fees_summary}?fee_summery_advertiser_fy=${encodeURIComponent(fy)}&display_type=${encodeURIComponent(displayType)}`;
+    let tab = 'advertiser';
+    window.location.href =  `${endpoint.agent_fees_summary}?tab=${tab}&&fee_summery_advertiser_fy=${encodeURIComponent(fy)}&display_type=${encodeURIComponent(displayType)}`;
 });
+
+
+
+$(document).on('change', '#fy3, #fy4', function(){
+    let fy3 = $('#fy3').val();
+    let fy4 = $('#fy4').val();
+    let tab = 'yoy';
+    window.location.href =  `${endpoint.agent_fees_summary}?tab=${tab}&&fy3=${encodeURIComponent(fy3)}&fy4=${encodeURIComponent(fy4)}`;
+});
+
 
 
 });

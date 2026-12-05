@@ -7,7 +7,7 @@
 </div>
 
 <div class="d-flex justify-content-between mb-2">
-    <span>Monthly Subscription Fee:</span>
+    <span>Monthly Fee:</span>
     <span id="monthly-fee">{{ formatCurrency($monthlyFee) }}</span>
 </div>
 
@@ -19,12 +19,12 @@
 
 
 <div class="d-flex justify-content-between mb-2">
-    <span>Subscription Duration:</span>
+    <span> Duration:</span>
     <span id="subscription-duration">{{ $duration }} Months</span>
 </div>
 
 <div class="d-flex justify-content-between mb-2">
-    <span>Total Subscription Cost (Excl. GST):</span>
+    <span>Total Cost (Excl. GST):</span>
     <span id="total-subscription-cost">
         {{ formatCurrency($totalSubscriptionCost) }}
     </span>
@@ -36,7 +36,7 @@
 <hr>
 
 <div class="d-flex justify-content-between align-items-center mb-2">
-    <span>Total Subscription Cost (Incl. GST):</span>
+    <span>Total Cost (Incl. GST):</span>
     <strong>{{ formatCurrency($amountDue) }}</strong>
 </div>
 <hr>

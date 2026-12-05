@@ -374,13 +374,13 @@
         $("#print-advertiser-reviews").slideUp();
 
       $(document).on('click', '.view_member_report', function(e) {
-    e.preventDefault();
+            e.preventDefault();
 
-    var reviewId = $(this).data('id');
-    $("#printReportId").val(reviewId);
-    let routeUrl = '{{ route('admin.single-member-reviews.ajax') }}';
+            var reviewId = $(this).data('id');
+            $("#printReportId").val(reviewId);
+            let routeUrl = '{{ route('admin.single-member-reviews.ajax') }}';
 
-    viewMemberReportAjax(reviewId, routeUrl);
+            viewMemberReportAjax(reviewId, routeUrl);
 
             $("#print-advertiser-reviews")
                 .stop(true, true)

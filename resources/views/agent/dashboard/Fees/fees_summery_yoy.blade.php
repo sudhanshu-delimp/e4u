@@ -1,23 +1,21 @@
-<div class="tab-pane fade" id="two" role="tabpanel" aria-labelledby="two-tab">
+<div class="tab-pane fade {{ $current_tab == 'yoy' ? 'active show' : '' }}"  id="two" role="tabpanel" aria-labelledby="two-tab">
                                     <div class="table-responsive membership--inner common-card">
                                         <table class="table table-bordered text-center mb-0" id="tourStatisticTable">
                                             <thead>
                                                 <tr>
                                                     <td colspan="1"><b>Period:</b></td>
                                                     <td colspan="3" class="text-center bg-first">
-                                                        <select class="rounded-0 w-75" style="outline:none; color: #022c3d;">
-                                                            <option class="text-secondary">2025 / 2026</option>
-                                                            <option class="text-secondary">2026 / 2027</option>
-                                                            <option class="text-secondary">2027 / 2028</option>
-                                                            <option class="text-secondary">2028 / 2029</option>
-                                                            <option class="text-secondary">2029 / 2030</option>
-                                                            <option class="text-secondary">2030 / 2031</option>
-                                                            <option class="text-secondary">2031 / 2032</option>
-                                                            <option class="text-secondary">2032 / 2033</option>
-                                                            <option class="text-secondary">2033 / 2034</option>
-                                                            <option class="text-secondary">2034 / 2035</option>
-                                                            <option class="text-secondary">2035 / 2036</option>
-                                                        </select>
+                                                   {{-- <select class="rounded-0 w-75" style="outline:none; color: #022c3d;">
+                                                        @php
+                                                            $currentYear = date('Y');
+                                                        @endphp
+
+                                                        @for($year = $currentYear - 1; $year <= $currentYear + 9; $year++)
+                                                            <option class="text-secondary" value="{{ $year }} - {{ $year + 1 }}">
+                                                                {{ $year }} / {{ $year + 1 }}
+                                                            </option>
+                                                        @endfor
+                                                    </select> --}} 
                                                     </td>
                                                     <td class="text-center" colspan="3"><b>This
                                                                 Week<sup>(1)</sup></b></td>
@@ -25,18 +23,22 @@
                                                         <b>FY<sup>(3)</sup> </b>
                                                         <span class="ml-5">
                                                                 <select class="rounded-0 w-50"
-                                                                    style="outline:none; color: #022c3d;">
-                                                                    <option class="text-secondary">2025 / 2026</option>
-                                                                    <option class="text-secondary">2026 / 2027</option>
-                                                                    <option class="text-secondary">2027 / 2028</option>
-                                                                    <option class="text-secondary">2028 / 2029</option>
-                                                                    <option class="text-secondary">2029 / 2030</option>
-                                                                    <option class="text-secondary">2030 / 2031</option>
-                                                                    <option class="text-secondary">2031 / 2032</option>
-                                                                    <option class="text-secondary">2032 / 2033</option>
-                                                                    <option class="text-secondary">2033 / 2034</option>
-                                                                    <option class="text-secondary">2034 / 2035</option>
-                                                                    <option class="text-secondary">2035 / 2036</option>
+                                                                    style="outline:none; color: #022c3d;" name="fy3" id="fy3" >
+                                                                        @php
+                                                                            $currentYear = now()->year + 1;
+                                                                        @endphp
+
+                                                                        @for($year = $currentYear - 1; $year <= $currentYear + 9; $year++)
+
+                                                                        @php
+                                                                            $fy3_list = $year . '/' . ($year + 1);
+                                                                            $fy3_value = $year . '-' . ($year + 1);
+                                                                        @endphp
+
+                                                                            <option class="text-secondary" value="{{ $fy3_value }}" {{ $selectedFy3 == $fy3_value ? 'selected' : '' }}>
+                                                                                {{ $fy3_list }}
+                                                                            </option>
+                                                                        @endfor
                                                                 </select>
                                                             </span>
                                                     </td>
@@ -46,18 +48,24 @@
                                                         <b>
                                                                 FY <sup>(4)</sup>
                                                                 <span class="ml-5">
-                                                                    <select class="rounded-0 w-50" style="outline:none; color: #022c3d;">
-                                                                        <option class="text-secondary">2025 / 2026</option>
-                                                                        <option class="text-secondary">2026 / 2027</option>
-                                                                        <option class="text-secondary">2027 / 2028</option>
-                                                                        <option class="text-secondary">2028 / 2029</option>
-                                                                        <option class="text-secondary">2029 / 2030</option>
-                                                                        <option class="text-secondary">2030 / 2031</option>
-                                                                        <option class="text-secondary">2031 / 2032</option>
-                                                                        <option class="text-secondary">2032 / 2033</option>
-                                                                        <option class="text-secondary">2033 / 2034</option>
-                                                                        <option class="text-secondary">2034 / 2035</option>
-                                                                        <option class="text-secondary">2035 / 2036</option>
+                                                                    <select class="rounded-0 w-50" style="outline:none; color: #022c3d;" name="fy4" id="fy4">
+                                                                        @php
+                                                                            $currentYear  = now()->year;
+                                                                        @endphp
+
+                                                                        @for($year = $currentYear - 1; $year <= $currentYear + 9; $year++)
+                                                                            
+                                                                        @php
+                                                                            $fy4_list = $year . '/' . ($year + 1);
+                                                                            $fy4_value = $year . '-' . ($year + 1);
+                                                                        @endphp
+
+                                                                            <option class="text-secondary" value="{{ $fy4_value }}" {{ $selectedFy4 == $fy4_value ? 'selected' : '' }}>
+                                                                                {{ $fy4_list }}
+                                                                            </option>
+                                                                        
+                                                                        
+                                                                        @endfor
                                                                     </select>
                                                                 </span>
                                                             </b>
@@ -74,7 +82,7 @@
                                                 </tr>
                                                 <tr class="text-center">
                                                     <td class="text-right pt-5" rowspan="2"><b>Variables</b></td>
-                                                    <td class="text-center bg-first" colspan="3"><b>20/01/2026</b>
+                                                    <td class="text-center bg-first" colspan="3"><b> {{ date('d/m/Y')}}</b>
                                                     </td>
                                                     <td class="text-center" colspan="1"><b>Average</b></td>
                                                     <td colspan="2" class="bg-first text-center"><b>Cumulative</b>

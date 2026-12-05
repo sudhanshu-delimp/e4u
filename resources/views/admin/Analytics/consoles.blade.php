@@ -8,56 +8,44 @@
 </style>
 @stop
 @section('content')
-<!-- Content Wrapper -->
-<div id="content-wrapper" class="d-flex flex-column">
-   <!-- Main Content -->
-   <div id="content">
-      <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-         <div class="row">
-            <div class="custom-heading-wrapper col-md-12">
-               <h1 class="h1">Console Report</h1>
-               <span class="helpNoteLink font-weight-bold" data-toggle="collapse" data-target="#notes" aria-expanded="true">Help?</span>
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+    <div class="row">
+    <div class="custom-heading-wrapper col-md-12">
+        <h1 class="h1">Console Report</h1>
+        <span class="helpNoteLink font-weight-bold" data-toggle="collapse" data-target="#notes" aria-expanded="true">Help?</span>
+    </div>
+    <div class="col-md-12">
+        <div class="card collapse" id="notes">
+            <div class="card-body">
+            <h3 class="NotesHeader"><b>Notes:</b></h3>
+                <ol></ol>
             </div>
-            <div class="col-md-12">
-                <div class="card collapse" id="notes">
-                  <div class="card-body">
-                    <h3 class="NotesHeader"><b>Notes:</b></h3>
-                     <ol></ol>
-                  </div>
-                </div>
-            </div>
-         </div>
-        {{-- end --}}
-         <div class="row">
-            <div class="col-md-12">
-               <div  class="table-responsive common-card">
-                  <table class="table w-100" id="consoleDatatable">
-                     <thead class="table-bg">
-                        <tr>
-                           <th scope="col">Member ID</th>
-                           <th scope="col">Name</th>
-                           <th scope="col">Type</th>
-                           <th scope="col">Location</th>
-                           <th scope="col">Action</th>
-                        </tr>
-                     </thead>
-                     <tbody>
+        </div>
+    </div>
+    </div>
+    {{-- end --}}
+    <div class="row">
+    <div class="col-md-12">
+        <div  class="table-responsive common-card">
+            <table class="table w-100" id="consoleDatatable">
+                <thead class="table-bg">
+                <tr>
+                    <th scope="col">Member ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Action</th>
+                </tr>
+                </thead>
+                <tbody>
 
-                     </tbody>
-                  </table>
-                 
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-   <!-- End of Main Content -->
+                </tbody>
+            </table>
+            
+        </div>
+    </div>
+    </div>
 </div>
-<!-- End of Page Wrapper -->
-<!-- Scroll to Top Button-->
-<a class="scroll-to-top rounded" href="#page-top">
-<i class="fas fa-angle-up"></i>
-</a>
 @endsection
 @push('script')
 <script type="text/javascript" charset="utf8" src="{{ asset('assets/plugins/datatables/jquery.dataTables.min.js') }}"></script>

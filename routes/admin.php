@@ -829,6 +829,7 @@ Route::prefix('administration')
       Route::get('/financial-report', [SupportServicController::class, 'financialReport'])->name('financial_report');
       Route::get('/process-payment', [SupportServicController::class, 'processPayment'])->name('process_payment');
       Route::get('/summary', [SupportServicController::class, 'summary'])->name('summary');
+      Route::get('/summary/data', [SupportServicController::class, 'summaryData'])->name('summary_data');
     });
   });
 
@@ -840,11 +841,6 @@ Route::get('support-services/financial-report', function () {
 Route::get('support-services/process-payment', function () {
   return view('admin.support-services.process-payment');
 })->name('admin.process-payment');
-
-Route::get('support-services/summary', function () {
-  return view('admin.support-services.summary');
-})->name('admin.summary');
-
 
 
 Route::get('/reports/credit', function () {

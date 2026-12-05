@@ -12,92 +12,84 @@
 </style>
 @stop
 @section('content')
-<div id="wrapper">
-   <div id="content-wrapper" class="d-flex flex-column">
-      <div id="content">
-         <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-            <div class="row">
-               <div class="custom-heading-wrapper col-md-12">
-                  <h1 class="h1">Escort (Notifications)</h1>
-                  <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"><b>Help?</b> </span>
-               </div>
-               <div class="col-md-12">
-                  <div class="card collapse" id="notes">
-                     <div class="card-body">
-                        <h3 class="NotesHeader"><b>Notes:</b> </h3>
-                        <ol>
-                           <li>You can create a Notification, published at the top of the Escort’s Dashboard.</li>
-                        </ol>
-                     </div>
-                  </div>
-               </div>
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+   <div class="row">
+      <div class="custom-heading-wrapper col-md-12">
+         <h1 class="h1">Escort (Notifications)</h1>
+         <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"><b>Help?</b> </span>
+      </div>
+      <div class="col-md-12">
+         <div class="card collapse" id="notes">
+            <div class="card-body">
+               <h3 class="NotesHeader"><b>Notes:</b> </h3>
+               <ol>
+                  <li>You can create a Notification, published at the top of the Escort’s Dashboard.</li>
+               </ol>
             </div>
-            <div class="row">
-               <div class="col-md-12">
-                  <div class="bothsearch-form mb-3">
-                     <button type="button" class="create-tour-sec dctour" data-toggle="modal" data-target="#createNotification">New Notification</button>
-                  </div>
-               </div>
-               <div class="col-md-12">
-                  <div class="panel with-nav-tabs panel-warning">
-                     <div class="panel-body">
-                        <div class="tab-content">
-                           <div class="tab-pane fade in active show" id="tab1warning">
-                              <div class="table-responsive-xl">
-                                 <table class="table w-100" id="escortNotificationTable">
-                                    <thead class="table-bg">
-                                       <tr>
-                                          <th scope="col">Ref
-                                          </th>
-                                          <th scope="col">Start</th>
+         </div>
+      </div>
+   </div>
+   <div class="row">
+      <div class="col-md-12">
+         <div class="bothsearch-form mb-3">
+            <button type="button" class="create-tour-sec dctour" data-toggle="modal" data-target="#createNotification">New Notification</button>
+         </div>
+      </div>
+      <div class="col-md-12">
+         <div class="panel with-nav-tabs panel-warning">
+            <div class="panel-body">
+               <div class="tab-content">
+                  <div class="tab-pane fade in active show" id="tab1warning">
+                     <div class="table-responsive-xl">
+                        <table class="table w-100" id="escortNotificationTable">
+                           <thead class="table-bg">
+                              <tr>
+                                 <th scope="col">Ref
+                                 </th>
+                                 <th scope="col">Start</th>
 
-                                          <th scope="col">Finish</th>
-                                          <th scope="col">Type</th>
-                                          <th scope="col">Status</th>
-                                          <th scope="col" class="text-center">Action</th>
-                                       </tr>
-                                    </thead>
-                                    <tbody class="table-content">
-                                       <tr>
-                                          <td class="theme-color">Maintenance</td>
-                                          <td class="theme-color">08-06-2025</td>
-                                          <td class="theme-color">09-06-2025</td>
-                                          <td class="theme-color">Adhoc</td>
-                                          <td class="theme-color">Published</td>
+                                 <th scope="col">Finish</th>
+                                 <th scope="col">Type</th>
+                                 <th scope="col">Status</th>
+                                 <th scope="col" class="text-center">Action</th>
+                              </tr>
+                           </thead>
+                           <tbody class="table-content">
+                              <tr>
+                                 <td class="theme-color">Maintenance</td>
+                                 <td class="theme-color">08-06-2025</td>
+                                 <td class="theme-color">09-06-2025</td>
+                                 <td class="theme-color">Adhoc</td>
+                                 <td class="theme-color">Published</td>
 
-                                          <td class="theme-color text-center">
-                                             <div class="dropdown no-arrow">
-                                                <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                   <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
-                                                </a>
-                                                <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink" style="">
-                                                   <a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="#"> <i class="fa fa-fw fa-times"></i> Removed </a>
-                                                   <div class="dropdown-divider"></div>
+                                 <td class="theme-color text-center">
+                                    <div class="dropdown no-arrow">
+                                       <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                          <i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                       </a>
+                                       <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink" style="">
+                                          <a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="#"> <i class="fa fa-fw fa-times"></i> Removed </a>
+                                          <div class="dropdown-divider"></div>
 
-                                                   <a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="#"> <i class="fa fa-eye"></i> View </a>
-                                                   <div class="dropdown-divider"></div>
-                                                   <a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="#"> <i class="fa fa-fw fa-print"></i> Print </a>
+                                          <a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="#"> <i class="fa fa-eye"></i> View </a>
+                                          <div class="dropdown-divider"></div>
+                                          <a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="#"> <i class="fa fa-fw fa-print"></i> Print </a>
 
-                                                </div>
-                                             </div>
-                                          </td>
-                                       </tr>
-                                    </tbody>
-                                 </table>
-                              </div>
-                           </div>
-                        </div>
+                                       </div>
+                                    </div>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
                      </div>
                   </div>
                </div>
             </div>
          </div>
-         <!--right side bar end-->
       </div>
    </div>
-   <!-- End of Main Content -->
 </div>
-<!-- End of Content Wrapper -->
+
 <div class="modal fade upload-modal" id="createNotification" tabindex="-1" role="dialog" aria-labelledby="createNotification" aria-hidden="true">
    <div class="modal-dialog modal-dialog-centered" role="document">
       <div class="modal-content basic-modal">
@@ -181,11 +173,6 @@
       </div>
    </div>
 </div>
-<!-- End of Page Wrapper -->
-<!-- Scroll to Top Button-->
-<a class="scroll-to-top rounded" href="#page-top">
-   <i class="fas fa-angle-up"></i>
-</a>
 <script>
    function toggleFields() {
       const type = document.getElementById("type").value;
