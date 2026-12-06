@@ -82,8 +82,8 @@
         $payMonthlyReportDate = $reportData['payMonthlyReportDate'];
         $payMonthlyReportMonth = $reportData['payMonthlyReportMonth'];
         $payAgenFee = number_format($reportData['payAgenFee'], 2); 
-        $payMonthlyGST = $reportData['payMonthlyGST'];
-        $agentPayAmount = $reportData['agentPayAmount'];
+        $payMonthlyGST = number_format($reportData['payMonthlyGST'], 2); 
+        $agentPayAmount = number_format($reportData['agentPayAmount'], 2); 
     @endphp    
     <!-- Body -->
 

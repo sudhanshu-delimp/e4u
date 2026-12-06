@@ -365,11 +365,11 @@ class OperatorMonthlyReportController extends BaseController
     $response['data'] = [];
 
     if (!empty($reportId)) {
-
+      $gstPercent = config("app.payment.gst_percentage");
       $report = OperatorMonthlyReport::where('id', $reportId)->first();
       if ($report) {
-        $reportDate = Carbon::parse($report->report_date)->format('d-m-Y');
-        $reportMonth = Carbon::parse($report->report_date)->format('F');
+        $reportDate = Carbon::parse($report->billing_period_to)->format('d-m-Y');
+        $reportMonth = Carbon::parse($report->billing_period_to)->format('F');
 
         $reportStartDate = Carbon::parse($report->billing_period_from)->format('d-m-Y');
         $reportEndDate = Carbon::parse($report->billing_period_to)->format('d-m-Y');
@@ -377,8 +377,11 @@ class OperatorMonthlyReportController extends BaseController
 
         $reportData['operatorId'] = $report->operator->member_id;
         $reportData['payMonthlyReportDate'] = $reportDate;
-        $reportData['payMonthlyReportMonth'] = $reportPeriod;
+        $reportData['payMonthlyReportMonth'] = $reportMonth;
         $reportData['payOperatorFee'] = number_format($report->fees, 2);
+        $totalGst = ($report->fees * $gstPercent) / 100;
+        $reportData['payMonthlyGST'] = number_format($totalGst, 2);
+        $reportData['agentPayAmount'] = number_format(($report->fees + $totalGst), 2);
 
 
         $response['error'] = 0;
@@ -400,11 +403,11 @@ class OperatorMonthlyReportController extends BaseController
       $reportId  = $request->monthly_report_id;
 
       if (!empty($reportId)) {
-
+        $gstPercent = config("app.payment.gst_percentage");
         $report = OperatorMonthlyReport::where('id', $reportId)->first();
         if ($report) {
-          $reportDate = Carbon::parse($report->report_date)->format('d-m-Y');
-          $reportMonth = Carbon::parse($report->report_date)->format('F');
+          $reportDate = Carbon::parse($report->billing_period_to)->format('d-m-Y');
+          $reportMonth = Carbon::parse($report->billing_period_to)->format('F');
 
           $reportStartDate = Carbon::parse($report->billing_period_from)->format('d-m-Y');
           $reportEndDate = Carbon::parse($report->billing_period_to)->format('d-m-Y');
@@ -412,8 +415,11 @@ class OperatorMonthlyReportController extends BaseController
 
           $reportData['payOperatorId'] = $report->operator->member_id;
           $reportData['payMonthlyReportDate'] = $reportDate;
-          $reportData['payMonthlyReportMonth'] = $reportPeriod;
+          $reportData['payMonthlyReportMonth'] = $reportMonth;
           $reportData['payOperatorFee'] = number_format($report->fees, 2);
+          $totalGst = ($report->fees * $gstPercent) / 100;
+          $reportData['payMonthlyGST'] = number_format($totalGst, 2);
+          $reportData['agentPayAmount'] = number_format(($report->fees + $totalGst), 2);
           $operatorId = $report->operator_id;
 
           $pdf = PDF::loadView(

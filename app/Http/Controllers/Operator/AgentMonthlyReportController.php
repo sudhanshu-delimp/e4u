@@ -184,8 +184,8 @@ class AgentMonthlyReportController extends BaseController
         //View Invoice
          $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
 
-        $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayAgentreport"><i class="fa fa-star"></i>Pay</a><div class="dropdown-divider"></div>';
-        $divider = '<div class="dropdown-divider"></div>';
+        /* $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayAgentreport"><i class="fa fa-star"></i>Pay</a><div class="dropdown-divider"></div>';
+        $divider = '<div class="dropdown-divider"></div>'; */
       } else if ($item->status == 'paid') {
         //Query
         //$dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query"  id="updateMonthlyReportStatus"><i class="fa fa-search-minus"></i>Query</a>';

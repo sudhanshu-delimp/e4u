@@ -23,6 +23,9 @@
     } elseif ($console == 'admin' && $reportFor == 'agent') {
         $bgColor = '#0080ff;';
         $logoImg = asset('assets/images/escorts4uReversed.png');
+        $divTitleColor = '#000000;';
+        $tdTitleColor = '#000000;';
+        $tdValueColor = '#000000;';
     } elseif ($console == 'admin' && $reportFor == 'operator') {
         $bgColor = '#003c3e;';
         $divTitleColor = '#003c3e;';
@@ -141,81 +144,89 @@
                         </tr>
 
                         <!-- Main Header (Company Details + Stamp + Meta) -->
-                        <tr>
-                            <td
-                                style="padding: 18px 18px 14px 18px; border-top: 0px; border-left: 0px; border-right: 0px; border-bottom: 2px solid #e2e8f0;">
-                                <table role="presentation" border="0" cellpadding="0" cellspacing="0"
-                                    width="100%">
+                    <tr>
+                     <td style="padding: 18px 18px 14px 18px; border-top: 0px; border-left: 0px; border-right: 0px; border-bottom: 2px solid #e2e8f0;">
+                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                            <tr>
+                                 <!-- Company Details -->
+                                <td width="46%" valign="middle" align="left" style="border: 0px; padding: 0; font-size: 11px; line-height: 1.5; color: {{ $tdTitleColor }}">
+                                        <div
+                                            style="font-size: 13.5px; font-weight: 700; color:{{ $divTitleColor }} margin-bottom: 3px;">
+                                            {{ $businessName }}
+                                        </div>
+                                        <div style="margin-bottom: 1px;"><strong
+                                                style="color: {{ $divTitleColor }}">B:</strong>
+                                            {{ $businessAddress }}</div>
+                                        @if ($reportFor == 'operator')
+                                            {{-- <div style="margin-bottom: 1px;"><strong
+                                                    style="color: {{ $divTitleColor }}">P:</strong> GPO Box T1756
+                                                Perth WA 6845</div>
+                                            <div> --}}
+                                        @endif
+                                        <div>
+                                        <strong style="color:{{ $divTitleColor }}">T:</strong> {{ $phone }}
+                                        @if ($reportFor == 'operator')
+                                            &nbsp;|&nbsp;
+                                        @else
+                                            <br />
+                                        @endif
+                                        <strong style="color: {{ $divTitleColor }}">E:</strong> <a
+                                            href="mailto:{{ $email }}"
+                                            style="color: #1a5ea9; text-decoration: none;">{{ $email }}</a>
+                                        @if ($reportFor == 'operator' && !empty($website))
+                                            <br />
+                                            <strong style="color: {{ $divTitleColor }}">W:</strong> 
+                                            <a href="{{$website}}" target="_blank style="color: #1a5ea9; text-decoration: none;">{{$website}}</a>
+                                        @endif
+                                </div>
+                        </td>
+                            <!-- Paid Stamp -->
+                        @if($reportStatus == "paid")
+                        <td width="20%" valign="middle" align="center" style="border: 0px; padding: 0;">
+                            <div style="width: 82px; height: 82px; border: 2px dashed #1aa34d; border-radius: 50%; background-color: #f0fdf4; margin: 0 auto; padding: 0;">
+                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; height: 82px; border-collapse: collapse;">
                                     <tr>
-                                        <!-- Company Details -->
-                                        <td width="46%" valign="middle" align="left"
-                                            style="border: 0px; padding: 0; font-size: 11px; line-height: 1.5; color: {{ $tdTitleColor }}">
-                                            <div
-                                                style="font-size: 13.5px; font-weight: 700; color:{{ $divTitleColor }} margin-bottom: 3px;">
-                                                {{ $businessName }}
-                                            </div>
-                                            <div style="margin-bottom: 1px;"><strong
-                                                    style="color: {{ $divTitleColor }}">B:</strong>
-                                                {{ $businessAddress }}</div>
-                                            @if ($reportFor == 'operator')
-                                                {{-- <div style="margin-bottom: 1px;"><strong
-                                                        style="color: {{ $divTitleColor }}">P:</strong> GPO Box T1756
-                                                    Perth WA 6845</div>
-                                                <div> --}}
-                                            @endif
-                                            <div>
-                                            <strong style="color:{{ $divTitleColor }}">T:</strong> {{ $phone }}
-                                            @if ($reportFor == 'operator')
-                                                &nbsp;|&nbsp;
-                                            @else
-                                                <br />
-                                            @endif
-                                            <strong style="color: {{ $divTitleColor }}">E:</strong> <a
-                                                href="mailto:{{ $email }}"
-                                                style="color: #1a5ea9; text-decoration: none;">{{ $email }}</a>
-                                            @if ($reportFor == 'operator' && !empty($website))
-                                                <br />
-                                                
-                                                <strong style="color: {{ $divTitleColor }}">
-                                                    W:</strong> <a
-                                                    href="{{$website}}" target="_blank"
-                                                    style="color: #1a5ea9; text-decoration: none;">{{$website}}</a>
-                                                   
-                                            @endif
-                    </div>
-        </td>
+                                        <td align="center" valign="middle" style="border: 0px; padding: 0; height: 82px; text-align: center; vertical-align: middle; color: #1aa34d; font-size: 14px; font-weight: 700; letter-spacing: 1px; line-height: 1.2;">
+                                            <span style="display: block; font-size: 8px; font-weight: 700; letter-spacing: 0.5px; line-height: 11px;">THANK YOU</span>
+                                            PAID
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                        @endif
 
-    <!-- Invoice Meta -->
-    <td width="34%" valign="middle" align="right"
-        style="border: 0px; padding: 0; font-size: 11.5px; line-height: 1.5;">
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="right">
-            <tr>
-                <td align="right"
-                    style="color:#53657d; border: 0px; font-weight: 700; padding: 2px 6px; white-space: nowrap;">
-                    Invoice Date:</td>
-                <td align="right"
-                    style="color: {{ $tdValueColor }} border: 0px; font-weight: 700; padding: 2px 0; white-space: nowrap;">
-                     {{ $reportApproved }}</td>
-            </tr>
-            <tr>
-                <td align="right"
-                    style="color: #53657d; border: 0px; font-weight: 700; padding: 2px 6px; white-space: nowrap;">
-                    Invoice No:</td>
-                <td align="right"
-                    style="color:{{ $tdValueColor }} border: 0px; font-weight: 700; padding: 2px 0; white-space: nowrap;">
-                    {{ $invoiceNumber }}</td>
-            </tr>
-            <tr>
-                <td align="right"
-                    style="color: {{ $tdTitleColor }} border: 0px; font-weight: 700; padding: 2px 6px; white-space: nowrap;">
-                    ABN:</td>
-                <td align="right"
-                    style="color: {{ $tdValueColor }} border: 0px; font-weight: 700; padding: 2px 0; white-space: nowrap;">
-                    {{ $abn }}</td>
-            </tr>
-        </table>
-    </td>
-    </tr>
+                <!-- Invoice Meta -->
+                  <td width="34%" valign="middle" align="right"
+                    style="border: 0px; padding: 0; font-size: 11.5px; line-height: 1.5;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="right">
+                        <tr>
+                            <td align="right"
+                                style="color:#53657d; border: 0px; font-weight: 700; padding: 2px 6px; white-space: nowrap;">
+                                Invoice Date:</td>
+                            <td align="right"
+                                style="color: {{ $tdValueColor }} border: 0px; font-weight: 700; padding: 2px 0; white-space: nowrap;">
+                                {{ $reportApproved }}</td>
+                        </tr>
+                        <tr>
+                            <td align="right"
+                                style="color: #53657d; border: 0px; font-weight: 700; padding: 2px 6px; white-space: nowrap;">
+                                Invoice No:</td>
+                            <td align="right"
+                                style="color:{{ $tdValueColor }} border: 0px; font-weight: 700; padding: 2px 0; white-space: nowrap;">
+                                {{ $invoiceNumber }}</td>
+                        </tr>
+                        <tr>
+                            <td align="right"
+                                style="color: {{ $tdTitleColor }} border: 0px; font-weight: 700; padding: 2px 6px; white-space: nowrap;">
+                                ABN:</td>
+                            <td align="right"
+                                style="color: {{ $tdValueColor }} border: 0px; font-weight: 700; padding: 2px 0; white-space: nowrap;">
+                                {{ $abn }}</td>
+                        </tr>
+                </table>
+           </td>
+        </tr>
     </table>
     </td>
     </tr>
@@ -290,7 +301,7 @@
                             GST</th>
                         <th
                             style="padding: 8px 6px; font-size: 10.5px; font-weight: 700; color: #ffffff; border: 1px solid {{ $bgColor }} text-align: right; width: 12%;">
-                            Amount</th>
+                            Amount<sup>(2)</sup></th>
                     </tr>
                 </thead>
                 <tbody>

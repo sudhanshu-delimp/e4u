@@ -165,22 +165,28 @@
 
                 <table class="w-100 table opr_modal_table">
                     <tr>
-                        <td style="font-weight: bold; color: #000;">Operator ID: </td>
+                        <td style="font-weight: bold; color: #000;text-align:right;">Operator ID: </td>
                         <td style="text-align:right;"><span id="payOperatorId"></span></td>
-                        <td style="font-weight: bold; color: #000;">Date:</td>
+                        <td style="font-weight: bold; color: #000;text-align:right;">Period Ending:</td>
                         <td><span id="payMonthlyReportDate"></span></td>
                     </tr>
                     <tr>
-                        <td style="font-weight: bold; color: #000;">Fee Total:</td>
+                        <td style="font-weight: bold; color: #000;text-align:right;">Fee Total:</td>
                         <td style="text-align:right;">$<span id="payOperatorFee"></span></td>
-                        <td style="font-weight: bold; color: #000;">Billing Period:</td>
+                        <td style="font-weight: bold; color: #000;text-align:right;">Month:</td>
                         <td><span id="payMonthlyReportMonth"></span></td>
                     </tr>
+                    <tr>
+                                <td style="font-weight: bold; color: #000;text-align:right;" colspan="3">GST:</td>
+                                <td><span id="payMonthlyGST"></span></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; color: #000;text-align:right;"  colspan="3">Balance Due:</td>
+                                <td><span id="agentPayAmount"></span></td>
+                            </tr>
                 </table>
-
                 <p>
-                    The Fee for the month is authorised for payment into the
-                    Operator’s nominated Bank Account.
+                    The Fee for the month is authorised for payment into the Operator’s nominated Bank Account.
                 </p>
 
                 <p style="margin-top: 25px;">
@@ -419,6 +425,8 @@
                         $('#payMonthlyReportDate').text(response.data.payMonthlyReportDate);
                         $('#payMonthlyReportMonth').text(response.data.payMonthlyReportMonth);
                         $('#payOperatorFee').text(response.data.payOperatorFee);
+                        $('#payMonthlyGST').text("$"+response.data.payMonthlyGST);
+                        $('#agentPayAmount').text("$"+response.data.agentPayAmount);
 
                         $('#payAgentreport').modal('show');
                     }

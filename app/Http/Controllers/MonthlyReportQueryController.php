@@ -28,6 +28,7 @@ class MonthlyReportQueryController extends BaseController
         try {
             $data = $request->all();
             $userId = auth()->user()->id;
+            $userType = auth()->user()->type;
             $feeReportType = "";
             if ($data) {
                 $id = $data['id'];
@@ -47,8 +48,20 @@ class MonthlyReportQueryController extends BaseController
 
                 if ($report) {
                     $sreportStatus = $report->status;
-                    if (in_array($sreportStatus, ['approved', 'pending', 'query_resolved', 'query'])) {
-                        $report->status = 'query';
+                    if (in_array($sreportStatus, ['pending', 'query_resolved', 'query'])) {
+                       
+                        if(in_array($userType, ['1', '9']) && $reportFor == 'agent' &&  $sreportStatus == 'pending'){
+                            $report->status = 'query';
+                        } else if(in_array($userType, ['1']) && $reportFor == 'operator' &&  $sreportStatus == 'pending'){
+                            $report->status = 'query';
+                        } else if(in_array($userType, ['1', '9']) && $reportFor == 'agent' &&  $sreportStatus == 'query_resolved'){
+                            $report->status = 'query_resolved';
+                        } else if(in_array($userType, ['1']) && $reportFor == 'operator' &&  $sreportStatus == 'query_resolved'){
+                            $report->status = 'query_resolved';
+                        } else {
+                              $report->status = 'query';
+                        }
+                       
                     }
 
                     if ($report->save()) {
@@ -116,17 +129,13 @@ class MonthlyReportQueryController extends BaseController
 
                         $msg['messages'][] = [
                             'member_id'  => $result->submittedBy->member_id,
-                            'email'      => $result->submittedBy->email,
-                            'name'       => ($result->user_type == '5')
-                                ? $result->submittedBy->business_name
-                                : $result->submittedBy->name,
-                            'message'    => $result->notes,
-                            'user_type'  => (string) $result->user_type,
-                            'report_date' => $result->report_date,
+                            'email' => $result->submittedBy->email,
+                            'name' => ($result->user_type == '5') ? $result->submittedBy->business_name : $result->submittedBy->name,
+                            'message' => $result->notes,
+                            'user_type'=> (string) $result->user_type,
+                            'report_date'=> $result->report_date,
                             'created_at' => $result->created_at,
-                            'side'        => ($userType == $result->user_type)
-                                ? 'sender'
-                                : 'receiver',
+                            'side' => ($userType == $result->user_type)? 'sender' : 'receiver',
                         ];
                     }
 
@@ -234,14 +243,10 @@ class MonthlyReportQueryController extends BaseController
                     'modal.monthly_report.partial_monthly_tax_invoice',
                     compact('report', 'console', 'reportFor')
                 );
-
-             
             }
         } catch (\Throwable $e) {
             \Log::error('Monthly report invoice not found for view. ' . $e->getMessage());
         }
        
     }
-
-    
 }

@@ -128,7 +128,7 @@
                             <tr>
                                 <td style="font-weight: bold; color: #000;">Agent ID:</td>
                                 <td style="text-align:right;"><span id="payAgentId"></span></td>
-                                <td style="font-weight: bold; color: #000;">Date:</td>
+                                <td style="font-weight: bold; color: #000;">Period Ending:</td>
                                 <td><span id="payMonthlyReportDate"></span></td>
                             </tr>
                             <tr>
@@ -137,11 +137,18 @@
                                 <td style="font-weight: bold; color: #000;">Month:</td>
                                 <td><span id="payMonthlyReportMonth"></span></td>
                             </tr>
+                            <tr>
+                                <td style="font-weight: bold; color: #000;text-align:right;" colspan="3">GST:</td>
+                                <td><span id="payMonthlyGST"></span></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; color: #000;text-align:right;"  colspan="3">Balance Due:</td>
+                                <td><span id="agentPayAmount"></span></td>
+                            </tr>
                         </table>
 
                         <p>
-                            The Fee for the month is authorised for payment into the
-                            Operator’s nominated Bank Account for the Agent.
+                         The Fee for the month is authorised for payment into the Agent’s nominated Bank Account for the Agent.
                         </p>
 
                         <p style="margin-top: 25px;">
@@ -166,6 +173,7 @@
             </div>
         </div>
     @include('modal.monthly_report_query', ['console'=>'agent', 'reportFor' => 'agent', 'dataTableId' => "commissionStatementTable"])
+    @include('modal.monthly_report.monthly_tax_invoice', ['console'=>'admin', 'reportFor' => 'agent'])
         {{-- end --}}
     @endsection
     @push('script')
@@ -330,9 +338,10 @@
                             } else {
                                 $('#payAgentId').text(response.data.payAgentId);
                                 $('#payMonthlyReportDate').text(response.data.payMonthlyReportDate);
-                                $('#payMonthlyReportMonth').text(response.data
-                                    .payMonthlyReportMonth);
+                                $('#payMonthlyReportMonth').text(response.data.payMonthlyReportMonth);
                                 $('#payAgenFee').text(response.data.payAgenFee);
+                                $('#payMonthlyGST').text("$"+response.data.payMonthlyGST);
+                                $('#agentPayAmount').text("$"+response.data.agentPayAmount);
 
                                 $('#payAgentreport').modal('show');
                             }
