@@ -1147,7 +1147,7 @@ $ocLavel = 'Developer';
                             </a>
 
                             {{-- viewers --}}
-                            <a href="{{ route('admin.viewers-notifications') }}" class="collapse-item">
+                            <a href="{{ route('admin.viewer-template') }}" class="collapse-item">
                                 <img src="{{ asset('assets/dashboard/img/menu-icon/v-notification.png') }}">
                                 <span
                                     style="{{ request()->segment(4) == 'viewers-notifications' ? 'color: #FF3C5F;' : '' }}">Viewers</span>
