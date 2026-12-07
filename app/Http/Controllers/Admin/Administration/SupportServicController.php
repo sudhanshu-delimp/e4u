@@ -90,7 +90,7 @@ class SupportServicController extends Controller
             ->addColumn('service', function ($row) {
                 return view('admin.support-services.partials.summary-service-cell', compact('row'))->render();
             })
-            ->addColumn('transaction_at', function ($row) {
+            ->addColumn('created_at', function ($row) {
                 return convert_aus_date_time_format($row->created_at);;
             })
             ->addColumn('total_payable_amount', function ($row) {
