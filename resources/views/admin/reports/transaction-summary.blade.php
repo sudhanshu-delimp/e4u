@@ -190,7 +190,7 @@
                     className: 'text-center'
                 }
             ],
-            order: [4, 'desc'] // created_at
+            order: [[0, 'desc']] // created_at
         });
 
         $('#view-listing').on('show.bs.modal', function(event) {

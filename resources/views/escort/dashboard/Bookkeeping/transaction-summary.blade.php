@@ -157,7 +157,7 @@
                 class: 'text-center'
             },
         ],
-        order: [2, 'desc'],
+        order: [[0, 'desc']],
     });
 
     $(document).on('click', '.print_payment_summary', function(e) {
