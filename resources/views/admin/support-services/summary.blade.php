@@ -426,7 +426,7 @@
         paging: true,
         lengthChange: true,
         searching: true,
-        order: [[2, 'desc']],
+        order: [[0, 'desc']],
         ajax: {
             url: "{{ route('administration.support-services.summary_data') }}",
             type: "GET",
@@ -447,7 +447,7 @@
             },
             {
                 data: 'created_at',
-                name: 'payment_histories.created_at',
+                name: 'created_at',
                 searchable: false,
                 orderable: true,
                 defaultContent: 'NA'
