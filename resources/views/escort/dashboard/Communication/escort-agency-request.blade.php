@@ -21,7 +21,7 @@
             <span class="helpNoteLink font-weight-bold" data-toggle="collapse" data-target="#notes" aria-expanded="true">Help?</span>
         </div>
         <div class="col-md-12 ">
-            <div class="card collapse" id="notes" style="">
+            <div class="card collapse" id="notes">
             <div class="card-body">
                <h3 class="NotesHeader"><b>Notes:</b></h3>
                 <ol>
@@ -31,7 +31,7 @@
                     <li>Complete the form to request a Support Agent for assistance. When completing the form
                       please ensure all of the details are correct and you have selected the correct option for
                       communications. Once a Support Agent is appointed, they will remain your Support
-                      Agent for you to <a href="agent-messages" class="custom_links_design"> communicate </a>with and address any of your
+                      Agent for you to <a href="{{ route('escort.dashboard.agent-messages') }}" class="custom_links_design">communicate</a> with and address any of your
                       concerns.</li>
                     <li>Once the Agent has accepted your request for support, you will receive a Notification.</li>
                 </ol>
