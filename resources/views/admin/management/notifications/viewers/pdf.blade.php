@@ -80,7 +80,7 @@
 
         <tr>
             <th>Status</th>
-            <td>{{ ucfirst($template->status) }}</td>
+            <td>  {{ ucfirst($template->status === 'suspend' ? 'suspended' : $template->status) }}</td>
         </tr>
     </table>
 
