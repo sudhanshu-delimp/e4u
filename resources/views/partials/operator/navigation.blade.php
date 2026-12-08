@@ -5,10 +5,6 @@ $operatorName = isset(auth()->user()->operator->name) ? auth()->user()->operator
 <nav
     class="db-custom-topbar opr navbar justify-navbar navbar-expand navbar-light bg-white topbar mb-4 shadow-sm pl-3 pl-lg-4 pr-3 pr-lg-4 ">
 
-    <!-- Sidebar Toggle (Topbar) -->
-    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
-        <i class="fa fa-bars"></i>
-    </button>
     {{-- logged in user data --}}
     <div class="topbar-logged-in-user-data operator-topbar-userdata d-flex">
         <!-- Sidebar Toggle (Topbar) -->
