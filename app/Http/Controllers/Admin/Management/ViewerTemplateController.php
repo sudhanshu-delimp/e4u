@@ -25,8 +25,9 @@ class ViewerTemplateController extends Controller
         $query->where('title', 'like', '%' . $searchValue . '%');
       })
       ->editColumn('status', function ($row) {
-        return $row->status == 'suspend' ? 'Suspended' : ucfirst($row->status);
-      })
+$status = $row->status === 'suspend' ? 'suspended' : $row->status;
+
+return '<span class="custom_badge badge_'.$status.'">'.ucfirst($status).'</span>';      })
       ->addColumn('action', function ($row) {
 
         $actionHtml = '
@@ -94,7 +95,7 @@ class ViewerTemplateController extends Controller
         return $actionHtml;
       })
 
-      ->rawColumns(['action'])->make(true);
+      ->rawColumns(['action','status'])->make(true);
   }
 
   public function store(Request $request)
