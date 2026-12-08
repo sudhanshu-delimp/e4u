@@ -17,6 +17,8 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+
 use PDF;
 
 class MonthlyReportController extends BaseController
@@ -224,18 +226,33 @@ class MonthlyReportController extends BaseController
       $agentId = auth()->user()->id;
       $report = AgentMonthlyReport::where('id', $id)->first();
       if ($report) {
+        $currentStatus = $report->status;
         $report->status = $status;
-        
+        $agentIds = $report->agent_ids;
+        $billingPeriodFrom = $report->billing_period_from;
+        $billingPeriodTo = $report->billing_period_to;
 
-        
         if ($status == 'approved') {
-          $invoiceNumber = "INV-" . now()->format('Ymd') . 'A'. str_pad( $id , 4, '0', STR_PAD_LEFT);
+          $invoiceNumber = "INV-" . now()->format('Ymd') . 'A' . str_pad($id, 4, '0', STR_PAD_LEFT);
           $report->report_approved = now();
           $report->invoice_number = $invoiceNumber;
-          // Send email with attachment to the BBT
+          // Send email with attachment to the E4U Accounts department
+          $sentTo = config('constants.agent_monthly_report_tax_invoice_to_email');
+          $sentToCC = config('constants.agent_monthly_report_tax_invoice_to_email_cc');
+
           try {
+            $mailResp = false;
+            if (!empty($sentTo)) {
+              $mail = Mail::to($sentTo);
+              if (!empty($sentToCC)) {
+                $mail->cc($sentTo);
+              }
+              $mailResp = $mail->queue(new MonthlyTaxInvoiceEmail($report, 'agent', 'agent'));
+            }
           } catch (\Throwable $e) {
-            \Log::error('Monthly report invoice not found for view. ' . $e->getMessage());
+            $report->status = $currentStatus;
+            $report->report_approved = null;
+            Log::info('Monthly report invoice not found for view. ' . $e->getMessage() . " Line no.:" . $e->getLine() . " Line no.:" . $e->getFile());
           }
         }
         if ($report->save()) {

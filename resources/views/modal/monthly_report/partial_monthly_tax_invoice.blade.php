@@ -71,7 +71,7 @@
         $spend = $report->spend;
         $fees = $report->fees;
     }
-    $reportApproved = (empty($reportApproved)) ? $reportApproved : $report->created_at;
+    $reportApproved = (empty($reportApproved)) ? $reportApproved : $report->updated_at;
     $reportApproved = getAustraliaTime($reportApproved, 'd-m-Y');
     $periodEndDate = getAustraliaTime($report->billing_period_to, 'd-m-Y');
     $gst = number_format((($fees*10)/100),2);

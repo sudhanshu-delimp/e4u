@@ -3,6 +3,10 @@
 @section('style')
 @endsection
 @section('content')
+ <style>
+ .swal2-popup{max-width: 500px !important;}
+ .swal2-title {font-size: 1.145em !important;}
+ </style>
 
 <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4 opr-console">
     <div class="row">
@@ -141,6 +145,7 @@
             </div>
         </div>
     </div>
+    <div id="ajaxLoader" class="ajaxLoading" style="display:none"></div>
 </div>
 @include('modal.monthly_report_query', ['console'=>'operator', 'reportFor' => 'operator', 'dataTableId' => "commissionStatementTable"])
 {{-- end --}}
@@ -153,6 +158,7 @@
 
 <script>
     $(document).ready(function() {
+         $('#ajaxLoader').hide();
         var table = $('#commissionStatementTable').DataTable({
             language: {
                 search: "Search: _INPUT_",
@@ -367,6 +373,9 @@
                     note: note,
                     _token: '{{ csrf_token() }}'
                 },
+                beforeSend: function () {
+                 $('#ajaxLoader').show();
+                },
                 success: function(response) {
                     Swal.close();
                     $('#raiseQueryModel').modal('hide');
@@ -379,6 +388,9 @@
                 },
                 error: function() {
                     alert("Error occurred while updating the status.");
+                },
+                complete: function () {
+                    $('#ajaxLoader').hide();
                 }
             });
         }

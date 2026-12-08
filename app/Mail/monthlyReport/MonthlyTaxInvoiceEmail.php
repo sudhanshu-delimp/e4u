@@ -9,9 +9,9 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Carbon;
 use PDF;
 
-class MonthlyTaxInvoiceEmail extends Mailable
+class MonthlyTaxInvoiceEmail extends Mailable implements ShouldQueue
 {
-    //use Queueable, SerializesModels;
+    use Queueable, SerializesModels;
     public  $data;
     public  $reportFor;
     public  $console;

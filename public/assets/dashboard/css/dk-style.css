@@ -14712,3 +14712,23 @@ details[open]>summary:first-of-type {
 
 
 /* end */
+
+/* Loading spinner */
+.ajaxLoading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50px;
+    height: 50px;
+    border: 4px solid #ddd;
+    border-top-color: #007bff;
+    border-radius: 50%;
+    animation: ajax-spinner 0.7s linear infinite;
+    transform: translate(-50%, -50%);
+}
+@keyframes ajax-spinner {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}

@@ -3,11 +3,10 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/plugins/select2/select2.min.css') }}">
 @endsection
 @section('content')
-    <style>
-        .swal2-title {
-            font-size: 1.145em !important;
-
-        }
+<style>
+    .swal2-title {font-size: 1.145em !important;}
+    .swal2-popup{max-width: 500px !important;}
+    
     </style>
     <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
         <div class="row">
@@ -113,8 +112,6 @@
                 </div>
             </div>
         </div>
-
-    
      @include('modal.monthly_report_query', ['console'=>'agent', 'reportFor' => 'agent', 'dataTableId' => "commissionStatementTable"])
      @include('modal.monthly_report.monthly_tax_invoice', ['console'=>'agent', 'reportFor' => 'agent'])
     @endsection
@@ -125,6 +122,7 @@
 
         <script>
             $(document).ready(function() {
+                $('#ajaxLoader').hide();
                 var table = $('#commissionStatementTable').DataTable({
                     language: {
                         search: "Search: _INPUT_",
@@ -160,7 +158,10 @@
                             orderable: false,
                             defaultContent: 'NA'
                         },
-                        /*{ data: 'agent_id', name: 'agent_id', searchable: true, orderable:true ,defaultContent: 'NA'},
+                        /*{ data: 'agent_id',  beforeSend: function () {
+                 $('#ajaxLoader').show();
+                 return false;
+                },name: 'agent_id', searchable: true, orderable:true ,defaultContent: 'NA'},
                         { data: 'territory', name: 'territory', searchable: true, orderable:true ,defaultContent: 'NA'},*/
                         {
                             data: 'total_spend',
@@ -249,8 +250,6 @@
 
                 });
 
-               
-
                 /*** Query detail */
                 $(document).on('click', '.getSubmittedQuery', function() {
                     let id = $(this).data('id');
@@ -297,6 +296,9 @@
                             note: note,
                             _token: '{{ csrf_token() }}'
                         },
+                        beforeSend: function () {
+                            $('#ajaxLoader').show();
+                        },
                         success: function(response) {
                             Swal.close();
                             $('#raiseQueryModel').modal('hide');
@@ -309,6 +311,9 @@
                         },
                         error: function() {
                             alert("Error occurred while updating the status.");
+                        },
+                        complete: function () {
+                            $('#ajaxLoader').hide();
                         }
                     });
                 }
