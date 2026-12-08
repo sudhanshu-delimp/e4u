@@ -28,6 +28,7 @@ return [
         ['urls' => 'stun:stun.l.google.com:19302'],
         ['urls' => 'stun:stun1.l.google.com:19302'],
     ],
+    'calling_enabled' => env('CHAT_CALLING_ENABLED', true),
 
     // Who can chat with whom (keys and values are type ids).
     // Phase 1: Escort <-> Viewer. Phase 2: Escort <-> Agent.
