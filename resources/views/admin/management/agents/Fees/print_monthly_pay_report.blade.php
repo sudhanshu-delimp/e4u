@@ -96,15 +96,15 @@
         </table>
         <table class="w-100 table common_modal_table" style="padding: 20px 0 0 0;">
             <tr>
-                <td style="font-weight: bold; color: #000 !important;">Agent ID:</td>
+                <td style="font-weight: bold; color: #000 !important;text-align:right;">Agent ID:</td>
                 <td style="text-align:right;"><span id="payAgentId">{{$payAgentId}}</span></td>
-                <td style="font-weight: bold; color: #000 !important;">Period Ending:</td>
+                <td style="font-weight: bold; color: #000 !important;text-align:right;">Period Ending:</td>
                 <td><span id="payMonthlyReportDate">{{$payMonthlyReportDate}}</span></td>
             </tr>
             <tr>
-                <td style="font-weight: bold; color: #000 !important;">Fee Total:</td>
+                <td style="font-weight: bold; color: #000 !important;text-align:right;">Fee Total:</td>
                 <td style="text-align:right;"><span id="payAgenFee">${{number_format($payAgenFee,2)}}</span></td>
-                <td style="font-weight: bold; color: #000 !important;">Month:</td>
+                <td style="font-weight: bold; color: #000 !important;text-align:right;">Month:</td>
                 <td><span id="payMonthlyReportMonth">{{$payMonthlyReportMonth}}</span></td>
             </tr>
             <tr>
@@ -112,7 +112,7 @@
                 <td><span id="payMonthlyGST"></span>${{$payMonthlyGST}}</td>
             </tr>
             <tr>
-                <td style="font-weight: bold; color: #000;text-align:right;"  colspan="3">Pay Amount:</td>
+                <td style="font-weight: bold; color: #000;text-align:right;"  colspan="3">Balance Due:</td>
                 <td><span id="agentPayAmount"></span>${{$agentPayAmount}}</td>
             </tr>
         </table>

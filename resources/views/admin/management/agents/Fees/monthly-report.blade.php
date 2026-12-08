@@ -126,15 +126,15 @@
 
                         <table class="w-100 table common_modal_table">
                             <tr>
-                                <td style="font-weight: bold; color: #000;">Agent ID:</td>
+                                <td style="font-weight: bold; color: #000;text-align:right;">Agent ID:</td>
                                 <td style="text-align:right;"><span id="payAgentId"></span></td>
-                                <td style="font-weight: bold; color: #000;">Period Ending:</td>
+                                <td style="font-weight: bold; color: #000;text-align:right;">Period Ending:</td>
                                 <td><span id="payMonthlyReportDate"></span></td>
                             </tr>
                             <tr>
-                                <td style="font-weight: bold; color: #000;">Fee Total:</td>
+                                <td style="font-weight: bold; color: #000;text-align:right;">Fee Total:</td>
                                 <td style="text-align:right;">$<span id="payAgenFee"></span></td>
-                                <td style="font-weight: bold; color: #000;">Month:</td>
+                                <td style="font-weight: bold; color: #000;text-align:right;">Month:</td>
                                 <td><span id="payMonthlyReportMonth"></span></td>
                             </tr>
                             <tr>
@@ -162,7 +162,7 @@
                             <form action="{{ route('admin.fees.print.pay-detail') }}" method="post" target="_blank" onClick="javascrpt:refreshThePage()">
                                 {{ csrf_field() }}
                                 <input type="hidden" name="monthly_report_id" id="monthly_report_id" value="">
-                                <button type="submit" class="btn-success-modal">Print</button>
+                                <button type="submit" class="btn-success-modal">Print & Authorise</button>
                                 <button type="button" class="btn-cancel-modal" data-dismiss="modal">
                                     Close
                                 </button>

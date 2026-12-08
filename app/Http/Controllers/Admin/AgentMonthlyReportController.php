@@ -223,7 +223,7 @@ class AgentMonthlyReportController extends BaseController
 
       //View Query
       if ($queryShowHide) {
-        $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query" data-original_status="' . $item->status . '"  id="openQueryModel"><i class="fa fa-search-minus"></i>' . $queryTitle . '</a>';
+        $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query" data-original_status="' . $item->status . '"  id="openQueryModel"><i class="fa fa-eye"></i>' . $queryTitle . '</a>';
         $divider = '<div class="dropdown-divider"></div>';
       }
       //  View Detail

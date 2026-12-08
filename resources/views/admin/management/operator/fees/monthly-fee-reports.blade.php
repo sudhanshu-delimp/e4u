@@ -200,7 +200,7 @@
                             <form action="{{ route('admin.operator.print.pay-detail') }}" method="post" target="_blank" onClick="javascrpt:refreshThePage()">
                                 {{ csrf_field() }}
                                 <input type="hidden" name="monthly_report_id" id="monthly_report_id" value="">
-                                <button type="submit" class="btn-success-modal">Print</button>
+                                <button type="submit" class="btn-success-modal">Print & Authorise</button>
                                 <button type="button" class="btn-cancel-modal" data-dismiss="modal">
                                     Close
                                 </button>

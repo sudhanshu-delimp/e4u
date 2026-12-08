@@ -163,5 +163,8 @@ return [
         231 => ['name' => 'UAE', 'currency' => 'AED', 'symbol' => 'د.إ'],
         232 => ['name' => 'United Kingdom', 'currency' => 'GBP', 'symbol' => '₤'],
     ],
+
+    'agent_monthly_report_tax_invoice_to_email' => env('AGENT_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL', 'mithilesh@delimp.com'),
+    'operator_monthly_report_tax_invoice_to_email' => env('OPERATOR_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL', 'mithilesh@delimp.com'),
 ];
 
