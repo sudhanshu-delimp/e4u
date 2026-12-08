@@ -8,6 +8,7 @@
         <button id="sidebarToggleTop">
             <i class="fa fa-bars"></i>
         </button>
+        
         <div class="d-user-info">
             <div class="escort_header_top_menu">
                 <span>
