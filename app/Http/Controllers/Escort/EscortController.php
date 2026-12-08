@@ -146,9 +146,6 @@ class EscortController extends BaseController
     // function listing_checkout(UpdateEscortRequest $request) {
     function listing_checkout(Request $request, $type)
     {
-        // if (session()->has('listing_checkout_done')) {
-        //     return redirect()->route('escort.account.add-listing');
-        // }
 
         $checkout_type = !empty($request->checkout_type) ? $request->checkout_type : null;
         $refundAmount = 0.00;
@@ -902,7 +899,7 @@ class EscortController extends BaseController
             $membershipId = $request->membershipId;
             $profileDetail = getEscortDetail($profileId);
             $refundAmount = getListingRefundAmount($profileDetail);
-            list($newDicount, $newAmount) = calculateTotalFee($membershipId, $profileDetail->left_listing_days, $this->account);
+            list($newDicount, $newAmount) = calculateTotalFee(membership_id: $membershipId, days: $profileDetail->left_listing_days, userObject: $this->account, applyDiscount: false);
             $net_paid_amount = number_format($newAmount - $refundAmount, 2, '.', '');
 
             return response()->json([

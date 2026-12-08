@@ -218,7 +218,7 @@ class ProcessListingFeaturesPostPayment implements ShouldQueue
             $item['utc_start_time'] = $utcSartTime;
             $item['utc_end_time'] = $utcEndTime;
             $daysDiff = Carbon::parse($item['end_date'])->diffInDays(Carbon::parse($item['start_date'])) + 1;
-            list($total_discount, $total_rate, $normalRate, $discountRate, $appiedDiscountAmount) = calculateTotalFee($item['membership'], $daysDiff, $escortDetail->user);
+            list($total_discount, $total_rate, $normalRate, $discountRate, $appiedDiscountAmount) = ($action=='extend') ? calculateTotalFee(membership_id: $item['membership'], days: $daysDiff, userObject: $escortDetail->user, applyDiscount: false) : calculateTotalFee(membership_id: $item['membership'], days: $daysDiff, userObject: $escortDetail->user);
             $item['rate'] = $normalRate;
             $item['discount_rate'] = $discountRate;
             $item['total_rate'] = $normalRate * $daysDiff;

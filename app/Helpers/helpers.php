@@ -115,7 +115,7 @@ if (!function_exists('old_calculateTotalFee')) {
 
 
 if (!function_exists('calculateTotalFee')) {
-    function calculateTotalFee($membership_id, $days, $userObject = null, $purchaseObject = null)
+    function calculateTotalFee($membership_id, $days, $userObject = null, $purchaseObject = null, $applyDiscount = true)
     {
         $appliedDiscountAmount = 0; // Changes By Rizwan
 
@@ -140,7 +140,7 @@ if (!function_exists('calculateTotalFee')) {
             }
         }
 
-        if ($days <= $discount_day) {
+        if ($days <= $discount_day || $applyDiscount==false) {
             $total_rate     = $days * $normalRate;
             $total_discount = 0;
             return [$total_discount, $total_rate, $normalRate, $discountRate, $appliedDiscountAmount]; // Changes By Rizwan add $appliedDiscountAmount
