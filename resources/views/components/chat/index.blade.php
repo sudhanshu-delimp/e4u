@@ -30,7 +30,7 @@ $chatConfig = [
 // Types that cannot be blocked (Agent)
 'unblockable' => config('chat.unblockable', []),
 // E4U staff: records are kept, so delete options are hidden
-'meIsAdmin'  => in_array((int) $chatMe->type, config('chat.admin_types', []), true),
+'meIsAdmin' => in_array((int) $chatMe->type, config('chat.admin_types', []), true),
 'adminTypes' => config('chat.admin_types', []),
 'reactions' => config('chat.reactions', []),
 'socketUrl' => config('chat.socket.public_url'),
@@ -99,13 +99,13 @@ $chatAssetVersion = @filemtime(public_path('chat-build/js/chat.js')) ?: time();
 
             </div>
             <div class="search-box-wrapper">
-                
+
                 <div class="search-box">
                     <i class="bi bi-search"></i>
                     <input type="text" id="searchInput" placeholder="Search User by Member ID or Name...">
                 </div>
                 <div class="chat-my-id">
-                    
+
                     <span><i class="fa fa-user"> </i> Member ID: <strong>{{ $chatMe->member_id }}</strong></span>
                 </div>
             </div>
@@ -323,5 +323,15 @@ $chatAssetVersion = @filemtime(public_path('chat-build/js/chat.js')) ?: time();
                 toggleFullscreen();
             }
         });
+    });
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const convId = new URLSearchParams(window.location.search).get('conversation');
+        if (convId) {
+            setTimeout(() => window.dispatchEvent(new CustomEvent('chat:open', {
+                detail: Number(convId)
+            })), 300);
+        }
     });
 </script>

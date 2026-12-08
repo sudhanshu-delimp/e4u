@@ -291,10 +291,10 @@ class ChatController extends Controller
      * An empty search returns the full list, otherwise it matches Member ID or name.
      */
     public function members(Request $request): JsonResponse
-    {   
+    {
         $me   = $request->user();
         $term = trim((string) $request->query('q', ''));
-        
+
         $query = User::query()
             ->whereIn('type', $this->eligibility->targetTypes($me))
             ->where('id', '!=', $me->id);
@@ -665,6 +665,21 @@ class ChatController extends Controller
      * Alert Centre notification for a new message. Skipped when the chat is muted,
      * or when the person still has an unseen notification from the same sender.
      */
+    private function chatConsoleUrl(User $to, int $conversationId): ?string
+    {
+        $base = match ((int) $to->type) {
+            0    => route('user.viewer-messages', [], false),
+            1, 2 => route('admin.messages', [], false),
+            3    => route('escort.dashboard.agent-messages', [], false),
+            4    => '/center-dashboard/messages',
+            5    => route('agent.agent-messages', [], false),
+            7, 9 => route('operator.operator-messages', [], false),
+            default => null,
+        };
+
+        return $base ? $base . '?conversation=' . $conversationId : null;
+    }
+
     private function notifyNewMessage(User $from, User $to, ChatConversation $conv): void
     {
         try {
@@ -677,7 +692,11 @@ class ChatController extends Controller
                 return;
             }
 
-            $title = 'New message from ' . ChatState::displayName($from);
+            $text = 'New message from ' . e(ChatState::displayName($from));
+            $url  = $this->chatConsoleUrl($to, $conv->id);
+            $title = $url
+                ? '<a href="' . e($url) . '" style="color:inherit;text-decoration:none;display:block;">' . $text . '</a>'
+                : $text;
 
             $unseen = DB::table('notifications')
                 ->where('to_user', $to->id)
@@ -1149,7 +1168,7 @@ class ChatController extends Controller
     {
 
 
-    // An Agent's Operator (same country) is always listed, like an advertiser's appointed Agent
+        // An Agent's Operator (same country) is always listed, like an advertiser's appointed Agent
         if ((int) $user->type === (int) config('chat.types.agent')) {
             $country = (int) DB::table('states')->where('id', (int) $user->state_id)->value('country_id');
 
@@ -1163,7 +1182,7 @@ class ChatController extends Controller
                 ->where('enabled', 1)
                 ->limit(5)
                 ->pluck('id')
-                ->map(fn ($id) => (int) $id)
+                ->map(fn($id) => (int) $id)
                 ->all();
         }
 
@@ -1188,7 +1207,7 @@ class ChatController extends Controller
     private function ensureAgentChats(User $me): void
     {
         foreach ($this->appointedAgentIds($me) as $agentId) {
-            $agent = User::query()->find($agentId, ['id', 'type', 'assigned_agent_id', 'state_id','country_id']);
+            $agent = User::query()->find($agentId, ['id', 'type', 'assigned_agent_id', 'state_id', 'country_id']);
 
             if (! $agent || ! $this->eligibility->canStart($me, $agent)['ok']) {
                 continue;
