@@ -2034,6 +2034,7 @@ emoji-picker {
         padding-top: env(safe-area-inset-top);
         box-sizing: border-box;
         overflow: hidden;
+        margin-top: 65px;
     }
 
     .chat_sidebar {
