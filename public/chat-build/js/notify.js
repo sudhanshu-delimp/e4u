@@ -95,26 +95,90 @@ function initCalls(_ref) {
   }
   function playRingback(ctx) {
     var now = ctx.currentTime;
-    var dur = 0.95;
+    var burstDur = 0.38; // length of one "thurr"
+    var gap = 0.19; // silence between the two bursts (total = 0.95s)
+    var peak = 0.11; // overall volume
+
     var master = ctx.createGain();
-    master.gain.setValueAtTime(0.001, now);
-    master.gain.linearRampToValueAtTime(0.11, now + 0.06);
-    master.gain.setValueAtTime(0.11, now + dur - 0.18);
-    master.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    master.gain.value = 1;
     master.connect(ctx.destination);
-    [[425, 1], [850, 0.2]].forEach(function (_ref2) {
-      var _ref3 = _slicedToArray(_ref2, 2),
-        freq = _ref3[0],
-        ratio = _ref3[1];
+    [0, burstDur + gap].forEach(function (offset) {
+      var start = now + offset;
+      var end = start + burstDur;
+
+      // Envelope: quick fade in and fade out for each burst
+      var env = ctx.createGain();
+      env.gain.setValueAtTime(0.001, start);
+      env.gain.linearRampToValueAtTime(peak, start + 0.02);
+      env.gain.setValueAtTime(peak, end - 0.05);
+      env.gain.exponentialRampToValueAtTime(0.001, end);
+      env.connect(master);
+
+      // Tremolo: a fast LFO modulates this gain, which creates the "thurr" flutter
+      var trem = ctx.createGain();
+      trem.gain.value = 0.55;
+      trem.connect(env);
+      var lfo = ctx.createOscillator();
+      var lfoDepth = ctx.createGain();
+      lfo.type = 'sine';
+      lfo.frequency.value = 28; // flutter speed
+      lfoDepth.gain.value = 0.45; // flutter depth
+      lfo.connect(lfoDepth);
+      lfoDepth.connect(trem.gain);
+      lfo.start(start);
+      lfo.stop(end + 0.02);
+
+      // Main tone plus a soft harmonic
+      [[425, 1], [850, 0.2]].forEach(function (_ref2) {
+        var _ref3 = _slicedToArray(_ref2, 2),
+          freq = _ref3[0],
+          ratio = _ref3[1];
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        g.gain.value = ratio;
+        osc.connect(g);
+        g.connect(trem);
+        osc.start(start);
+        osc.stop(end + 0.02);
+      });
+    });
+  }
+
+  // Hard digital note: square + sawtooth, instant attack, tight decay
+  function playHard(ctx, freq, len, vol) {
+    var t = ctx.currentTime;
+    var dur = len / 1000;
+
+    // Lowpass trims the harsh top end but keeps the edge
+    var filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 3800;
+    filter.Q.value = 2;
+
+    // Envelope: no fade in, so the hit is sharp
+    var env = ctx.createGain();
+    env.gain.setValueAtTime(vol, t);
+    env.gain.setValueAtTime(vol * 0.7, t + dur * 0.6);
+    env.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.04);
+    filter.connect(env);
+    env.connect(ctx.destination);
+    [['square', 0, 1], ['sawtooth', 8, 0.6]].forEach(function (_ref4) {
+      var _ref5 = _slicedToArray(_ref4, 3),
+        wave = _ref5[0],
+        detune = _ref5[1],
+        ratio = _ref5[2];
       var osc = ctx.createOscillator();
       var g = ctx.createGain();
-      osc.type = 'sine';
+      osc.type = wave;
       osc.frequency.value = freq;
+      osc.detune.value = detune; // slight detune thickens the sound
       g.gain.value = ratio;
       osc.connect(g);
-      g.connect(master);
-      osc.start(now);
-      osc.stop(now + dur + 0.02);
+      g.connect(filter);
+      osc.start(t);
+      osc.stop(t + dur + 0.06);
     });
   }
   function startRing(type) {
@@ -140,14 +204,19 @@ function initCalls(_ref) {
           return;
         }
         if (type === 'incoming') {
-          var notes = [[784, 0, 140], [988, 130, 140], [1175, 260, 140], [1568, 390, 260], [784, 780, 140], [988, 910, 140], [1175, 1040, 140], [1568, 1170, 260]];
-          notes.forEach(function (_ref4) {
-            var _ref5 = _slicedToArray(_ref4, 3),
-              freq = _ref5[0],
-              delay = _ref5[1],
-              len = _ref5[2];
+          // Each note: [frequency Hz, delay ms, length ms]
+          var notes = [
+          // Burst 1: fast alternating pulses, then a long hit
+          [880, 0, 100], [1175, 120, 100], [880, 240, 100], [1175, 360, 100], [1568, 480, 260],
+          // Burst 2: same pattern again
+          [880, 900, 100], [1175, 1020, 100], [880, 1140, 100], [1175, 1260, 100], [1568, 1380, 260]];
+          notes.forEach(function (_ref6) {
+            var _ref7 = _slicedToArray(_ref6, 3),
+              freq = _ref7[0],
+              delay = _ref7[1],
+              len = _ref7[2];
             schedule(function () {
-              return playTone(ctx, [freq], len, 0.18, 'triangle');
+              return playHard(ctx, freq, len, 0.11);
             }, delay);
           });
         } else {
@@ -737,7 +806,7 @@ function initCalls(_ref) {
   --------------------------------------------------- */
 
   socket.on('call:answer', /*#__PURE__*/function () {
-    var _ref6 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(data) {
+    var _ref8 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(data) {
       var _t;
       return _regenerator().w(function (_context) {
         while (1) switch (_context.p = _context.n) {
@@ -771,7 +840,7 @@ function initCalls(_ref) {
       }, _callee, null, [[2, 4]]);
     }));
     return function (_x2) {
-      return _ref6.apply(this, arguments);
+      return _ref8.apply(this, arguments);
     };
   }());
   socket.on('call:ice', function (data) {

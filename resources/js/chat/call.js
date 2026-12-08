@@ -90,25 +90,90 @@ export function initCalls({ socket, me, cfg }) {
 
     function playRingback(ctx) {
         const now = ctx.currentTime;
-        const dur = 0.95;
-        const master = ctx.createGain();
+        const burstDur = 0.38;  // length of one "thurr"
+        const gap = 0.19;       // silence between the two bursts (total = 0.95s)
+        const peak = 0.11;      // overall volume
 
-        master.gain.setValueAtTime(0.001, now);
-        master.gain.linearRampToValueAtTime(0.11, now + 0.06);
-        master.gain.setValueAtTime(0.11, now + dur - 0.18);
-        master.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        const master = ctx.createGain();
+        master.gain.value = 1;
         master.connect(ctx.destination);
 
-        [[425, 1], [850, 0.2]].forEach(([freq, ratio]) => {
+        [0, burstDur + gap].forEach((offset) => {
+            const start = now + offset;
+            const end = start + burstDur;
+
+            // Envelope: quick fade in and fade out for each burst
+            const env = ctx.createGain();
+            env.gain.setValueAtTime(0.001, start);
+            env.gain.linearRampToValueAtTime(peak, start + 0.02);
+            env.gain.setValueAtTime(peak, end - 0.05);
+            env.gain.exponentialRampToValueAtTime(0.001, end);
+            env.connect(master);
+
+            // Tremolo: a fast LFO modulates this gain, which creates the "thurr" flutter
+            const trem = ctx.createGain();
+            trem.gain.value = 0.55;
+            trem.connect(env);
+
+            const lfo = ctx.createOscillator();
+            const lfoDepth = ctx.createGain();
+            lfo.type = 'sine';
+            lfo.frequency.value = 28;   // flutter speed
+            lfoDepth.gain.value = 0.45; // flutter depth
+            lfo.connect(lfoDepth);
+            lfoDepth.connect(trem.gain);
+            lfo.start(start);
+            lfo.stop(end + 0.02);
+
+            // Main tone plus a soft harmonic
+            [[425, 1], [850, 0.2]].forEach(([freq, ratio]) => {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                g.gain.value = ratio;
+                osc.connect(g);
+                g.connect(trem);
+                osc.start(start);
+                osc.stop(end + 0.02);
+            });
+        });
+    }
+
+
+    // Hard digital note: square + sawtooth, instant attack, tight decay
+    function playHard(ctx, freq, len, vol) {
+        const t = ctx.currentTime;
+        const dur = len / 1000;
+
+        // Lowpass trims the harsh top end but keeps the edge
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 3800;
+        filter.Q.value = 2;
+
+        // Envelope: no fade in, so the hit is sharp
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(vol, t);
+        env.gain.setValueAtTime(vol * 0.7, t + dur * 0.6);
+        env.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.04);
+
+        filter.connect(env);
+        env.connect(ctx.destination);
+
+        [['square', 0, 1], ['sawtooth', 8, 0.6]].forEach(([wave, detune, ratio]) => {
             const osc = ctx.createOscillator();
             const g = ctx.createGain();
-            osc.type = 'sine';
+
+            osc.type = wave;
             osc.frequency.value = freq;
+            osc.detune.value = detune;  // slight detune thickens the sound
             g.gain.value = ratio;
+
             osc.connect(g);
-            g.connect(master);
-            osc.start(now);
-            osc.stop(now + dur + 0.02);
+            g.connect(filter);
+            osc.start(t);
+            osc.stop(t + dur + 0.06);
         });
     }
 
@@ -140,19 +205,25 @@ export function initCalls({ socket, me, cfg }) {
                 }
 
                 if (type === 'incoming') {
+                    // Each note: [frequency Hz, delay ms, length ms]
                     const notes = [
-                        [784, 0, 140],
-                        [988, 130, 140],
-                        [1175, 260, 140],
-                        [1568, 390, 260],
-                        [784, 780, 140],
-                        [988, 910, 140],
-                        [1175, 1040, 140],
-                        [1568, 1170, 260],
+                        // Burst 1: fast alternating pulses, then a long hit
+                        [880, 0, 100],
+                        [1175, 120, 100],
+                        [880, 240, 100],
+                        [1175, 360, 100],
+                        [1568, 480, 260],
+
+                        // Burst 2: same pattern again
+                        [880, 900, 100],
+                        [1175, 1020, 100],
+                        [880, 1140, 100],
+                        [1175, 1260, 100],
+                        [1568, 1380, 260],
                     ];
 
                     notes.forEach(([freq, delay, len]) => {
-                        schedule(() => playTone(ctx, [freq], len, 0.18, 'triangle'), delay);
+                        schedule(() => playHard(ctx, freq, len, 0.11), delay);
                     });
                 } else {
                     playRingback(ctx);
