@@ -7,7 +7,7 @@ const { Server } = require('socket.io');
 
 const PORT = process.env.CHAT_SOCKET_PORT || 6002;
 const SECRET = process.env.CHAT_SOCKET_SECRET;
-const ORIGINS = (process.env.CHAT_SOCKET_ORIGINS || '').split(',');
+const ORIGINS = (process.env.CHAT_SOCKET_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
 const EVENTS = ['MessageSent', 'MessageChanged', 'MessagesRead', 'UserTyping', 'UserOffline'];
 if (!SECRET) { console.error('CHAT_SOCKET_SECRET missing'); process.exit(1); }
 
@@ -25,11 +25,9 @@ function verify(token) {
 
 const app = express();
 app.use(express.json({ limit: '1mb' }));
-const server = http.createServer(app);
-const io = new Server(server, { cors: { origin: ORIGINS } });
 const online = new Map();
 
-app.post('/emit', (req, res) => {
+app.post(['/emit', '/socket.io/emit'], (req, res) => {
   if (!same(req.get('x-chat-secret') || '', SECRET)) return res.status(401).end();
   const { users, event, data } = req.body || {};
   if (!EVENTS.includes(event)) return res.status(422).end();
@@ -38,7 +36,24 @@ app.post('/emit', (req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/health', (req, res) => res.json({ ok: true, online: online.size }));
+app.get(['/health', '/socket.io/health'], (req, res) => res.json({ ok: true, online: online.size }));
+
+const server = http.createServer(app);
+const io = new Server(server, {
+  path: '/socket.io/',
+  cors: { origin: ORIGINS.length ? ORIGINS : true }
+});
+
+// Socket.IO se pehle /socket.io/emit aur /socket.io/health ko Express par bhejein
+const ioListeners = server.listeners('request').slice();
+server.removeAllListeners('request');
+server.on('request', (req, res) => {
+  const urlPath = (req.url || '').split('?')[0];
+  if (urlPath === '/socket.io/emit' || urlPath === '/socket.io/health') {
+    return app(req, res);
+  }
+  for (const fn of ioListeners) fn.call(server, req, res);
+});
 
 io.use((socket, next) => {
   const uid = verify(socket.handshake.auth && socket.handshake.auth.token);
@@ -62,4 +77,8 @@ io.on('connection', (socket) => {
   });
 });
 
-server.listen(PORT, '127.0.0.1', () => console.log('Chat socket on ' + PORT));
+if (process.env.CHAT_LSNODE === '1') {
+  server.listen();
+} else {
+  server.listen(PORT, '127.0.0.1', () => console.log('Chat socket on ' + PORT));
+}
