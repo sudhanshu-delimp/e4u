@@ -227,12 +227,18 @@
         border: 1px solid var(--border-color);
         margin-bottom: 25px;
     }
-
+    .inner-row .card-top{
+        
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    }
     .common-form .inner-field-row {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
         gap: 24px;
         margin-top: 15px;
+        margin-bottom: 15px;
         flex-wrap: wrap;
     }
 
