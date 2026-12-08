@@ -14,6 +14,7 @@ $chatConfig = [
 'avatarBase' => rtrim(asset(''), '/'),
 'routes' => [
 'members' => route('chat.members'),
+'calling' => route('chat.calling'),
 'conversations' => route('chat.index'),
 'messages' => route('chat.messages', ['conversation' => '__ID__']),
 'read' => route('chat.read', ['conversation' => '__ID__']),
@@ -30,7 +31,7 @@ $chatConfig = [
 // Types that cannot be blocked (Agent)
 'unblockable' => config('chat.unblockable', []),
 // E4U staff: records are kept, so delete options are hidden
-'meIsAdmin'  => in_array((int) $chatMe->type, config('chat.admin_types', []), true),
+'meIsAdmin' => in_array((int) $chatMe->type, config('chat.admin_types', []), true),
 'adminTypes' => config('chat.admin_types', []),
 'reactions' => config('chat.reactions', []),
 'socketUrl' => config('chat.socket.public_url'),
@@ -99,13 +100,13 @@ $chatAssetVersion = @filemtime(public_path('chat-build/js/chat.js')) ?: time();
 
             </div>
             <div class="search-box-wrapper">
-                
+
                 <div class="search-box">
                     <i class="bi bi-search"></i>
                     <input type="text" id="searchInput" placeholder="Search User by Member ID or Name...">
                 </div>
                 <div class="chat-my-id">
-                    
+
                     <span><i class="fa fa-user"> </i> Member ID: <strong>{{ $chatMe->member_id }}</strong></span>
                 </div>
             </div>
@@ -145,8 +146,10 @@ $chatAssetVersion = @filemtime(public_path('chat-build/js/chat.js')) ?: time();
                 <button id="chatSearchBtn" title="Search messages">
                     <i class="bi bi-search"></i>
                 </button>
-                <button type="button" id="audioCallBtn" title="Audio call"><i class="bi bi-telephone-fill"></i></button>
-                <button type="button" id="videoCallBtn" title="Video call"><i class="bi bi-camera-video-fill"></i></button>
+                @if(config('chat.calling_enabled'))
+                    <button type="button" id="audioCallBtn" title="Audio call" style="display:none"><i class="bi bi-telephone-fill"></i></button>
+                    <button type="button" id="videoCallBtn" title="Video call" style="display:none"><i class="bi bi-camera-video-fill"></i></button>
+                @endif
 
                 <!-- FULLSCREEN BUTTON -->
                 <button type="button" id="toggleFullscreenBtn" title="Full Screen">
@@ -171,8 +174,10 @@ $chatAssetVersion = @filemtime(public_path('chat-build/js/chat.js')) ?: time();
                             Clear Chat
                         </button>
 
-                        <div class="dropdown-divider"></div>
-
+                        @if(config('chat.calling_enabled'))
+                            <div class="dropdown-divider"></div>
+                            <button type="button" id="callingToggleBtn"><i class="bi bi-telephone"></i> Enable Calling</button>
+                        @endif
                         <button id="blockUserBtn" class="danger-option">
                             <i class="bi bi-slash-circle"></i>
                             Block User
@@ -323,5 +328,15 @@ $chatAssetVersion = @filemtime(public_path('chat-build/js/chat.js')) ?: time();
                 toggleFullscreen();
             }
         });
+    });
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const convId = new URLSearchParams(window.location.search).get('conversation');
+        if (convId) {
+            setTimeout(() => window.dispatchEvent(new CustomEvent('chat:open', {
+                detail: Number(convId)
+            })), 300);
+        }
     });
 </script>

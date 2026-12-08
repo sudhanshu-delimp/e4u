@@ -426,7 +426,7 @@
         paging: true,
         lengthChange: true,
         searching: true,
-        bStateSave: true,
+        order: [[0, 'desc']],
         ajax: {
             url: "{{ route('administration.support-services.summary_data') }}",
             type: "GET",
@@ -442,11 +442,11 @@
                 data: 'service',
                 name: 'service',
                 searchable: true,
-                orderable: true,
+                orderable: false,
                 defaultContent: 'NA'
             },
             {
-                data: 'transaction_at',
+                data: 'created_at',
                 name: 'created_at',
                 searchable: false,
                 orderable: true,
@@ -482,7 +482,6 @@
                 class: 'text-center'
             },
         ],
-        order: [2, 'desc'],
     });
 
     addTooltip('#selectedServices', 'Click me to View More', 'top', 'center');

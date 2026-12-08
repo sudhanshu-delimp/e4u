@@ -24,6 +24,12 @@ return [
         'secret'     => env('CHAT_SOCKET_SECRET'),
     ],
 
+    'ice_servers' => [
+        ['urls' => 'stun:stun.l.google.com:19302'],
+        ['urls' => 'stun:stun1.l.google.com:19302'],
+    ],
+    'calling_enabled' => env('CHAT_CALLING_ENABLED', false),
+
     // Who can chat with whom (keys and values are type ids).
     // Phase 1: Escort <-> Viewer. Phase 2: Escort <-> Agent.
     // Later, enable more by adding lines here, for example:

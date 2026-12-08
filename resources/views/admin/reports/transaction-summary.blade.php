@@ -53,36 +53,18 @@
                     <table class="table w-100" id="transactionSummaryTable">
                         <thead class="table-bg">
                             <tr>
-                                <th>Trans. Ref ID</th>
-                                 <th style="width:150px;">Profile/Order ID</th>
-                                <th>Member ID</th>
-                                <th>Completed By</th>
+                                <th>Trans ID</th>
                                 <th>Service Type</th>
                                 <th>Transaction Date</th>
-                                <th>Transaction Value</th>
+                                <th>Transaction Value (Inc. GST)</th>
                                 <th>Card</th>
+                                <th>Member ID</th>
+                                <th>Completed By</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
-
                         </tbody>
-
-                        <tr>
-                            <th colspan="8" class="border-0"></th>
-                        </tr>
-                        <tfoot class="bg-first t-foot">
-                            <tr>
-                                <th colspan="3" class="text-left border-0">Server time: <span
-                                        class="serverTime">{{ date('d-m-Y h:i a') }}</span></th>
-                                <th colspan="2" class="text-center border-0">Refresh time:<span class="refreshSeconds">
-                                        15</span></th>
-                                <th colspan="4" class="text-right border-0" style="text-align: right!important;">Up time:
-                                    <span class="uptimeClass">{{ getAppUptime() }}</span>
-                                </th>
-                            </tr>
-                        </tfoot>
-
                     </table>
                 </div>
             </div>
@@ -117,10 +99,10 @@
         var table = $('#transactionSummaryTable').DataTable({
             serverSide: true,
             processing: true,
-            pageLength: 25,
+            pageLength: `{{$datatable_entries}}`,
             language: {
                 zeroRecords: "There is no record of the search criteria you entered.",
-                searchPlaceholder: "Search by Ref, Member Id, Service Type, Card"
+                searchPlaceholder: "Search by Trans ID, Member Id, Service Type, Card"
             },
             ajax: {
                 url: "{{ route('admin.payment.transaction_summary.datatable') }}"
@@ -133,9 +115,30 @@
                     defaultContent: 'NA'
                 },
                 {
-                    data: 'profile_product_ref',
-                    name: 'profile_product_ref',
-                    searchable: false,
+                    data: 'service',
+                    name: 'service',
+                    searchable: true,
+                    orderable: false,
+                    defaultContent: 'NA'
+                },
+                {
+                    data: 'transaction_at',
+                    name: 'created_at',
+                    searchable: true,
+                    orderable: true,
+                    defaultContent: 'NA'
+                },
+                {
+                    data: 'total_payable_amount',
+                    name: 'total_payable_amount',
+                    searchable: true,
+                    orderable: false,
+                    defaultContent: 'NA'
+                },
+                {
+                    data: 'card',
+                    name: 'card',
+                    searchable: true,
                     orderable: false,
                     defaultContent: 'NA'
                 },
@@ -154,34 +157,6 @@
                     defaultContent: 'NA'
                 },
                 {
-                    data: 'service',
-                    name: 'service',
-                    searchable: true,
-                    orderable: false,
-                    defaultContent: 'NA'
-                },
-                {
-                    data: 'transaction_at',
-                    name: 'created_at',
-                    searchable: true,
-                    orderable: true,
-                    defaultContent: 'NA'
-                },
-                {
-                    data: 'amount',
-                    name: 'amount',
-                    searchable: true,
-                    orderable: false,
-                    defaultContent: 'NA'
-                },
-                {
-                    data: 'card',
-                    name: 'card',
-                    searchable: true,
-                    orderable: false,
-                    defaultContent: 'NA'
-                },
-                {
                     data: 'action',
                     name: 'action',
                     searchable: false,
@@ -190,7 +165,7 @@
                     className: 'text-center'
                 }
             ],
-            order: [4, 'desc'] // created_at
+            order: [[0, 'desc']] // created_at
         });
 
         $('#view-listing').on('show.bs.modal', function(event) {
