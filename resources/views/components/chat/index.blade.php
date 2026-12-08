@@ -14,6 +14,7 @@ $chatConfig = [
 'avatarBase' => rtrim(asset(''), '/'),
 'routes' => [
 'members' => route('chat.members'),
+'calling' => route('chat.calling'),
 'conversations' => route('chat.index'),
 'messages' => route('chat.messages', ['conversation' => '__ID__']),
 'read' => route('chat.read', ['conversation' => '__ID__']),
@@ -145,8 +146,10 @@ $chatAssetVersion = @filemtime(public_path('chat-build/js/chat.js')) ?: time();
                 <button id="chatSearchBtn" title="Search messages">
                     <i class="bi bi-search"></i>
                 </button>
-                <button type="button" id="audioCallBtn" title="Audio call"><i class="bi bi-telephone-fill"></i></button>
-                <button type="button" id="videoCallBtn" title="Video call"><i class="bi bi-camera-video-fill"></i></button>
+                @if(config('chat.calling_enabled'))
+                    <button type="button" id="audioCallBtn" title="Audio call" style="display:none"><i class="bi bi-telephone-fill"></i></button>
+                    <button type="button" id="videoCallBtn" title="Video call" style="display:none"><i class="bi bi-camera-video-fill"></i></button>
+                @endif
 
                 <!-- FULLSCREEN BUTTON -->
                 <button type="button" id="toggleFullscreenBtn" title="Full Screen">
@@ -171,8 +174,10 @@ $chatAssetVersion = @filemtime(public_path('chat-build/js/chat.js')) ?: time();
                             Clear Chat
                         </button>
 
-                        <div class="dropdown-divider"></div>
-
+                        @if(config('chat.calling_enabled'))
+                            <div class="dropdown-divider"></div>
+                            <button type="button" id="callingToggleBtn"><i class="bi bi-telephone"></i> Enable Calling</button>
+                        @endif
                         <button id="blockUserBtn" class="danger-option">
                             <i class="bi bi-slash-circle"></i>
                             Block User
