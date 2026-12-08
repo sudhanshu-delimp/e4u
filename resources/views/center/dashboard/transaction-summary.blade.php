@@ -45,7 +45,7 @@
                 <table class="table w-100" id="transactionSummaryTable">
                     <thead class="table-bg">
                         <tr>
-                            <th>Ref</th>
+                            <th>Trans ID</th>
                             <th>Service Type</th>
                             <th>Transaction Date</th>
                             <th>Transaction Value (Inc. GST)</th>
@@ -86,19 +86,8 @@
         lengthMenu: `{{config('app.paginate_range')}}`.split(','),
         "language": {
             "zeroRecords": "There is no record of the search criteria you entered.",
-            searchPlaceholder: "Search by Ref, Service Type, Card"
+            searchPlaceholder: "Search by Trans ID, Service Type, Card"
         },
-        initComplete: function() {
-            //  if ($('#returnToReportBtn').length === 0) {
-            //      $('.dataTables_filter').append(
-            //          '<button id="returnToReportBtn" class="create-tour-sec my-3">Return to Report</button>'
-            //      );
-            //  }
-            $('#returnToReportBtn').on('click', function() {
-                table.search('').draw();
-            });
-        },
-
         ajax: {
             url: "{{ route('center.transaction_summary.datatable') }}",
             data: function(d) {
