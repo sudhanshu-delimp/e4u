@@ -20,6 +20,11 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use App\Events\MessageChanged;
 use App\Models\Notification;
+use App\Events\CallOffer;
+use App\Events\CallingChanged;
+use App\Events\CallLogged;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 
 class ChatController extends Controller
 {
@@ -1417,6 +1422,7 @@ class ChatController extends Controller
             'id'              => $m->id,
             'conversation_id' => $m->conversation_id,
             'sender_id'       => $m->sender_id,
+            'call' => $m->meta ? json_decode($m->meta, true) : null,
             'body'            => $deleted ? null : $m->body,
             'type'            => $m->type,
             'deleted'         => $deleted,
@@ -1443,5 +1449,182 @@ class ChatController extends Controller
                 'url'  => route('chat.attachment', ['attachment' => $a->id], false),
             ])->values()->all(),
         ];
+    }
+
+
+    /**
+     * Start an audio or video call: check the two users may talk,
+     * then ring the other person. The call itself runs browser to browser.
+     */
+    public function call(Request $request, int $conversation): JsonResponse
+    {
+        $me   = $request->user();
+        $conv = $this->conversationFor($me->id, $conversation);
+
+        $data = $request->validate([
+            'kind' => 'required|in:audio,video',
+            'sdp'  => 'required|string|max:20000',
+        ]);
+
+        // Same way the other user is found in send()
+        $otherId = (int) ($conv->user_one_id == $me->id ? $conv->user_two_id : $conv->user_one_id);
+        abort_unless(
+            $this->callingEnabled($me->id) && $this->callingEnabled($otherId),
+            403,
+            'Calling must be enabled by both users.'
+        );
+
+        // TODO: also run the same eligibility / block checks that send() runs before it broadcasts
+        $blocked = DB::table('chat_blocks')
+            ->where(fn($q) => $q->where('blocker_id', $me->id)->where('blocked_id', $otherId))
+            ->orWhere(fn($q) => $q->where('blocker_id', $otherId)->where('blocked_id', $me->id))
+            ->exists();
+
+        abort_if($blocked, 403, 'You cannot call this user.');
+
+        $callId = (string) Str::uuid();
+        Cache::put('chatcall:' . $callId, [
+            'caller_id'       => (int) $me->id,
+            'callee_id'       => $otherId,
+            'conversation_id' => (int) $conv->id,
+            'kind'            => $data['kind'],
+        ], now()->addHours(6));
+
+        broadcast(new CallOffer([
+            'call_id'         => $callId,
+            'caller_id'       => (int) $me->id,
+            'callee_id'       => $otherId,
+            'conversation_id' => (int) $conv->id,
+            'kind'            => $data['kind'],
+            'sdp'             => $data['sdp'],
+            'from'            => [
+                'id'     => (int) $me->id,
+                'name'   => ChatState::displayName($me),
+                'avatar' => $me->avatar_img,
+                'color'  => ChatState::color($me->state_id),
+            ],
+        ], $otherId));
+
+        return response()->json(['call_id' => $callId]);
+    }
+
+
+    
+
+    public function callLog(Request $request, int $conversation): JsonResponse
+    {
+        $me   = $request->user();
+        $conv = $this->conversationFor($me->id, $conversation);
+
+        $data = $request->validate([
+            'call_id' => 'required|string|max:64',
+            'outcome' => 'required|in:ended,declined,busy,cancelled,no_answer,missed,error',
+            'seconds' => 'nullable|integer|min:0|max:86400',
+        ]);
+
+        $info = Cache::get('chatcall:' . $data['call_id']);
+
+        abort_unless(
+            $info
+            && (int) $info['conversation_id'] === (int) $conv->id
+            && in_array((int) $me->id, [(int) $info['caller_id'], (int) $info['callee_id']], true),
+            404
+        );
+
+        if (! Cache::add('chatcalllog:' . $data['call_id'], 1, now()->addHours(6))) {
+            return response()->json(['logged' => false]);
+        }
+
+        $kind    = $info['kind'] === 'video' ? 'video' : 'audio';
+        $seconds = (int) ($data['seconds'] ?? 0);
+
+        $status = $seconds > 0 ? 'answered' : match ($data['outcome']) {
+            'declined' => 'declined',
+            'busy'     => 'busy',
+            'error'    => 'failed',
+            default    => 'missed', // cancelled, no answer, ended before it connected
+        };
+
+        $body = match ($status) {
+            'answered' => ucfirst($kind) . ' call · ' . sprintf('%02d:%02d', intdiv($seconds, 60), $seconds % 60),
+            'missed'   => 'Missed ' . $kind . ' call',
+            'declined' => ucfirst($kind) . ' call declined',
+            'busy'     => ucfirst($kind) . ' call · user busy',
+            default    => ucfirst($kind) . ' call failed',
+        };
+
+        $message = new ChatMessage();
+        $message->forceFill([
+            'conversation_id' => $conv->id,
+            'sender_id'       => $info['caller_id'],
+            'body'            => $body,
+            'meta'            => json_encode(['kind' => $kind, 'status' => $status, 'seconds' => $seconds]),
+        ])->save();
+
+        // Keep the chat list order and preview right (only the columns that exist)
+        foreach (['last_message_id' => $message->id, 'last_message_at' => now()] as $column => $value) {
+            if (Schema::hasColumn('chat_conversations', $column)) {
+                $conv->{$column} = $value;
+            }
+        }
+
+        $conv->save();
+
+        $payload = $this->payload($message->load('attachments'));
+
+        broadcast(new CallLogged($payload, [(int) $info['caller_id'], (int) $info['callee_id']]));
+
+        return response()->json(['logged' => true]);
+    }
+
+    private function callingEnabled(int $userId): bool
+    {
+        return (bool) DB::table('chat_user_settings')->where('user_id', $userId)->value('calling_enabled');
+    }
+
+    /** My setting, and which of the people I chat with have calling enabled */
+    public function calling(Request $request): JsonResponse
+    {
+        $me = $request->user();
+
+        $peerIds = DB::table('chat_conversations')
+            ->where('user_one_id', $me->id)->orWhere('user_two_id', $me->id)
+            ->get(['user_one_id', 'user_two_id'])
+            ->map(fn($c) => (int) ($c->user_one_id == $me->id ? $c->user_two_id : $c->user_one_id))
+            ->unique()->values()->all();
+
+        $enabled = DB::table('chat_user_settings')
+            ->whereIn('user_id', $peerIds)->where('calling_enabled', 1)
+            ->pluck('user_id')->map(fn($id) => (int) $id)->all();
+
+        return response()->json([
+            'mine'  => $this->callingEnabled($me->id),
+            'peers' => $enabled,
+        ]);
+    }
+
+    /** Turn calling on or off for me */
+    public function setCalling(Request $request): JsonResponse
+    {
+        $me      = $request->user();
+        $enabled = $request->boolean('enabled');
+
+        DB::table('chat_user_settings')->updateOrInsert(
+            ['user_id' => $me->id],
+            ['calling_enabled' => $enabled, 'updated_at' => now()]
+        );
+
+        // Tell the people I chat with, so their call icons update at once
+        $partners = DB::table('chat_conversations')
+            ->where('user_one_id', $me->id)->orWhere('user_two_id', $me->id)
+            ->get(['user_one_id', 'user_two_id'])
+            ->map(fn($c) => (int) ($c->user_one_id == $me->id ? $c->user_two_id : $c->user_one_id))
+            ->unique()->values()->all();
+
+        if ($partners) {
+            broadcast(new CallingChanged((int) $me->id, $enabled, $partners));
+        }
+
+        return response()->json(['enabled' => $enabled]);
     }
 }
