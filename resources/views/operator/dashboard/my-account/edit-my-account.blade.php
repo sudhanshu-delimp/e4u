@@ -14,8 +14,6 @@
 @endsection
 @section('content')
     <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4 opr-console">
-        <!--middle content start here-->
-        <!-- Page Heading -->
         <div class="row">
             @php
                 $agreementDate = '';
@@ -89,28 +87,24 @@
                 </div>
             </div>
         </div>
-        {{-- end --}}
         <div class="row">
 
             <div class="col-md-12 commanAlert"></div>
-
             <!-- ALERT MESSAGE -->
             <div class="col-md-12 mb-3">
                 <div id="formAlert" class="alert d-none rounded" role="alert"></div>
             </div>
             <div class="col-md-12 mb-5">
-                <div id="accordion" class="myacording-design">
-                   
+                <div id="accordion" class="myacording-design">                   
                     <div class="card common-card">
                         <div class="card-header">
                             <a class="card-link" data-toggle="collapse" href="#Abbreviations" aria-expanded="true">
                                 About Me
                             </a>
                         </div>
-                        <div id="Abbreviations" class="collapse" data-parent="#accordion" style="">
+                        <div id="Abbreviations" class="collapse" data-parent="#accordion">
                             <div class="card-body">
-                                <!-- content area -->
-                                <form id="userProfile" class="v-form-design"
+                                <form id="userProfile" class="common-form"
                                     action="{{ route('operator.staff.account.update', [$staff->id]) }}" method="POST">
                                     @csrf
                                     <!-- Start Personal Details -->
@@ -120,43 +114,34 @@
                                             <h5 class="border-bottom pb-1 text-blue-primary">Personal Details</h5>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-10 px-0">
-                                            <div class="row">
-                                                <div class="col-md-6">
+                                    <div class="row inner-row">
+                                        <div class="col-md-12">
+                                            <div class="inner-field-row">
                                                     <div class="form-group">
                                                         <label for="name" class="my-agent">Full name</label>
-                                                        <span class="form-control form-back">{{ $staff->name }}</span>
+                                                        <input class="form-control" value=" {{$staff->name }}" disabled>
                                                     </div>
-                                                </div>
-                                                <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label for="address" class="my-agent">Address</label>
-                                                        <input type="text" class="form-control rounded-0"
+                                                        <input type="text" class="form-control"
                                                             placeholder="Address" name="address" id="address"
                                                             value="{{ $staff_detail->address }}" >
                                                         <span class="text-danger error-address"></span>
                                                     </div>
-                                                </div>
-                                                <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label for="phone" class="my-agent">Mobile</label>
-                                                        <input type="text" class="form-control rounded-0"
+                                                        <input type="text" class="form-control"
                                                             placeholder="Phone" name="phone" id="phone"
                                                             value="{{ $staff->phone }}">
                                                         <span class="text-danger error-phone"></span>
                                                     </div>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="email">Email</label>
-                                                        <span class="form-control form-back">{{ $staff->email }}</span>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label for="gender">Gender </label>
-                                                        <span class="form-control form-back">{{ $gender }}</span>
+                                                        <input class="form-control" value="{{ $gender }}" disabled>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="email">Email</label>
+                                                        <input class="form-control" value="{{ $staff->email }}" disabled>
                                                     </div>
                                                 </div>
                                             </div>
@@ -166,54 +151,46 @@
 
                                     <!-- Start Next of Kin -->
                                     <div class="row">
-                                        <div class=" mb-3 w-100">
+                                        <div class="">
                                             <h5 class="border-bottom pb-1 text-blue-primary">Next of Kin (Emergency
                                                 Contact)</h5>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-10 px-0">
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="email" class="my-agent">Kin of Name</label>
-                                                        <input type="text" name="kin_name" id="kin_name"
-                                                            class="form-control rounded-0"
-                                                            placeholder="Kin of Name (optional)"
-                                                            value="{{ $staff_detail->kin_name }}">
-                                                        <span class="text-danger error-kin_name"></span>
-                                                    </div>
+                                    <div class="row inner-row">
+                                        <div class="col-md-12">
+                                            <div class="inner-field-row">
+                                                <div class="form-group">
+                                                    <label for="email" class="my-agent">Kin of Name</label>
+                                                    <input type="text" name="kin_name" id="kin_name"
+                                                        class="form-control rounded-0"
+                                                        placeholder="Kin of Name (optional)"
+                                                        value="{{ $staff_detail->kin_name }}">
+                                                    <span class="text-danger error-kin_name"></span>
                                                 </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="email" class="my-agent">Relationship</label>
-                                                        <input type="text" name="kin_relationship"
-                                                            id="kin_relationship" class="form-control rounded-0"
-                                                            placeholder="Relationship (optional)"
-                                                            value="{{ $staff_detail->kin_relationship }}">
-                                                        <span class="text-danger error-kin_relationship"></span>
-                                                    </div>
+                                                <div class="form-group">
+                                                    <label for="email" class="my-agent">Relationship</label>
+                                                    <input type="text" name="kin_relationship"
+                                                        id="kin_relationship" class="form-control rounded-0"
+                                                        placeholder="Relationship (optional)"
+                                                        value="{{ $staff_detail->kin_relationship }}">
+                                                    <span class="text-danger error-kin_relationship"></span>
                                                 </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="email" class="my-agent">Mobile</label>
-                                                        <input type="text" name="kin_mobile" id="kin_mobile"
-                                                            class="form-control rounded-0" placeholder="Mobile (optional)"
-                                                            value="{{ $staff_detail->kin_mobile }}">
-                                                        <span class="text-danger error-kin_mobile"></span>
-                                                    </div>
+                                                <div class="form-group">
+                                                    <label for="email" class="my-agent">Mobile</label>
+                                                    <input type="text" name="kin_mobile" id="kin_mobile"
+                                                        class="form-control rounded-0" placeholder="Mobile (optional)"
+                                                        value="{{ $staff_detail->kin_mobile }}">
+                                                    <span class="text-danger error-kin_mobile"></span>
                                                 </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="email" class="my-agent">Email</label>
-                                                        <input type="email" name="kin_email"
-                                                            class="form-control rounded-0" placeholder="Email (optional)"
-                                                            value="{{ $staff_detail->kin_email }}">
-                                                        <span class="text-danger error-kin_email"></span>
-                                                    </div>
+                                                <div class="form-group">
+                                                    <label for="email" class="my-agent">Email</label>
+                                                    <input type="email" name="kin_email"
+                                                        class="form-control rounded-0" placeholder="Email (optional)"
+                                                        value="{{ $staff_detail->kin_email }}">
+                                                    <span class="text-danger error-kin_email"></span>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div>                                        
                                     </div>
                                     <!-- End Next of Kin -->
 
@@ -223,54 +200,42 @@
                                             <h5 class="border-bottom pb-1 text-blue-primary">Other Details</h5>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-10 px-0">
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="email" class="my-agent">Security Level</label>
-                                                        <span
-                                                            class="form-control form-back">{{ $securityLevelName }}</span>
-                                                    </div>
+                                    <div class="row inner-row">
+                                        <div class="col-md-12">
+                                            <div class="inner-field-row">
+                                                <div class="form-group">
+                                                    <label for="email" class="my-agent">Security Level</label>
+                                                    <span
+                                                        class="form-control form-back">{{ $securityLevelName }}</span>
                                                 </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="email" class="my-agent">Position</label>
-                                                        <span class="form-control form-back">{{ $positionLabel }}</span>
-                                                    </div>
+                                                <div class="form-group">
+                                                    <label for="email" class="my-agent">Position</label>
+                                                    <span class="form-control form-back">{{ $positionLabel }}</span>
                                                 </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="email" class="my-agent">Territory</label>
-                                                        <span
-                                                            class="form-control form-back">{{ $staffCountryName }}</span>
-                                                    </div>
+                                                <div class="form-group">
+                                                    <label for="email" class="my-agent">Territory</label>
+                                                    <span
+                                                        class="form-control form-back">{{ $staffCountryName }}</span>
                                                 </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="email" class="my-agent">Commenced Date</label>
+                                                <div class="form-group">
+                                                    <label for="email" class="my-agent">Commenced Date</label>
 
-                                                        <span class="form-control form-back">
-                                                            {{ showDateWithFormat($staff_detail->commenced_date, 'd-m-Y') }}
-                                                        </span>
-                                                    </div>
+                                                    <span class="form-control form-back">
+                                                        {{ showDateWithFormat($staff_detail->commenced_date, 'd-m-Y') }}
+                                                    </span>
                                                 </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="email" class="my-agent">Employment
-                                                            Status</label>
-                                                        <span
-                                                            class="form-control form-back">{{ $employmentStatus }}</span>
-                                                    </div>
+                                                <div class="form-group">
+                                                    <label for="email" class="my-agent">Employment
+                                                        Status</label>
+                                                    <span
+                                                        class="form-control form-back">{{ $employmentStatus }}</span>
                                                 </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="email" class="my-agent">Employment
-                                                            Agreement?</label>
-                                                        <span class="form-control form-back">
-                                                            {{ ucfirst($staff_detail->employment_agreement) }}
-                                                        </span>
-                                                    </div>
+                                                <div class="form-group">
+                                                    <label for="email" class="my-agent">Employment
+                                                        Agreement?</label>
+                                                    <span class="form-control form-back">
+                                                        {{ ucfirst($staff_detail->employment_agreement) }}
+                                                    </span>
                                                 </div>
                                             </div>
                                         </div>
@@ -282,9 +247,9 @@
                                             <h5 class="border-bottom pb-1 text-blue-primary">Building Security</h5>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-10 px-0">
-                                            <div class="row">
+                                    <div class="row inner-row">
+                                        <div class="col-md-12">
+                                            <div class="inner-field-row">
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label for="email" class="my-agent">Access Code
@@ -317,10 +282,10 @@
 
                                     <!-- Start 2FA -->
 
-                                    <div class="row">
-                                        <div class="col-md-10 px-0">
+                                    <div class="row inner-row">
+                                        <div class="col-md-12">
                                             <p>&nbsp;</p>
-                                            <div class="row">
+                                            <div class="inner-field-row">
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                     <h5 class="border-bottom pb-1 text-blue-primary">Idle Time Preference</h5>
