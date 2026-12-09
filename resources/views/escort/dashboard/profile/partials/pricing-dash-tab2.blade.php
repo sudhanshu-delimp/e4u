@@ -49,7 +49,7 @@ $loginAccount = auth()->user();
                                 @php
                                 if(!empty(($listing['start_date'])))
                                 $daysDiff = Carbon\Carbon::parse($listing['end_date'])->diffInDays(Carbon\Carbon::parse($listing['start_date']))+1;
-                                list($discount, $rate) = calculateTotalFee($listing['membership'], $daysDiff, $loginAccount);
+                                list($discount, $rate) = ($type == 'extend') ? calculateTotalFee(membership_id: $listing['membership'], days: $daysDiff, userObject: $loginAccount, applyDiscount: false) : calculateTotalFee(membership_id: $listing['membership'], days: $daysDiff, userObject: $loginAccount);
                                 $fullFee = $rate + $discount;
                                 $totalAmount += $rate;
                                 @endphp

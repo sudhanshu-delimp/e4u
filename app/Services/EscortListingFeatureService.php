@@ -132,8 +132,8 @@ class EscortListingFeatureService
         $oldPurchase = $profileDetail->currentPurchase;
         $newPurchase = $oldPurchase->replicate();
 
-        list($usedDicount, $usedAmount) = calculateTotalFee($oldPurchase->membership, ($oldPurchase->days_number - $profileDetail->left_listing_days), $profileDetail->user);
-        list($dicount, $amount, $unitAmount, $unitDiscount) = calculateTotalFee($membershipId, $profileDetail->left_listing_days, $profileDetail->user);
+        list($usedDicount, $usedAmount) = calculateTotalFee(membership_id: $oldPurchase->membership, days: ($oldPurchase->days_number - $profileDetail->left_listing_days), userObject: $profileDetail->user);
+        list($discount, $amount, $unitAmount, $unitDiscount) = calculateTotalFee(membership_id: $membershipId, days: $profileDetail->left_listing_days, userObject: $profileDetail->user, applyDiscount: false);
 
         $today = Carbon::today($profileDetail->TimeZone);
         $startOfToady = $today->copy()->startOfDay()->setTimezone('UTC');

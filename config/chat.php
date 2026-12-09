@@ -26,7 +26,15 @@ return [
 
     'ice_servers' => [
         ['urls' => 'stun:stun.l.google.com:19302'],
-        ['urls' => 'stun:stun1.l.google.com:19302'],
+        ['urls' => 'stun:' . env('CHAT_TURN_HOST') . ':3478'],
+        [
+            'urls' => [
+                'turn:' . env('CHAT_TURN_HOST') . ':3478?transport=udp',
+                'turn:' . env('CHAT_TURN_HOST') . ':3478?transport=tcp',
+            ],
+            'username' => env('CHAT_TURN_USER'),
+            'credential' => env('CHAT_TURN_PASS'),
+        ],
     ],
     'calling_enabled' => env('CHAT_CALLING_ENABLED', false),
 
@@ -57,7 +65,7 @@ return [
     'admin_targets' => [0, 1, 2, 3, 4, 5, 6, 7, 9],
 
     'admin_types' => [1],
-    
+
 
     // Types that can NOT be blocked
     'unblockable' => [5, 1],

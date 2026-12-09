@@ -57,6 +57,7 @@ use App\Http\Controllers\Admin\StatisticsController;
 use App\Http\Controllers\Admin\Administration\SupportServicController;
 use App\Http\Controllers\Admin\EmailServiceController;
 use App\Http\Controllers\Admin\Management\ReportingController as ManagementReportingController;
+use App\Http\Controllers\Admin\Management\ViewerTemplateController;
 use App\Http\Controllers\Escort\PaymentController as EscortPaymentController;
 
 
@@ -678,10 +679,25 @@ Route::get('/management/notifications/shareholders-notifications', function () {
   return view('admin.management.notifications.shareholders.index');
 })->name('admin.shareholders-notifications');
 
-Route::get('/management/notifications/viewers-notifications', function () {
-  return view('admin.management.notifications.viewers.index');
-})->name('admin.viewers-notifications');
+ 
 
+Route::get(
+    '/management/notifications/viewers-notifications',
+    [ViewerTemplateController::class, 'index']
+)->name('admin.viewer-template');
+Route::get('/management/notifications/viewers-notifications/list',[ViewerTemplateController::class, 'list'])->name('admin.viewer-template.list');
+Route::post( '/management/notifications/viewers-notifications/store',[ViewerTemplateController::class, 'store'])->name('admin.viewer-template.store');
+Route::put('/viewer-template/{id}', [ViewerTemplateController::class, 'update'])
+    ->name('admin.viewer-template.update');
+
+    Route::patch('/viewer-template/{id}/status', [
+    ViewerTemplateController::class,
+    'updateStatus'
+])->name('admin.viewer-template.update-status');
+Route::get('/viewer-template/{id}/print', [
+    ViewerTemplateController::class,
+    'printPdf'
+])->name('admin.viewer-template.print');
 // end
 
 ################### PDF ###################

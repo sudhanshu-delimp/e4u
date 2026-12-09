@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Facades\Auth;
 //use Illuminate\Database\Eloquent\Model;
 use App\Models\Model;
 
@@ -13,6 +14,7 @@ class PaymentHistory extends Model
   protected $fillable = [
     'user_id',
     'completed_by',
+    'current_state_id',
     'ref_no',
     'service',
     'amount',
@@ -39,6 +41,15 @@ class PaymentHistory extends Model
     'paid_at' => 'datetime',
   ];
 
+  protected static function booted(): void
+  {
+      static::creating(function ($paymentHistory) {
+          if (Auth::check() && empty($paymentHistory->current_state_id)) {
+              $paymentHistory->current_state_id = Auth::user()->current_state_id;
+          }
+      });
+  }
+
   public function items()
   {
     return $this->hasMany(PaymentItem::class, 'payment_history_id');
@@ -47,6 +58,11 @@ class PaymentHistory extends Model
   public function user()
   {
     return $this->belongsTo(User::class, 'user_id');
+  }
+
+  public function currentState()
+  {
+      return $this->belongsTo(State::class, 'current_state_id');
   }
 
   public function completedByUser()

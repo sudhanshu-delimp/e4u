@@ -46,7 +46,7 @@ class PaymentController extends Controller
                 $checkout = session()->get('checkout');
                 foreach ($checkout as $startDate => $item) {
                     $daysDiff = Carbon::parse($item['end_date'])->diffInDays(Carbon::parse($item['start_date'])) + 1;
-                    list($total_discount, $total_rate, $normalRate, $discountRate, $appiedDiscountAmount) = calculateTotalFee($item['membership'], $daysDiff, $this->account);
+                    list($total_discount, $total_rate, $normalRate, $discountRate, $appiedDiscountAmount) = ($action=='extend') ? calculateTotalFee(membership_id: $item['membership'], days: $daysDiff, userObject: $this->account, applyDiscount: false) : calculateTotalFee(membership_id: $item['membership'], days: $daysDiff, userObject: $this->account);
                     $amount = $amount + $total_rate;
                 }
             }
@@ -467,7 +467,9 @@ class PaymentController extends Controller
                 $item['utc_start_time'] = $utcSartTime;
                 $item['utc_end_time'] = $utcEndTime;
                 $daysDiff = Carbon::parse($item['end_date'])->diffInDays(Carbon::parse($item['start_date'])) + 1;
-                list($total_discount, $total_rate, $normalRate, $discountRate, $appiedDiscountAmount) = calculateTotalFee($item['membership'], $daysDiff, $this->account);
+                list($total_discount, $total_rate, $normalRate, $discountRate, $appiedDiscountAmount) = ($action=='extend') ? calculateTotalFee(membership_id: $item['membership'], days: $daysDiff, userObject: $this->account, applyDiscount: false) : calculateTotalFee(membership_id: $item['membership'], days: $daysDiff, userObject: $this->account);
+
+             
                 $item['rate'] = $normalRate;
                 $item['discount_rate'] = $discountRate;
                 $item['total_rate'] = $normalRate * $daysDiff;

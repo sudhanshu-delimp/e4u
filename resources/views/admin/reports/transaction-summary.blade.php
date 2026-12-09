@@ -107,7 +107,8 @@
             ajax: {
                 url: "{{ route('admin.payment.transaction_summary.datatable') }}"
             },
-            columns: [{
+            columns: [
+                {
                     data: 'ref_no',
                     name: 'ref_no',
                     searchable: true,
