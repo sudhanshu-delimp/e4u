@@ -15,7 +15,6 @@ class PaymentHistory extends Model
     'user_id',
     'completed_by',
     'current_state_id',
-    'ref_no',
     'service',
     'amount',
     'wallet_amount',
