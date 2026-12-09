@@ -2389,10 +2389,13 @@ margin-right: 5px;
                                         @if($loop->first)
 
                                             <div class="main-photo img-box">
-
-                                                <a href="{{ $image['url'] }}"
-                                                class="glightbox image-wrapper"
-                                                data-gallery="escort-gallery">
+                                                    <a  
+                                                    href="{{ session('age_verified', false) ? $image['url'] : 'javascript:void(0)' }}"
+                                                    @if(!session('age_verified', false))
+                                                        onclick="openAgeVerificationModal(event)"
+                                                    @endif 
+                                                    class="glightbox image-wrapper"
+                                                    data-gallery="escort-gallery">
 
                                                     <img src="{{ $image['url'] }}" alt="main" >
 
@@ -2483,7 +2486,7 @@ margin-right: 5px;
                         </div>
                         <div class="tab-pane fade" id="menu2" role="tabpanel" aria-labelledby="contact-tab">
                             
-                            <div class="swiper mySwiper" id="dvSource">
+                            <!-- <div class="swiper mySwiper" id="dvSource">
                                 <div class="swiper-wrapper">
                                         @foreach($galleryVideos as $key=>$media) 
                                            <div class="swiper-slide">
@@ -2549,7 +2552,93 @@ margin-right: 5px;
                                 </div>    
                                 <div class="swiper-button-next"></div>
                                 <div class="swiper-button-prev"></div>
+                            </div> -->
+
+
+                            <div class="swiper mySwiper" id="dvSource">
+    <div class="swiper-wrapper">
+        @foreach($galleryVideos as $key => $media)
+            @php
+                // Adjust this condition if 18+ is per-media or session-wide
+                $isAdultContent = $media->is_18_plus ?? true;
+                $isAgeVerified = session('age_verified', false);
+                $canWatch = !$isAdultContent || $isAgeVerified;
+            @endphp
+
+            <div class="swiper-slide">
+                <div id="dm_{{ $key }}" class="w-100 video-wrapper">
+                    @if($canWatch)
+                        <video style="z-index: 1" controls id="videoId_{{ $key }}" src="{{ asset($media->path) }}">
+                            <source src="{{ asset($media->path) }}" type="video/mp4">
+                        </video>
+
+                        {{-- Screenshot Button --}}
+                        <span
+                            type="button"
+                            class="video-screenshot-btn"
+                            data-video-id="videoId_{{ $key }}"
+                        >
+                            <svg width="24px" height="24px" class="screeenshot-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#ffffff">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <path d="M3 8H2V4.5A2.5 2.5 0 0 1 4.5 2H8v1H4.5A1.5 1.5 0 0 0 3 4.5zm1.5 14A1.5 1.5 0 0 1 3 20.5V17H2v3.5A2.5 2.5 0 0 0 4.5 23H8v-1zM22 20.5a1.5 1.5 0 0 1-1.5 1.5H17v1h3.5a2.5 2.5 0 0 0 2.5-2.5V17h-1zM20.5 2H17v1h3.5A1.5 1.5 0 0 1 22 4.5V8h1V4.5A2.5 2.5 0 0 0 20.5 2zM14 7h4v4h1V6h-5zm-7 4V7h4V6H6v5zm11 3v4h-4v1h5v-5zm-7 4H7v-4H6v5h5z"></path>
+                                    <path fill="none" d="M0 0h24v24H0z"></path>
+                                </g>
+                            </svg>
+                            <p class="scr-tooltip">Take Screenshot</p>
+                        </span>
+
+                        {{-- Screenshot Preview --}}
+                        <div class="screenshot-preview" id="screenshotPreview_{{ $key }}">
+                            <img
+                                class="screenshot-image"
+                                id="screenshotImage_{{ $key }}"
+                                src=""
+                                alt="Screenshot Preview"
+                            >
+
+                            <div class="screenshot-actions">
+                                <button type="button" class="screenshot-cancel" data-key="{{ $key }}">
+                                    Cancel
+                                </button>
+                                <button type="button" class="screenshot-copy" data-key="{{ $key }}">
+                                    Copy
+                                </button>
+                                <button type="button" class="screenshot-save" data-key="{{ $key }}">
+                                    Save
+                                </button>
                             </div>
+                        </div>
+                    @else
+                        {{-- Thumbnail Gate for Unverified 18+ Content --}}
+                        <a
+                            href="javascript:void(0)"
+                            onclick="openAgeVerificationModal(event, {{ $key }})"
+                            class="video-thumbnail d-block position-relative"
+                        >
+                            <img
+                                src="https://thumbs.dreamstime.com/b/adults-plus-sensitive-content-explicit-video-vector-stock-illustration-adults-plus-sensitive-content-explicit-video-254465481.jpg"
+                                alt="18+ Restricted Video"
+                                class="w-100"
+                            >
+                            <div class="age-gate-overlay">
+                                <span class="badge bg-danger">18+</span>
+                                <span>Verify age to watch</span>
+                            </div>
+                        </a>
+                    @endif
+                </div>
+            </div>
+        @endforeach
+    </div>
+
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+</div>
+
+
+
                         </div>
                     </div>
 
@@ -2651,6 +2740,8 @@ margin-right: 5px;
 
 
 
+   
+
 @endsection
 @push('scripts')
 
@@ -2666,6 +2757,21 @@ margin-right: 5px;
 <script src="{{ asset('assets/app/lightbox/js/script.js') }}"> </script>
 
 <script>
+
+    //  function openAgeVerificationModal(event) {
+    //         event.preventDefault();
+    //         $('#ageVerificationModal').modal('show');
+    //     }
+
+
+    function openAgeVerificationModal(event, key = null) {
+        if (event) {
+            event.preventDefault();
+        }
+        const returnUrl = encodeURIComponent(window.location.href);
+        window.location.href = "{{ route('age.verification') }}?redirect=" + returnUrl;
+    }
+
 document.addEventListener('click', async function (e) {
 
     /*
