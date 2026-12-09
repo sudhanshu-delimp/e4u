@@ -24,8 +24,6 @@ text-align: center;
 @endsection
 @section('content')
 <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-   <!--middle content end here-->
-   {{-- Page Heading   --}}
    <div class="row">
       <div class="d-flex align-items-center justify-content-between col-md-12">
             <div class="custom-heading-wrapper">
@@ -41,8 +39,8 @@ text-align: center;
                </div>
             @endif
       </div>
-      <div class="col-md-12 mb-4">
-         <div class="card collapse" id="notes" style="">
+      <div class="col-md-12">
+         <div class="card collapse" id="notes">
             <div class="card-body">
               <h3 class="NotesHeader"><b>Notes:</b></h3>
                <ol>
@@ -59,7 +57,6 @@ text-align: center;
          </div>
       </div>
    </div>
-   {{-- end --}}
 
     @if($lists->isNotEmpty())
    <div class="row">

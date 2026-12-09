@@ -493,7 +493,7 @@ p {
 }
 .sidebar .nav-item .nav-link {
     max-width: 16rem;
-    width: 95%;
+    width: 99%;
 }
 
 span.menu-active {
@@ -6812,6 +6812,7 @@ div.myacording-design .card .card-body p {
 
 .request-active {
     color: #027f00 !important;
+    font-weight: 600;
 }
 
 form.v-form-design .form-group {
@@ -8967,8 +8968,10 @@ table#myTable\ price-sec {
     height: 8px;
     border-right: 2px solid #173a61;
     border-bottom: 2px solid #173a61;
+} 
+.national .select2-container .select2-selection--single .select2-selection__rendered {
+    overflow: visible;
 }
-
 .stage span {
     width: 30% !important;
 }
@@ -11201,7 +11204,11 @@ td {
 
 @media(max-width: 1360px) {
     .topbar-logged-in-user-data .d-user-info {
-        max-width: 295px;
+        max-width: 350px;
+        overflow-x: auto;
+        cursor: grab;
+        user-select: none;
+    
     }
 
     .escort_header_top_menu,

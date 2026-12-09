@@ -10894,13 +10894,13 @@
         }
         .sidebar .nav-item .collapse,
         .sidebar .nav-item .collapsing {
-            margin: 0 1rem
+            margin: 0 0 0 1rem
         }
         .sidebar .nav-item .nav-link {
             display: block;
             width: 100%;
             text-align: left;
-            padding: 0.2rem 0rem .2rem 1rem;
+            padding: 0.2rem 0rem .2rem .5rem;
             width: 14rem
         }
         .sidebar .nav-item .nav-link i {

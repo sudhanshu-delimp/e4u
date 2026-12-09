@@ -32,8 +32,7 @@
         overflow-wrap: break-word;
     }
 </style>
-    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-        <!--middle content-->
+    <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4" id="common-container">
         <div class="row">
             <div class="custom-heading-wrapper col-md-12">
                 <h1 class="h1">Feedback</h1>
@@ -114,20 +113,20 @@
         <div class="row">
             <div class="col-md-12 ">
                 <div class="table-responsive common-card">
-                                    <table class="table w-100" id="feedbackReportTable">
-                                        <thead class="table-bg">
-                                            <tr>
-                                                <th scope="col">Ref </th>
-                                                <th scope="col">Date</th>
-                                                <th scope="col">Subject</th>
-                                                <th scope="col">Email</th>
-                                                <th scope="col">Status</th>
-                                                <th scope="col" class="text-center">Action</th>
-                                            </tr>
-                                        </thead>
+                    <table class="table w-100" id="feedbackReportTable">
+                        <thead class="table-bg">
+                            <tr>
+                                <th scope="col">Ref </th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Subject</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Status</th>
+                                <th scope="col" class="text-center">Action</th>
+                            </tr>
+                        </thead>
 
-                                    </table>
-                                </div>
+                    </table>
+                </div>
             </div>
 
             <div class="col-md-12" id="print-feedback-report">
@@ -375,23 +374,55 @@
 
 
 
+        // $(document).on('click', '.view-feedback-btn', function(e) {
+        //     e.preventDefault();
+        //     var feedbackId = $(this).data('id');
+        //     $("#printReportId").val(feedbackId);
+        //     let routeUrl = '{{route("admin.feedback-reports-ajax")}}';
+        //     $("#print-feedback-report")
+        //         .stop(true, true)
+        //         .slideUp(0)
+        //         .slideDown(800);
+
+        //     $('html, body').animate({
+        //         scrollTop: $("#print-feedback-report").offset().top
+        //     }, 500);
+
+        //     viewFeedbackReportAjax(feedbackId, routeUrl);
+        // });
+
         $(document).on('click', '.view-feedback-btn', function(e) {
-            e.preventDefault();
-            var feedbackId = $(this).data('id');
-            $("#printReportId").val(feedbackId);
-            let routeUrl = '{{route("admin.feedback-reports-ajax")}}';
-            $("#print-feedback-report")
-                .stop(true, true)
-                .slideUp(0)
-                .slideDown(800);
+                e.preventDefault();
 
-            $('html, body').animate({
-                scrollTop: $("#print-feedback-report").offset().top
-            }, 500);
+                var feedbackId = $(this).data('id');
+                $("#printReportId").val(feedbackId);
+                let routeUrl = '{{ route("admin.feedback-reports-ajax") }}';
 
-            viewFeedbackReportAjax(feedbackId, routeUrl);
+                viewFeedbackReportAjax(feedbackId, routeUrl);
 
-        });
+                $("#print-feedback-report")
+                    .stop(true, true)
+                    .hide()
+                    .slideDown(500, function() {
+                        var $container = $('#common-container');
+
+                        if ($container.length && $container[0].scrollHeight > $container[0].clientHeight && $container.css('overflow-y') !== 'visible') {
+                            var maxScroll = $container[0].scrollHeight - $container[0].clientHeight;
+                            var targetScroll = Math.max(0, maxScroll - 250);
+
+                            $container.stop(true).animate({
+                                scrollTop: targetScroll
+                            }, 1200, 'swing');
+                        } else {
+                            var maxPageScroll = $(document).height() - $(window).height();
+                            var targetPageScroll = Math.max(0, maxPageScroll - 250);
+
+                            $('html, body').stop(true).animate({
+                                scrollTop: targetPageScroll
+                            }, 1200, 'swing');
+                        }
+                    });
+            });
 
         function viewFeedbackReportAjax(feedbackId, routeUrl) {
             $.ajax({

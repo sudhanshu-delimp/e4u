@@ -109,7 +109,7 @@ class GlobalMonitoringController extends Controller
             }
         }
 
-        $actionButtons = `<div class="dropdown no-arrow ml-3">
+        $actionButtons = `<div class="dropdown no-arrow">
                                     <input type="hidden" class="tortalRecords" value="` . count($dataTableData) . `">
                                     <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
                                         data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -358,7 +358,7 @@ class GlobalMonitoringController extends Controller
             }
         }
 
-        $actionButtons = `<div class="dropdown no-arrow ml-3">
+        $actionButtons = `<div class="dropdown no-arrow">
                                     <input type="hidden" class="tortalRecords" value="` . $recordTotal . `">
                                     <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
                                         data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">

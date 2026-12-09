@@ -20,6 +20,11 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use App\Events\MessageChanged;
 use App\Models\Notification;
+use App\Events\CallOffer;
+use App\Events\CallingChanged;
+use App\Events\CallLogged;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 
 class ChatController extends Controller
 {
@@ -61,7 +66,7 @@ class ChatController extends Controller
         'mpg'  => ['video', 'video/mpeg'],
         'mpeg' => ['video', 'video/mpeg'],
 
-                // Documents
+        // Documents
         'pdf'  => ['document', 'application/pdf'],
         'doc'  => ['document', 'application/msword'],
         'docx' => ['document', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
@@ -235,7 +240,7 @@ class ChatController extends Controller
                 ],
                 'last'         => $last ? [
                     'preview'    => $this->preview($last),
-                    'created_at' => \Carbon\Carbon::parse($last->created_at)->toIso8601String(), 
+                    'created_at' => \Carbon\Carbon::parse($last->created_at)->toIso8601String(),
                     'mine'       => (int) $last->sender_id === $me->id,
                 ] : null,
                 'unread'       => (int) ($unread[$r->id] ?? 0),
@@ -252,12 +257,18 @@ class ChatController extends Controller
         // "australia" = any Australian state
         $isAustralian = fn($id) => in_array((int) $id, $australiaIds, true);
 
-                $adminTypes = config('chat.admin_types', []);
+        $adminTypes = config('chat.admin_types', []);
         $meIsAdmin  = in_array((int) $me->type, $adminTypes, true);
+        $meIsOperator = in_array((int) $me->type, config('chat.operator_types', []), true);
 
-        $data = $data->filter(function ($item) use ($location, $myLocation, $australiaIds, $meIsAdmin, $adminTypes) {
-            // The appointed Agent and E4U staff are listed under both radios, and staff see everyone
-            if ($item['is_appointed'] || $meIsAdmin || in_array($item['user']['type'], $adminTypes, true)) {
+        $data = $data->filter(function ($item) use ($location, $myLocation, $australiaIds, $meIsAdmin, $meIsOperator, $adminTypes) {
+            if (
+                $item['is_appointed']
+                || $meIsAdmin
+                || $meIsOperator
+                || in_array($item['user']['type'], $adminTypes, true)
+                || in_array((int) $item['user']['type'], config('chat.operator_types', []), true)
+            ) {
                 return true;
             }
 
@@ -313,10 +324,16 @@ class ChatController extends Controller
         $type = (int) $me->type;
 
         if ($type === (int) config('chat.types.agent')) {
-            // An Agent only sees advertisers who appointed them
-            $query->where('enabled', 1)->where(function ($q) use ($me) {
+            $agentCountry  = (int) DB::table('states')->where('id', (int) $me->state_id)->value('country_id');
+            $operatorTypes = array_map('strval', config('chat.operator_types', [7]));
+
+            // An Agent sees advertisers who appointed them, and the Operators of their country
+            $query->where('enabled', 1)->where(function ($q) use ($me, $agentCountry, $operatorTypes) {
                 $q->where('assigned_agent_id', $me->id)
-                    ->orWhereIn('id', DB::table('agent_escorts')->where('agent_id', $me->id)->pluck('escort_id'));
+                    ->orWhereIn('id', DB::table('agent_escorts')->where('agent_id', $me->id)->pluck('escort_id'))
+                    ->orWhere(function ($o) use ($agentCountry, $operatorTypes) {
+                        $o->whereIn('type', $operatorTypes)->where('country_id', $agentCountry);
+                    });
             });
         } elseif (in_array($type, [(int) config('chat.types.escort'), (int) config('chat.types.massage_center')], true)) {
             // An escort or massage centre sees viewers who have them in their Legbox, and their own Agent
@@ -331,6 +348,16 @@ class ChatController extends Controller
             });
         } elseif ($type === (int) config('chat.types.viewer')) {
             $query->whereIn('id', $this->eligibility->advertiserIdsIn($me));
+        } elseif (in_array($type, config('chat.operator_types', []), true)) {
+            $stateIds   = $this->eligibility->stateIdsOfCountry((int) $me->country_id);
+            $adminTypes = array_map('strval', config('chat.admin_types', []));
+
+            // An Operator sees Agents in their country, and E4U staff
+            $query->where('enabled', 1)->where(function ($q) use ($stateIds, $adminTypes) {
+                $q->where(function ($a) use ($stateIds) {
+                    $a->where('type', (string) config('chat.types.agent'))->whereIn('state_id', $stateIds);
+                })->orWhereIn('type', $adminTypes);
+            });
         }
 
 
@@ -350,6 +377,7 @@ class ChatController extends Controller
             'type',
             'last_online_at',
             'assigned_agent_id',
+            'operator_id',
         ]);
 
         $positions = DB::table('staff_details')->whereIn('user_id', $users->pluck('id'))->pluck('position', 'user_id');
@@ -522,7 +550,7 @@ class ChatController extends Controller
         $body = isset($input['body']) ? trim($input['body']) : '';
         $body = $body === '' ? null : $body;
 
-                // A reply must point to a message of this same chat
+        // A reply must point to a message of this same chat
         $replyTo = null;
 
         if (! empty($input['reply_to'])) {
@@ -638,10 +666,25 @@ class ChatController extends Controller
         return response()->json(['data' => $payload], 201);
     }
 
-        /**
+    /**
      * Alert Centre notification for a new message. Skipped when the chat is muted,
      * or when the person still has an unseen notification from the same sender.
      */
+    private function chatConsoleUrl(User $to, int $conversationId): ?string
+    {
+        $base = match ((int) $to->type) {
+            0    => route('user.viewer-messages', [], false),
+            1, 2 => route('admin.messages', [], false),
+            3    => route('escort.dashboard.agent-messages', [], false),
+            4    => '/center-dashboard/messages',
+            5    => route('agent.agent-messages', [], false),
+            7, 9 => route('operator.operator-messages', [], false),
+            default => null,
+        };
+
+        return $base ? $base . '?conversation=' . $conversationId : null;
+    }
+
     private function notifyNewMessage(User $from, User $to, ChatConversation $conv): void
     {
         try {
@@ -654,7 +697,11 @@ class ChatController extends Controller
                 return;
             }
 
-           $title = 'New message from ' . ChatState::displayName($from);
+            $text = 'New message from ' . e(ChatState::displayName($from));
+            $url  = $this->chatConsoleUrl($to, $conv->id);
+            $title = $url
+                ? '<a href="' . e($url) . '" style="color:inherit;text-decoration:none;display:block;">' . $text . '</a>'
+                : $text;
 
             $unseen = DB::table('notifications')
                 ->where('to_user', $to->id)
@@ -951,7 +998,7 @@ class ChatController extends Controller
     }
 
 
-        /**
+    /**
      * React to a message with one emoji. The same emoji again removes the reaction,
      * a different emoji replaces it.
      */
@@ -1119,10 +1166,31 @@ class ChatController extends Controller
 
 
     /**
-     * users.id of the Agents this escort or massage centre appointed.
+     * users.id of the contacts that are always in this person's list, at the top:
+     * the appointed Agent of an escort or massage centre, and the Operator of an Agent.
      */
     private function appointedAgentIds(User $user): array
     {
+
+
+        // An Agent's Operator (same country) is always listed, like an advertiser's appointed Agent
+        if ((int) $user->type === (int) config('chat.types.agent')) {
+            $country = (int) DB::table('states')->where('id', (int) $user->state_id)->value('country_id');
+
+            if (! $country) {
+                return [];
+            }
+
+            return User::query()
+                ->where('type', (string) config('chat.types.operator'))
+                ->where('country_id', $country)
+                ->where('enabled', 1)
+                ->limit(5)
+                ->pluck('id')
+                ->map(fn($id) => (int) $id)
+                ->all();
+        }
+
         if (in_array((int) $user->type, array_merge([(int) config('chat.types.agent')], config('chat.admin_types', [])), true)) {
             return [];
         }
@@ -1136,6 +1204,7 @@ class ChatController extends Controller
             ->all();
     }
 
+
     /**
      * The appointed Agent always has a chat in the list, so nobody has to search for them.
      * The chat cannot be deleted or archived, and its history is always shown.
@@ -1143,7 +1212,7 @@ class ChatController extends Controller
     private function ensureAgentChats(User $me): void
     {
         foreach ($this->appointedAgentIds($me) as $agentId) {
-            $agent = User::query()->find($agentId, ['id', 'type', 'assigned_agent_id']);
+            $agent = User::query()->find($agentId, ['id', 'type', 'assigned_agent_id', 'state_id', 'country_id']);
 
             if (! $agent || ! $this->eligibility->canStart($me, $agent)['ok']) {
                 continue;
@@ -1285,7 +1354,7 @@ class ChatController extends Controller
         };
     }
 
-        /**
+    /**
      * Work out whether an uploaded file is an image, a video or a document we accept.
      * Returns ['kind' => 'image|video|document', 'mime' => string, 'ext' => string, 'name' => string] or null.
      */
@@ -1298,8 +1367,15 @@ class ChatController extends Controller
 
         // SVG files and anything that can run as a page or a program are never accepted
         $blocked = [
-            'image/svg+xml', 'text/html', 'application/xhtml+xml', 'application/javascript', 'text/javascript',
-            'application/x-httpd-php', 'text/x-php', 'application/x-dosexec', 'application/x-executable',
+            'image/svg+xml',
+            'text/html',
+            'application/xhtml+xml',
+            'application/javascript',
+            'text/javascript',
+            'application/x-httpd-php',
+            'text/x-php',
+            'application/x-dosexec',
+            'application/x-executable',
         ];
 
         if ($ext === 'svg' || in_array($mime, $blocked, true)) {
@@ -1307,7 +1383,7 @@ class ChatController extends Controller
         }
 
         // Documents are accepted by their extension (servers report office files in many ways)
-                // Documents and audio (voice messages) are accepted by their extension
+        // Documents and audio (voice messages) are accepted by their extension
         if ($known && in_array($known[0], ['document', 'audio'], true)) {
             return ['kind' => $known[0], 'mime' => $known[1], 'ext' => $ext, 'name' => $name];
         }
@@ -1346,6 +1422,7 @@ class ChatController extends Controller
             'id'              => $m->id,
             'conversation_id' => $m->conversation_id,
             'sender_id'       => $m->sender_id,
+            'call' => $m->meta ? json_decode($m->meta, true) : null,
             'body'            => $deleted ? null : $m->body,
             'type'            => $m->type,
             'deleted'         => $deleted,
@@ -1356,7 +1433,7 @@ class ChatController extends Controller
                 'preview'   => $m->replyTo->trashed() ? '' : Str::limit($this->preview($m->replyTo), 120),
                 'deleted'   => $m->replyTo->trashed(),
             ] : null,
-            'reactions'       => $deleted ? [] : $m->reactions->map(fn ($r) => [
+            'reactions'       => $deleted ? [] : $m->reactions->map(fn($r) => [
                 'user_id' => (int) $r->user_id,
                 'emoji'   => $r->emoji,
             ])->values()->all(),
@@ -1372,5 +1449,182 @@ class ChatController extends Controller
                 'url'  => route('chat.attachment', ['attachment' => $a->id], false),
             ])->values()->all(),
         ];
+    }
+
+
+    /**
+     * Start an audio or video call: check the two users may talk,
+     * then ring the other person. The call itself runs browser to browser.
+     */
+    public function call(Request $request, int $conversation): JsonResponse
+    {
+        $me   = $request->user();
+        $conv = $this->conversationFor($me->id, $conversation);
+
+        $data = $request->validate([
+            'kind' => 'required|in:audio,video',
+            'sdp'  => 'required|string|max:20000',
+        ]);
+
+        // Same way the other user is found in send()
+        $otherId = (int) ($conv->user_one_id == $me->id ? $conv->user_two_id : $conv->user_one_id);
+        abort_unless(
+            $this->callingEnabled($me->id) && $this->callingEnabled($otherId),
+            403,
+            'Calling must be enabled by both users.'
+        );
+
+        // TODO: also run the same eligibility / block checks that send() runs before it broadcasts
+        $blocked = DB::table('chat_blocks')
+            ->where(fn($q) => $q->where('blocker_id', $me->id)->where('blocked_id', $otherId))
+            ->orWhere(fn($q) => $q->where('blocker_id', $otherId)->where('blocked_id', $me->id))
+            ->exists();
+
+        abort_if($blocked, 403, 'You cannot call this user.');
+
+        $callId = (string) Str::uuid();
+        Cache::put('chatcall:' . $callId, [
+            'caller_id'       => (int) $me->id,
+            'callee_id'       => $otherId,
+            'conversation_id' => (int) $conv->id,
+            'kind'            => $data['kind'],
+        ], now()->addHours(6));
+
+        broadcast(new CallOffer([
+            'call_id'         => $callId,
+            'caller_id'       => (int) $me->id,
+            'callee_id'       => $otherId,
+            'conversation_id' => (int) $conv->id,
+            'kind'            => $data['kind'],
+            'sdp'             => $data['sdp'],
+            'from'            => [
+                'id'     => (int) $me->id,
+                'name'   => ChatState::displayName($me),
+                'avatar' => $me->avatar_img,
+                'color'  => ChatState::color($me->state_id),
+            ],
+        ], $otherId));
+
+        return response()->json(['call_id' => $callId]);
+    }
+
+
+    
+
+    public function callLog(Request $request, int $conversation): JsonResponse
+    {
+        $me   = $request->user();
+        $conv = $this->conversationFor($me->id, $conversation);
+
+        $data = $request->validate([
+            'call_id' => 'required|string|max:64',
+            'outcome' => 'required|in:ended,declined,busy,cancelled,no_answer,missed,error',
+            'seconds' => 'nullable|integer|min:0|max:86400',
+        ]);
+
+        $info = Cache::get('chatcall:' . $data['call_id']);
+
+        abort_unless(
+            $info
+            && (int) $info['conversation_id'] === (int) $conv->id
+            && in_array((int) $me->id, [(int) $info['caller_id'], (int) $info['callee_id']], true),
+            404
+        );
+
+        if (! Cache::add('chatcalllog:' . $data['call_id'], 1, now()->addHours(6))) {
+            return response()->json(['logged' => false]);
+        }
+
+        $kind    = $info['kind'] === 'video' ? 'video' : 'audio';
+        $seconds = (int) ($data['seconds'] ?? 0);
+
+        $status = $seconds > 0 ? 'answered' : match ($data['outcome']) {
+            'declined' => 'declined',
+            'busy'     => 'busy',
+            'error'    => 'failed',
+            default    => 'missed', // cancelled, no answer, ended before it connected
+        };
+
+        $body = match ($status) {
+            'answered' => ucfirst($kind) . ' call · ' . sprintf('%02d:%02d', intdiv($seconds, 60), $seconds % 60),
+            'missed'   => 'Missed ' . $kind . ' call',
+            'declined' => ucfirst($kind) . ' call declined',
+            'busy'     => ucfirst($kind) . ' call · user busy',
+            default    => ucfirst($kind) . ' call failed',
+        };
+
+        $message = new ChatMessage();
+        $message->forceFill([
+            'conversation_id' => $conv->id,
+            'sender_id'       => $info['caller_id'],
+            'body'            => $body,
+            'meta'            => json_encode(['kind' => $kind, 'status' => $status, 'seconds' => $seconds]),
+        ])->save();
+
+        // Keep the chat list order and preview right (only the columns that exist)
+        foreach (['last_message_id' => $message->id, 'last_message_at' => now()] as $column => $value) {
+            if (Schema::hasColumn('chat_conversations', $column)) {
+                $conv->{$column} = $value;
+            }
+        }
+
+        $conv->save();
+
+        $payload = $this->payload($message->load('attachments'));
+
+        broadcast(new CallLogged($payload, [(int) $info['caller_id'], (int) $info['callee_id']]));
+
+        return response()->json(['logged' => true]);
+    }
+
+    private function callingEnabled(int $userId): bool
+    {
+        return (bool) DB::table('chat_user_settings')->where('user_id', $userId)->value('calling_enabled');
+    }
+
+    /** My setting, and which of the people I chat with have calling enabled */
+    public function calling(Request $request): JsonResponse
+    {
+        $me = $request->user();
+
+        $peerIds = DB::table('chat_conversations')
+            ->where('user_one_id', $me->id)->orWhere('user_two_id', $me->id)
+            ->get(['user_one_id', 'user_two_id'])
+            ->map(fn($c) => (int) ($c->user_one_id == $me->id ? $c->user_two_id : $c->user_one_id))
+            ->unique()->values()->all();
+
+        $enabled = DB::table('chat_user_settings')
+            ->whereIn('user_id', $peerIds)->where('calling_enabled', 1)
+            ->pluck('user_id')->map(fn($id) => (int) $id)->all();
+
+        return response()->json([
+            'mine'  => $this->callingEnabled($me->id),
+            'peers' => $enabled,
+        ]);
+    }
+
+    /** Turn calling on or off for me */
+    public function setCalling(Request $request): JsonResponse
+    {
+        $me      = $request->user();
+        $enabled = $request->boolean('enabled');
+
+        DB::table('chat_user_settings')->updateOrInsert(
+            ['user_id' => $me->id],
+            ['calling_enabled' => $enabled, 'updated_at' => now()]
+        );
+
+        // Tell the people I chat with, so their call icons update at once
+        $partners = DB::table('chat_conversations')
+            ->where('user_one_id', $me->id)->orWhere('user_two_id', $me->id)
+            ->get(['user_one_id', 'user_two_id'])
+            ->map(fn($c) => (int) ($c->user_one_id == $me->id ? $c->user_two_id : $c->user_one_id))
+            ->unique()->values()->all();
+
+        if ($partners) {
+            broadcast(new CallingChanged((int) $me->id, $enabled, $partners));
+        }
+
+        return response()->json(['enabled' => $enabled]);
     }
 }

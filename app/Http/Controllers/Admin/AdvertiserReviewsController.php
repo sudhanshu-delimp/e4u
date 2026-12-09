@@ -108,7 +108,7 @@ class AdvertiserReviewsController extends Controller
                 }
 
                 $statusActionHtml = '
-                <div class="dropdown no-arrow ml-3">
+                <div class="dropdown no-arrow">
                     <a class="dropdown-toggle update-review-status" href="#" role="button"
                         data-toggle="dropdown">
                         <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>

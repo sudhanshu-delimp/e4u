@@ -3,7 +3,7 @@
 <!-- Bootstrap Icons -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-<link rel="stylesheet" type="text/css" href="{{ asset('assets/dashboard/css/chat.css') }}">
+<link rel="stylesheet" type="text/css" href="{{ asset('assets/dashboard/css/chat.css?v1.02') }}">
 @endsection
 @section('content')
     <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">

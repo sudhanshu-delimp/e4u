@@ -42,7 +42,7 @@
                             <a class="card-link collapsed" data-toggle="collapse" href="#req{{$list->id}}" aria-expanded="false">
                                 <div class="d-flex align-items-center stat-detls gap-20 ">
                                     <div class="avatar history_avtar">
-                                        <img src="{{ $list->user->avatar_img ? asset('avatars/' . $list->user->avatar_img) : asset('assets/dashboard/img/no-image-light.png') }}" alt="avtar">
+                                        <img src="{{ $list->user->avatar_img ? asset('avatars/' . $list->user->avatar_img) : asset('avatars/default/default_escort.png') }}" alt="avtar">
                                     </div>
                                     <div class="ms-3">
                                         <h5 class=" normal_heading mb-0" style="color: var(--secondary-color)">

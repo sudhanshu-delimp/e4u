@@ -115,6 +115,8 @@ export function initChat(root) {
         detached: false,
         replyTo: null,
         recording: null,
+        callingMine: false,
+        callingPeers: new Set(),
     };
 
     /* ---------------------------------------------------
@@ -258,6 +260,7 @@ export function initChat(root) {
         renderHeader(null);
         renderMessages();
         updateBlockUi(null);
+        updateCallUi();
         setComposerEnabled(false);
         renderList();
     }
@@ -297,6 +300,7 @@ export function initChat(root) {
         }
 
         setComposerEnabled(!blocked);
+        updateCallUi()
     }
 
     function setComposerEnabled(enabled) {
@@ -496,8 +500,10 @@ export function initChat(root) {
         renderList();
         renderHeader(conv);
         renderMessages();
+        loadCalling()
         setComposerEnabled(true);
         updateBlockUi(conv);
+        updateCallUi();
         closeSidebarOnMobile();
 
         try {
@@ -909,9 +915,9 @@ export function initChat(root) {
         }
     }
 
-        /* ---------------------------------------------------
-       Reply and voice messages
-    --------------------------------------------------- */
+    /* ---------------------------------------------------
+   Reply and voice messages
+--------------------------------------------------- */
 
     function cancelReply() {
         state.replyTo = null;
@@ -1633,6 +1639,161 @@ export function initChat(root) {
         });
     });
 
+
+    // Call icons show only when both users have enabled calling
+    function updateCallUi() {
+        const conv = findConv(state.activeId);
+        const show = !!(conv
+            && state.callingMine
+            && state.callingPeers.has(Number(conv.user.id))
+            && !conv.blocked_by_me
+            && !conv.blocked_me);
+
+        ['audioCallBtn', 'videoCallBtn'].forEach((id) => {
+            const button = document.getElementById(id);
+
+            if (button) {
+                button.style.display = show ? '' : 'none';
+            }
+        });
+
+        const toggle = document.getElementById('callingToggleBtn');
+
+        if (toggle) {
+            toggle.innerHTML = '<i class="bi bi-telephone"></i> ' + (state.callingMine ? 'Disable Calling' : 'Enable Calling');
+        }
+    }
+
+    async function loadCalling() {
+        try {
+            const response = await fetch(config.routes.calling, {
+                headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                credentials: 'same-origin',
+            });
+
+            if (!response.ok) {
+                return;
+            }
+
+            const res = await response.json();
+
+            state.callingMine = !!res.mine;
+            state.callingPeers = new Set((res.peers || []).map(Number));
+            updateCallUi();
+        } catch (error) {
+            // The icons simply stay hidden
+        }
+    }
+
+    document.addEventListener('click', async (event) => {
+        if (!event.target.closest('#callingToggleBtn')) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const wrapper = document.querySelector('.more-wrapper');
+
+        if (wrapper) {
+            wrapper.classList.remove('open');
+        }
+
+        try {
+            const response = await fetch(config.routes.calling, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                    'X-CSRF-TOKEN': config.csrf,
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                body: JSON.stringify({ enabled: !state.callingMine }),
+            });
+
+            if (!response.ok) {
+                throw new Error('failed');
+            }
+
+            const res = await response.json();
+
+            state.callingMine = !!res.enabled;
+            updateCallUi();
+             await loadCalling();
+            notify(state.callingMine
+                ? 'Calling enabled. Call icons appear when the other user has enabled calling too.'
+                : 'Calling disabled.', 'success');
+        } catch (error) {
+            notify('Could not change the calling setting.', 'error');
+        }
+    }, true);
+
+    document.addEventListener('click', (event) => {
+        const callBtn = event.target.closest('#audioCallBtn, #videoCallBtn');
+
+        if (!callBtn) {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const conv = findConv(state.activeId);
+
+        if (!conv || !state.callingMine || !state.callingPeers.has(conv.user.id) || conv.blocked_by_me || conv.blocked_me) {
+            return;
+        }
+
+        window.dispatchEvent(new CustomEvent('chat:call', {
+            detail: {
+                conversation_id: conv.id,
+                kind: callBtn.id === 'videoCallBtn' ? 'video' : 'audio',
+                peer: conv.user,
+            },
+        }));
+    }, true);
+
+    socket.on('CallingChanged', (event) => {
+        if (!event) {
+            return;
+        }
+
+        const userId = Number(event.user_id);
+
+        if (userId === Number(me.id)) {
+            state.callingMine = !!event.enabled;
+        } else if (event.enabled) {
+            state.callingPeers.add(userId);
+        } else {
+            state.callingPeers.delete(userId);
+        }
+
+        updateCallUi();
+    });
+
+    socket.on('CallingChanged', (event) => {
+        if (event.enabled) {
+            state.callingPeers.add(Number(event.user_id));
+        } else {
+            state.callingPeers.delete(Number(event.user_id));
+        }
+
+        updateCallUi();
+    });
+
+    socket.on('CallLogged', (msg) => {
+        if (!msg) {
+            return;
+        }
+
+        if (msg.conversation_id === state.activeId) {
+            appendMessage(msg);
+            markRead(msg.conversation_id);
+        }
+
+        loadList();
+    });
+
     /* ---------------------------------------------------
        Events
        Capture-phase listeners run before the older static UI script,
@@ -1705,7 +1866,7 @@ export function initChat(root) {
             return;
         }
 
-                // Voice messages and replies
+        // Voice messages and replies
         if (target.closest('#voiceBtn')) {
             event.preventDefault();
             event.stopPropagation();
@@ -2008,7 +2169,7 @@ export function initChat(root) {
         el.fileInput.multiple = true;
     }
 
-        // Microphone button for voice messages, placed before the send button
+    // Microphone button for voice messages, placed before the send button
     if (el.sendBtn && el.sendBtn.parentNode) {
         const mic = document.createElement('button');
 
@@ -2063,6 +2224,7 @@ export function initChat(root) {
     setInterval(() => {
         if (!document.hidden) {
             loadList();
+            loadCalling();
         }
     }, 60000);
 
@@ -2072,7 +2234,7 @@ export function initChat(root) {
     });
 
     const fromHash = location.hash.match(/^#chat-(\d+)$/);
-
+    loadCalling();
     loadList().then(() => {
         if (fromHash) {
             openConversation(Number(fromHash[1]));

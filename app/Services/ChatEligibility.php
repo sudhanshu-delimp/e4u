@@ -55,11 +55,16 @@ class ChatEligibility
             return ['ok' => true, 'reason' => null];
         }
 
-        if ($this->permission->isAdmin($target)) {
+        if ($this->permission->isAdmin($target) && ! $this->isOperatorType($starter)) {
             return $this->deny('Only E4U staff can start a chat with staff.');
         }
 
+
         if (! $this->isAppointed($starter, $target)) {
+            if ($this->isOperatorAgentPair($starter, $target)) {
+                return $this->deny('Operators can only chat with their own Agents.');
+            }
+
             return $this->deny(
                 $this->isAgent($starter)
                     ? 'This advertiser has not appointed you as their Agent.'
@@ -77,6 +82,11 @@ class ChatEligibility
         }
 
         return ['ok' => true, 'reason' => null];
+    }
+
+    protected function isOperatorType(User $user): bool
+    {
+        return in_array((int) $user->type, config('chat.operator_types', []), true);
     }
 
     protected function isAgent(User $user): bool
@@ -110,11 +120,57 @@ class ChatEligibility
             return true;
         }
 
+        // Operator <-> Agent: the Agent must be in the Operator's country
+        if ($this->isOperatorAgentPair($a, $b)) {
+            $agent    = $this->isAgent($a) ? $a : $b;
+            $operator = $this->isAgent($a) ? $b : $a;
+
+            return $this->sameCountry($operator, $agent);
+        }
+
         // The Agent Console builds "My Escorts" from this table
         return DB::table('agent_escorts')
             ->where('agent_id', $agent->id)
             ->where('escort_id', $advertiser->id)
             ->exists();
+    }
+
+    protected function sameCountry(User $operator, User $agent): bool
+    {
+        $country = (int) $operator->country_id;
+
+        if ($country === 0 || ! (int) $agent->state_id) {
+            return false;
+        }
+
+        return DB::table('states')
+            ->where('id', (int) $agent->state_id)
+            ->where('country_id', $country)
+            ->exists();
+    }
+
+    public function stateIdsOfCountry(int $countryId): array
+    {
+        if ($countryId === 0) {
+            return [];
+        }
+
+        return DB::table('states')
+            ->where('country_id', $countryId)
+            ->pluck('id')
+            ->map(fn($id) => (int) $id)
+            ->all();
+    }
+
+    /**
+     * Is this an Operator <-> Agent pair?
+     */
+    protected function isOperatorAgentPair(User $a, User $b): bool
+    {
+        $types = config('chat.operator_types', [7]);
+
+        return (in_array((int) $a->type, $types, true) && $this->isAgent($b))
+            || (in_array((int) $b->type, $types, true) && $this->isAgent($a));
     }
 
     /**
