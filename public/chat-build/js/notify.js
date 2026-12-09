@@ -58,6 +58,13 @@ function initCalls(_ref) {
   (0,_render__WEBPACK_IMPORTED_MODULE_0__.configure)({
     avatarBase: cfg.avatarBase || ''
   });
+  // Temporary debug: shows whether calls are initialised and which socket events arrive
+  console.log('initCalls ready, me =', me, 'connected =', socket.connected);
+  if (typeof socket.onAny === 'function') {
+    socket.onAny(function (name, payload) {
+      return console.log('socket event', name, payload);
+    });
+  }
 
   // The single call this tab is part of (null when idle)
   var call = null;
@@ -764,6 +771,7 @@ function initCalls(_ref) {
     return _accept.apply(this, arguments);
   }
   socket.on('CallOffer', function (data) {
+    console.log('CallOffer received', data);
     if (!data || !data.call_id || !data.from || data.from.id === me) {
       return;
     }

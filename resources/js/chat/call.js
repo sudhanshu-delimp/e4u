@@ -49,6 +49,12 @@ export function initCalls({ socket, me, cfg }) {
     const iceServers = JSON.parse(cfg.ice || '[]') || [];
 
     configure({ avatarBase: cfg.avatarBase || '' });
+    // Temporary debug: shows whether calls are initialised and which socket events arrive
+    console.log('initCalls ready, me =', me, 'connected =', socket.connected);
+
+    if (typeof socket.onAny === 'function') {
+        socket.onAny((name, payload) => console.log('socket event', name, payload));
+    }
 
     // The single call this tab is part of (null when idle)
     let call = null;
@@ -731,6 +737,7 @@ export function initCalls({ socket, me, cfg }) {
     }
 
     socket.on('CallOffer', (data) => {
+         console.log('CallOffer received', data);
         if (!data || !data.call_id || !data.from || data.from.id === me) {
             return;
         }
