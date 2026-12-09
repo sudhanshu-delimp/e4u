@@ -4750,6 +4750,20 @@ tr.custom--row th:not(tr.custom--row th:last-child) {
 
 .dropdown-with-checkbox .dropdown-toggle:after {
     right: 7px;
+    top: 15px;
+    position: absolute;
+    border: none;
+    width: 7px;
+    height: 7px;
+    border-right: 1.7px solid #6e707e;
+    border-bottom: 1.7px solid #6e707e;
+    transform: rotate(45deg);
+
+    margin-left: -4px;
+    margin-top: -3px;
+}
+.inner-field-row .dropdown-with-checkbox .dropdown-toggle:after {
+    right: 7px;
     top: 20px;
     position: absolute;
     border: none;
@@ -4762,7 +4776,30 @@ tr.custom--row th:not(tr.custom--row th:last-child) {
     margin-left: -4px;
     margin-top: -3px;
 }
+#select2_country + .select2-container .select2-selection__arrow b {
+    display: none !important;
+}
 
+#select2_country + .select2-container .select2-selection__arrow {
+    height: 100% !important;
+    top: 0 !important;
+    right: 6px !important;
+    width: 24px !important;
+}
+
+/* 3. Gender jaisa chevron down arrow (⌄) banayein */
+#select2_country + .select2-container .select2-selection__arrow::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 1.7px solid #6e707e;
+    border-bottom: 1.7px solid #6e707e;
+    transform: translate(55%, -65%) rotate(45deg);
+    pointer-events: none;
+}
 .input-in-row {
     display: flex;
 }
@@ -6115,6 +6152,10 @@ text-align: center;
 }
 
 .dropdown-with-checkbox .custome_button_style {
+    padding: 0px !important;
+    margin-left: 0px;
+}
+.inner-field-row .dropdown-with-checkbox .custome_button_style {
     padding: 10px 10px 10px 0px !important;
     margin-left: 0px;
 }
