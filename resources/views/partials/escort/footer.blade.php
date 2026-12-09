@@ -170,7 +170,7 @@
                                     //getGeoLocationProfiles(response.data.state);
                                 }
                                 if ($(".js_profile_current_location").length > 0) {
-                                    $("select[name='state_id']").val(response.data.state).trigger("change");
+                                    $("select[name='state_id']").val(response.data.state);
                                 }
                                 $(".live_current_time").text(response.data.current_time);
                                 $(".live_current_location").text(response.data.current_location);

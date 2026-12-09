@@ -1315,6 +1315,7 @@
 
                     var Current = $(this).val();
                     var original = $(this).parent().prev().text();
+                    console.log(original);
                     let label = original.substring(0, original.lastIndexOf(":"));
                     $('#trigger-element').val($(this).attr('name'));
                     $('#trigger-element2').val("");
@@ -1952,12 +1953,6 @@
 
         });
 
-
-
-
-
-
-
         $("body").on("click", "#save_change", function() {
             let profileName = $('input[name="profile_name"]').val();
             let field = $("#trigger-element").val();
@@ -1982,15 +1977,6 @@
 
         function toggleDeposit(type, show) {
             document.getElementById(type + '_input').style.display = show ? 'block' : 'none';
-        }
-
-
-        CKEDITOR.on('instanceReady', function(evt) {
-            if (evt.editor.name === 'editor1') {
-                $('#narration').trigger('change');
-            }
-        });
-
-        
+        }        
     </script>
 @endpush
