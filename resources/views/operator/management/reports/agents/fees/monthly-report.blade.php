@@ -49,7 +49,7 @@
                             </ol>
                         </li>
                         <li>All Fees paid to the Agent under the Agent Agreement will be paid into your nominated
-                            Bank Account, as the Operator. Fees are inclusive of GST.</li>
+                            Bank Account, @if(config('constants.bbt_pay_enabled')) by the E4U Accounts @else as the Operator @endif. Fees are inclusive of GST.</li>
                     </ol>
                     </div>
                 </div>
@@ -172,7 +172,7 @@
                             <form action="{{ route('operator.agents.fees.print.pay-detail') }}" method="post" target="_blank" onClick="javascrpt:refreshThePage()">
                                 {{ csrf_field() }}
                                 <input type="hidden" name="monthly_report_id" id="monthly_report_id" value="">
-                                <button type="submit" class="btn-success-modal">Print</button>
+                                <button type="submit" class="btn-success-modal">Print & Pay</button>
                                 <button type="button" class="btn-success-modal  close-model" data-dismiss="modal">
                                     Close
                                 </button>

@@ -147,6 +147,7 @@
     </div>
     <div id="ajaxLoader" class="ajaxLoading" style="display:none"></div>
 </div>
+@include('modal.monthly_report.monthly_tax_invoice', ['console'=>'operator', 'reportFor' => 'operator'])
 @include('modal.monthly_report_query', ['console'=>'operator', 'reportFor' => 'operator', 'dataTableId' => "commissionStatementTable"])
 {{-- end --}}
 @endsection

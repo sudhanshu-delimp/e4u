@@ -51,7 +51,7 @@
                                     <li>a Resolved Query will be included in the following Monthly Report.</li>
                                 </ol>
                             </li>
-                            <li>All Fees paid to you under the Agent Agreement will be paid into your nominated Bank Account, by the Operator. Fees are inclusive of GST.
+                            <li>All Fees paid to you under the Agent Agreement will be paid into your nominated Bank Account, by @if (config('constants.bbt_pay_enabled')) E4U Accounts @else the Operator @endif. Fees are inclusive of GST.
                             </li>
                         </ol>
                     </div>

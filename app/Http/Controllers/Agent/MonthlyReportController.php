@@ -162,12 +162,16 @@ class MonthlyReportController extends BaseController
       } else if ($item->status == 'query_resolved') {
         //Approve
         $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Approve</a><div class="dropdown-divider"></div>';
+      } else if ($item->status == 'bbt_paid') {
+        //BBT Paid
+        $item->status_name = '<span class="custom_badge_lg ' . getStatusBadgeClass($status) . '">BBT Paid </span>';
       }
 
       if (in_array($item->status, ['approved', 'paid', 'bbt_paid', 'authorise', 'manual_pay'])) {
 
         //View Invoice
         $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
+        $queryTitle = "View Query";
       }
 
       //View Query

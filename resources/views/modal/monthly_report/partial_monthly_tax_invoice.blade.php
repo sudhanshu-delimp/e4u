@@ -27,7 +27,7 @@
         $tdTitleColor = '#000000;';
         $tdValueColor = '#000000;';
     } elseif ($console == 'admin' && $reportFor == 'operator') {
-        $bgColor = '#003c3e;';
+        $bgColor = '#0c223d;';
         $divTitleColor = '#003c3e;';
         $tdTitleColor = '#000000;';
         $tdValueColor = '#000000;';

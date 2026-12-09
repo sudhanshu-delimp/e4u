@@ -210,6 +210,7 @@
         </div>
     </div>
 </div>
+@include('modal.monthly_report.monthly_tax_invoice', ['console'=>'admin', 'reportFor' => 'operator'])
 @include('modal.monthly_report_query', ['console'=>'admin', 'reportFor' => 'operator', 'dataTableId' => "commissionStatementTable"])
 {{-- end --}}
 @endsection

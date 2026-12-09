@@ -148,7 +148,11 @@
                         </table>
 
                         <p>
-                         The Fee for the month is authorised for payment into the Agent’s nominated Bank Account for the Agent.
+                          @if(config('constants.bbt_pay_enabled'))
+            			The Fee for the month is authorised for payment into the Operator’s nominated Bank Account for the Agent.
+			  @else
+			    The Fee for the month is authorised for payment into the Agent’s nominated Bank Account for the Agent.
+			  @endif
                         </p>
 
                         <p style="margin-top: 25px;">

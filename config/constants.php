@@ -168,5 +168,6 @@ return [
     'operator_monthly_report_tax_invoice_to_email' => env('OPERATOR_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL', 'mithilesh@delimp.com'),
     'agent_monthly_report_tax_invoice_to_email_cc' => env('AGENT_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL_CC', ''),
     'operator_monthly_report_tax_invoice_to_email_cc' => env('OPERATOR_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL_CC', ''),
+    'bbt_pay_enabled' => env('BBT_PAY_ENABLED', false),
 ];
 

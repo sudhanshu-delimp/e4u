@@ -183,6 +183,9 @@ class OperatorMonthlyReportController extends BaseController
         //Query
         if ($this->editAccessEnabled) {
           $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayOperatorRreport"><i class="fa fa-star"></i>Pay</a><div class="dropdown-divider"></div>';
+
+           $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
+           
           $divider = '<div class="dropdown-divider"></div>';
           $queryTitle = "View Query";
         }
@@ -190,6 +193,7 @@ class OperatorMonthlyReportController extends BaseController
         //pending
         if ($this->editAccessEnabled) {
           /* $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="pending"  id="updateMonthlyReportStatus"><i class="fa fa-search-minus"></i>Pending</a>'; */
+           $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
           $divider = '<div class="dropdown-divider"></div>';
           $queryTitle = "View Query";
           $queryShowHide = false;

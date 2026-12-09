@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use PDF;
 use App\Models\Notification;
+use App\Models\Operator;
 
 class AgentMonthlyReportController extends BaseController
 {
@@ -179,7 +180,7 @@ class AgentMonthlyReportController extends BaseController
       $dropDown = '<div class="dropdown no-arrow"><a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i></a><div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink" style="">';
       $divider = "";
 
-      if (in_array($item->status, ['approved', 'paid'])) {
+      if (in_array($item->status, ['approved', 'paid', 'bbt_paid'])) {
         $approvedDate = (!empty($item->report_approved)) ? Carbon::parse($item->report_approved)->format('d-m-Y') : null;
         $item->report_pproved_date =  $approvedDate;
       }
@@ -192,10 +193,14 @@ class AgentMonthlyReportController extends BaseController
         $dropDown .= '<div class="dropdown-divider"></div><a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query"  id="openQueryModel"><i class="fa fa-search-minus"></i>Query</a>';
         $divider = '<div class="dropdown-divider"></div>'; */
       } else if ($item->status == 'approved') {
+        $queryTitle = "View Query";
         //Query
         if ($this->editAccessEnabled) {
-
-          $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayAgentreport"><i class="fa fa-star"></i>Pay</a><div class="dropdown-divider"></div>';
+          if (config('constants.bbt_pay_enabled')) {
+            $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="bbt_paid"  id="viewPayAgentreport"><i class="fa fa-star"></i>Pay</a><div class="dropdown-divider"></div>';
+          } else {
+            $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayAgentreport"><i class="fa fa-star"></i>Pay</a><div class="dropdown-divider"></div>';
+          }
 
           //View Invoice
           $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
@@ -219,6 +224,17 @@ class AgentMonthlyReportController extends BaseController
         /* $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Approve</a>';
         $dropDown .= '<div class="dropdown-divider"></div><a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query"  id="openQueryModel"><i class="fa fa-search-minus"></i>Query</a>';
         $divider = '<div class="dropdown-divider"></div>'; */
+      } else if ($item->status == 'bbt_paid') {
+        //BBT Paid
+        $queryTitle = "View Query";
+        $item->status_name = '<span class="custom_badge_lg ' . getStatusBadgeClass($status) . '">BBT Paid </span>';
+        //View Invoice
+        $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
+        $queryTitle = "View Query";
+        $queryShowHide = false;
+        if ($queryCount > 0) {
+          $queryShowHide = true;
+        }
       }
 
       //View Query
@@ -393,24 +409,38 @@ class AgentMonthlyReportController extends BaseController
           $totalGst = ($report->fees * $gstPercent) / 100;
           $reportData['payMonthlyGST'] = number_format($totalGst, 2);
           $reportData['agentPayAmount'] = number_format(($report->fees + $totalGst), 2);
+          $userId = "";
 
-          $report->status = "paid";
+          if (config('constants.bbt_pay_enabled')) {
+            $countryId = $report->agent?->state?->country_id;
+            $operator = Operator::select(['id', 'country_id', 'business_name', 'email', 'phone', 'name', 'member_id'])->where('country_id', $countryId)->where('type', '7')->first();
+            if ($operator) {
+              $userId =  $operator->id;
+            }
+            $report->status = "bbt_paid";
+            $notificationTitle = 'Agent<span style="color:#ff0505;"> Monthly Fee </span> has been paid for ' . $reportMonth . ' month. Please visit <a href="' . config('app.url') . '/operator-dashboard/management/reports/agents-monthly-report">Fee Report</a> to acknowledge.';
+          } else {
+            $userId = $agentId;
+            $report->status = "paid";
+            $notificationTitle = 'Your<span style="color:#ff0505;"> Monthly Fee </span> has been paid for ' . $reportMonth . ' month. Please visit <a href="' . config('app.url') . '/agent-dashboard/fees/monthly-report">Monthly Fee Report</a> to acknowledge.';
+          }
           if ($report->save()) {
             $notification = (new Notification);
-            $notificationTitle = 'Your<span style="color:#ff0505;"> Monthly Fee </span> has been paid for ' . $reportMonth . ' month. Please visit <a href="' . config('app.url') . '/agent-dashboard/fees/monthly-report">Fee Report</a> to acknowledge.';
-            $notificationIcon = $notification->notificationIcon('general');
 
+            $notificationIcon = $notification->notificationIcon('general');
             // Write code for email report
-            $data = [];
-            $data['to_user'] = $agentId;
-            $data['notification_type'] = 'general';
-            $data['notification_icon'] = $notificationIcon;
-            $data['notification_listing_type'] = 3;
-            $data['title'] = $notificationTitle;
-            $data['message'] = '';
-            $data['created_at'] = date('Y-m-d H:i:s');
-            $data['updated_at'] = date('Y-m-d H:i:s');
-            $notification->create($data);
+            if (!empty($userId)) {
+              $data = [];
+              $data['to_user'] = $userId;
+              $data['notification_type'] = 'general';
+              $data['notification_icon'] = $notificationIcon;
+              $data['notification_listing_type'] = 3;
+              $data['title'] = $notificationTitle;
+              $data['message'] = '';
+              $data['created_at'] = date('Y-m-d H:i:s');
+              $data['updated_at'] = date('Y-m-d H:i:s');
+              $notification->create($data);
+            }
           }
           $pdf = PDF::loadView(
             'admin.management.agents.Fees.print_monthly_pay_report',
