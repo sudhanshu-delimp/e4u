@@ -303,7 +303,7 @@ class PaymentController extends BaseController
             $insert = [];
             $insert['user_id'] = $this->account->id;
             $insert['completed_by'] = $request->isImpersonated ? $request->impersonatedId : $this->account->id;
-            $insert['ref_no'] = generateReferenceNo(PaymentHistory::class);
+            //$insert['ref_no'] = generateReferenceNo(PaymentHistory::class);
             $insert['amount'] = $benefit_token['sub_total_amount'];
             $insert['wallet_amount'] = $wallet_amount;
             $insert['loyalty_amount'] = $loyality_amount;
