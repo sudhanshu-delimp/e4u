@@ -129,7 +129,23 @@
         grid-template-columns: 1fr 1fr 1fr;
             gap:5px;
     }
-
+    
+        .form-control{
+            height: 48px;
+            border-radius: 10px !important;
+            padding: 10px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0px;
+            color: var(--label-color);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        .form-check-label{
+            line-height: 20px !important;
+        }
     @media (min-width:600px) and (max-width: 1024px) {
         .grid-container {
             grid-template-columns: repeat(3, 1fr);
@@ -168,7 +184,7 @@
             </div>
             <div class="business-info-field pt-4">
                 <div class="form-group business-field">
-                    <label for="profile_name">Profile Name:</label>
+                    <label for="profile_name">Profile Name</label>
                     <input type="hidden" value="{{ $massage_default->profile_name }}" class="form-control"
                         id="profile_profile_name">
                     <input type="text" value="{{ $escort->profile_name }}" name="profile_name"
@@ -179,7 +195,7 @@
 
                 <div class="form-group business-field">
                     <label for="business_name">
-                        Business Name:</label>
+                        Business Name</label>
                     <input type="hidden" value="{{ $massage_default->business_no }}" class="form-control"
                         id="profile_business_no">
                     <input type="text" value="{{ $escort->business_name }}" name="business_name"
@@ -189,7 +205,7 @@
 
                 <div class="form-group business-field">
                     <label for="business_no">
-                        Business No:</label>
+                        Business No</label>
                     <input type="hidden" value="{{ $massage_default->business_no }}" class="form-control"
                         id="profile_business_no">
                     <input type="text" value="{{ $escort->getRawOriginal('business_no') }}" name="business_no"
@@ -198,7 +214,7 @@
 
                 <div class="form-group business-field">
                     <label for="phone">
-                        Mobile No: </label>
+                        Mobile No </label>
                     <input type="hidden" value="{{ $massage_default->phone }}" class="form-control"
                         id="profile_phone">
                     <input type="text" value="{{ $escort->getRawOriginal('phone') }}" name="phone"
@@ -206,7 +222,7 @@
                 </div>
 
                 <div class="form-group business-field">
-                    <label for="address">Address:</label>
+                    <label for="address">Address</label>
                     <input type="text" value="{{ $escort->address }}" class="form-control" id="address"
                         name="address">
                 </div>

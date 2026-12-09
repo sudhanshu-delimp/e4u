@@ -44,7 +44,6 @@
             </div>
         </div>
     </div>
-
     <div class="row">
         <div class="col-lg-12">
 
@@ -180,6 +179,7 @@
             </div>
             @include('escort.dashboard.modal.payment_form',['adjustment_form_action' => route('advertiser.payment.adjustment') , 'payment_form_action' => route('advertiser.payment.process')])
             @include('modal.two-step-verification', ['action' => true, 'inPaymentMode' => true])
+        </div>    
             <div class="col-lg-12 mt-3">
                 <!-- Transaction History -->
                 <div class="common-card">
@@ -218,8 +218,6 @@
                     </div>
                 </div>
             </div>
-
-        </div>
     </div>
 </div>
 

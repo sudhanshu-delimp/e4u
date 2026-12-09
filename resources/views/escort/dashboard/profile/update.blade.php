@@ -18,6 +18,23 @@
             line-height: 18px;
             margin-top: 6px;
         }
+        .form-control{
+            height: 48px;
+            border-radius: 10px;
+            padding: 10px;
+        }
+        .form-group label {
+            line-height: 48px;
+            display: block;
+            margin-bottom: 0px;
+            color: var(--label-color);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        .form-check-label{
+            line-height: 20px !important;
+        }
     </style>
     <script>
         function _displayGenderDependentFields(genderVal) {
