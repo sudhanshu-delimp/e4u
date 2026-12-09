@@ -438,7 +438,7 @@ class PaymentController extends Controller
             ]);
             return response()->json([
                 'status' => 'error',
-                'message' => $e->getMessage(),
+                'message' => 'Something went wrong while processing payment.',
                 'error' => $e->getMessage()
             ], 500);
         }
