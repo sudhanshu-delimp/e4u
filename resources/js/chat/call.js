@@ -742,6 +742,10 @@ export function initCalls({ socket, me, cfg }) {
             return;
         }
 
+        if (call && call.id === data.call_id) {
+            return;
+        }
+
         if (call) {
             socket.emit('call:end', { call_id: data.call_id, reason: 'busy' });
 

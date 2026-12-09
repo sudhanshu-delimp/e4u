@@ -775,6 +775,9 @@ function initCalls(_ref) {
     if (!data || !data.call_id || !data.from || data.from.id === me) {
       return;
     }
+    if (call && call.id === data.call_id) {
+      return;
+    }
     if (call) {
       socket.emit('call:end', {
         call_id: data.call_id,
@@ -6994,7 +6997,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 var root = document.getElementById('chat-notify');
-if (root) {
+if (root && !root.dataset.notifyReady) {
   var avatarUrl = function avatarUrl(path) {
     if (!path) {
       return '';
@@ -7094,6 +7097,7 @@ if (root) {
     };
     return true;
   }; // Browsers allow the permission prompt only after a user click
+  root.dataset.notifyReady = '1';
   var cfg = root.dataset;
   var me = Number(cfg.me);
   var socket = (0,_socket__WEBPACK_IMPORTED_MODULE_0__.createSocket)(cfg.socketUrl, cfg.token);
