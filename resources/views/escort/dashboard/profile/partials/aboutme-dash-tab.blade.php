@@ -1636,7 +1636,7 @@
                                         <div class="col-lg-4 col-md-12 col-sm-12">
                                             <div class="form-group row tab-about-me-row-padding">
                                                 <label class="col-sm-4 font-weight-500"
-                                                    for="exampleFormControlSelect1">Ethnicity</label>
+                                                    for="exampleFormControlSelect1">Ethnicity:</label>
                                                 <div class="col-sm-8">
                                                     <select
                                                         class="change_default form-control form-control-sm select_tag_remove_box_sadow"
