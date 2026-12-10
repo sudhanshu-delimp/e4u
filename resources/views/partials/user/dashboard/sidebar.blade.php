@@ -81,7 +81,7 @@
     {{-- <li class="nav-item">
         <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-controls="collapseTwo"
             aria-expanded="true">
-            <img class="mr-2 pl-1 cstm--icon"
+            <img 
                 src="{{ asset('assets/dashboard/img/menu-icon/Icon_MyLegbox-light.png') }}">
             <span>My Legbox</span>
         </a>
@@ -195,7 +195,7 @@
 
                 {{-- My Legbox --}}
                 <a class="nav-link  collapsed @if (isset(auth()->user()->viewer_settings) && auth()->user()->viewer_settings->features_enable_my_legbox != '1') inactive_li @endif" href="#" data-toggle="collapse" data-target="#MyAdvertisers">
-                    <img class="mr-2 pl-1 cstm--icon"
+                    <img 
                 src="{{ asset('assets/dashboard/img/menu-icon/Icon_MyLegbox-light.png') }}">
                     <span>My Legbox</span>
                 </a>
@@ -205,13 +205,13 @@
                     <div class="py-2 collapse-inner rounded">
 
                         <a class="collapse-item" href="{{ route('user.my-legbox', ['escort']) }}">
-                            <img class="mr-2 pl-1 cstm--icon"
+                            <img 
                                 src="{{ asset('assets/dashboard/img/menu-icon/escort-listing.png') }}">
                             <span
                                 style="{{ request()->is('user-dashboard/my-legbox/escort') ? 'color: #e5365a;' : '' }} ">Escorts</span>
                         </a>
                         <a class="collapse-item" href="{{ route('user.my-legbox', ['massage']) }}">
-                            <img class="mr-2 pl-1 cstm--icon"
+                            <img 
                                 src="{{ asset('assets/dashboard/img/menu-icon/mc-listings.png') }}">
                             <span
                                 style="{{ request()->is('user-dashboard/my-legbox/massage') ? 'color: #e5365a;' : '' }} ">Massage
@@ -230,7 +230,7 @@
 
                 {{-- fee --}}
                 <a class="nav-link collapsed @if (isset(auth()->user()->viewer_settings) && auth()->user()->viewer_settings->features_enable_my_notebox != '1') inactive_li @endif" href="#" data-toggle="collapse" data-target="#Fees">
-                    <img class="mr-2 pl-1 cstm--icon" src="{{ asset('assets/dashboard/img/MyNotebox.png') }}"
+                    <img  src="{{ asset('assets/dashboard/img/MyNotebox.png') }}"
                 style="filter: brightness(0) saturate(100%) invert(99%) sepia(5%) saturate(0%) hue-rotate(101deg) brightness(110%) contrast(100%);">
                     <span>Notebox</span>
                 </a>
@@ -257,8 +257,8 @@
                  
                 <!-- Personals -->
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Personals">
-                   <img class="mr-2 pl-1 cstm--icon "
-                    src="{{ asset('assets/dashboard/img/boxicon/icon_punterbox-2.png') }}">
+                   <img 
+                    src="{{ asset('assets/dashboard/img/menu-icon/man.png') }}">
                     <span>Personals</span>
                 </a>
 
@@ -286,7 +286,7 @@
                 <!-- end -->
                 <!-- Punterbox -->
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Punterbox">
-                   <img class="mr-2 pl-1 cstm--icon "
+                   <img 
                     src="{{ asset('assets/dashboard/img/boxicon/icon_punterbox-2.png') }}">
                     <span>Punterbox</span>
                 </a>

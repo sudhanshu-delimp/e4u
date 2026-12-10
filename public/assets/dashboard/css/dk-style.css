@@ -514,12 +514,12 @@ span.menu-active {
     color: #C2CFE0;
 }
 
-.sidebar .nav-item .collapse-inner .collapse-item img {
+/* .sidebar .nav-item .collapse-inner .collapse-item img {
     margin-right: 5px;
     width: 21px;
     height: 20px;
     object-fit: contain;
-}
+} */
 
 .sidebar .nav-item .collapse .collapse-inner .collapse-item:hover {
     background-color: #0f294900;
