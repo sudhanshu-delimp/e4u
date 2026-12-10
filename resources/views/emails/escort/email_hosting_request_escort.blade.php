@@ -27,7 +27,7 @@
                                             <br>
                                         </span>
                                     </td>
-                                </tr>
+                                </tr> 
                             </table>
                         </td>
                     </tr>
