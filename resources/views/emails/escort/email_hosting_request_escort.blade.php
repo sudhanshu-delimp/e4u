@@ -50,26 +50,46 @@
                             </p>
                             <p style="margin: 15px 0; text-align: justify">
                                 We confirm payment will be made according to your instructions. </p>
- <hr style="border: 0; border-top: 1px solid #ccc;">
+                            <hr style="border: 0; border-top: 1px solid #ccc;">
                             <div class="email-service-notes">
-                              
-                                <p style="margin: 20px 0 10px 0;"><strong>Notes:</strong></p>
-                                <ol style="padding-left: 15px; margin: 0; line-height: 22px; font-size: 13px;">
-                                    <li>
-                                        Your Email service:
-                                        <ol style="padding-left:0px; margin: 0; line-height: 22px; font-size: 13px;">
-                                            <div style="padding-left: 0px; margin-top: 10px; margin-bottom:10px;">
-                                                <div>(a) &nbsp;&nbsp; will be established within 24 hours of this request;</div>
-                                                <div>(b) &nbsp;&nbsp; will be active when you receive the notification; and</div>
-                                                <div>(c) &nbsp;&nbsp; can be accessed through a browser or by installing the Email account on your device.</div>
-                                            </div>
-                                        </ol>
-                                    </li>
-                                    <li>
-                                        See <a href="{{ route('pages.terms-conditions') }}" style="font-size: 13px;" target="_blank">Terms &amp; Conditions</a> for how to use
-                                        this service.
-                                    </li>
-                                </ol>
+                                <p style="margin: 20px 0 10px 0; font-size: 16px; color: #2b3d50;"><strong>Notes:</strong></p>
+
+                                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; font-family: Arial, sans-serif; font-size: 13px; line-height: 22px; color: #2b3d50;">
+                                    <!-- Point 1 -->
+                                    <tr>
+                                        <td width="18" valign="top" style="width: 18px; padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">1.</td>
+                                        <td valign="top" style="padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">Your Email service:</td>
+                                    </tr>
+
+                                    <!-- Sub-points (a), (b), (c) -->
+                                    <tr>
+                                        <td width="18" style="width: 18px; padding: 0;"></td>
+                                        <td valign="top" style="padding: 8px 0 8px 0;">
+                                            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; font-family: Arial, sans-serif; font-size: 13px; line-height: 22px; color: #2b3d50;">
+                                                <tr>
+                                                    <td width="28" valign="top" style="width: 28px; padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">(a)</td>
+                                                    <td valign="top" style="padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">will be established within 24 hours of this request;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td width="28" valign="top" style="width: 28px; padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">(b)</td>
+                                                    <td valign="top" style="padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">will be active when you receive the notification; and</td>
+                                                </tr>
+                                                <tr>
+                                                    <td width="28" valign="top" style="width: 28px; padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">(c)</td>
+                                                    <td valign="top" style="padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">can be accessed through a browser or by installing the Email account on your device.</td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Point 2 -->
+                                    <tr>
+                                        <td width="18" valign="top" style="width: 18px; padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">2.</td>
+                                        <td valign="top" style="padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">
+                                            See <a href="{{ route('pages.terms-conditions') }}" style="font-size: 13px; color: #1155cc; text-decoration: underline;" target="_blank">Terms &amp; Conditions</a> for how to use this service.
+                                        </td>
+                                    </tr>
+                                </table>
                             </div>
 
                             <!-- email info -->

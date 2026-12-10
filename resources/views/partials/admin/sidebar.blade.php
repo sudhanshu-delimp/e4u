@@ -811,7 +811,7 @@ $ocLavel = 'Developer';
                         <a class="collapse-item show" href="{{ route('administration.support-services.summary') }}">
                             <img src="{{ asset('assets/dashboard/img/menu-icon/pricing-summary.png') }}">
                             <span
-                                style="{{ request()->routeIs('administration.support-services.summary') ? 'color: #FF3C5F;' : '' }}">Summary
+                                style="{{ request()->routeIs('administration.support-services.summary') ? 'color: #FF3C5F;' : '' }}">Transaction Summary
                             </span>
                         </a>
 
