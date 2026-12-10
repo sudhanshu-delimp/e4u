@@ -50,8 +50,9 @@
                             </p>
                             <p style="margin: 15px 0; text-align: justify">
                                 We confirm payment will be made according to your instructions. </p>
-
+ <hr style="border: 0; border-top: 1px solid #ccc;">
                             <div class="email-service-notes">
+                              
                                 <strong>Notes:</strong>
                                 <ol style="padding-left: 15px;">
                                     <li>

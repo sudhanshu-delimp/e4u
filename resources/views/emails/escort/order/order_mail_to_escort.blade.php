@@ -62,7 +62,7 @@
 
 
 
-
+                            <hr style="border: 0; border-top: 1px solid #ccc;">
                             <p style="margin: 20px 0 10px 0;"><strong>Notes:</strong></p>
 
                             <ol style="padding-left: 15px; margin: 0; line-height: 22px; font-size: 13px;">
@@ -81,15 +81,10 @@
                                     within the Bookkeeping group.
                                 </li>
                             </ol>
-                            
-                            <p style="font-size: 15px; margin-top: 20px;">
-                                Regards,<br>
-                                <b>E4U - Operations Centre</b>
-                            </p>
-                            <br>
-                            <p>
-                                Sent: {{ \Carbon\Carbon::now('Australia/Perth')->format('d-m-Y \a\t h:i A') }}.
-                            </p>
+
+                               <!-- email info -->
+                            <x-email-info />
+                            <!-- end -->
 
                         </td>
                     </tr>
