@@ -23,6 +23,7 @@ use App\Models\Notification;
 use App\Events\CallOffer;
 use App\Events\CallingChanged;
 use App\Events\CallLogged;
+use App\Services\ChatSocket;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 
@@ -1505,6 +1506,23 @@ class ChatController extends Controller
             ],
         ], $otherId));
 
+        $offerPayload = [
+            'call_id'         => $callId,
+            'caller_id'       => (int) $me->id,
+            'callee_id'       => $otherId,
+            'conversation_id' => (int) $conv->id,
+            'kind'            => $data['kind'],
+            'sdp'             => $data['sdp'],
+            'from'            => [
+                'id'     => (int) $me->id,
+                'name'   => ChatState::displayName($me),
+                'avatar' => $me->avatar_img,
+                'color'  => ChatState::color($me->state_id),
+            ],
+        ];
+
+        ChatSocket::emit([$otherId], 'CallOffer', $offerPayload);
+
         return response()->json(['call_id' => $callId]);
     }
 
@@ -1573,6 +1591,9 @@ class ChatController extends Controller
         $payload = $this->payload($message->load('attachments'));
 
         broadcast(new CallLogged($payload, [(int) $info['caller_id'], (int) $info['callee_id']]));
+        $payload = $this->payload($message->load('attachments'));
+
+        ChatSocket::emit([(int) $info['caller_id'], (int) $info['callee_id']], 'CallLogged', $payload);
 
         return response()->json(['logged' => true]);
     }

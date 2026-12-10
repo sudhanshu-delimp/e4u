@@ -1437,7 +1437,8 @@ if (!function_exists('getStatusBadgeClass')) {
             'Paid'              => 'badge_active',
             'Query'             => 'badge_available',
             'Approved'          => 'badge_active',
-            'Query_resolved'     => 'badge_resolved',
+            'Query_resolved'    => 'badge_resolved',
+            'Bbt_paid'          => 'badge_active',
 
         ];
 

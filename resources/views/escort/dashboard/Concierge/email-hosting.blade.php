@@ -687,6 +687,10 @@
                 if (!firstName) {
                     showError('[name="first_name"]', "Please enter your first name.");
                 }
+                let lastName = $.trim($('[name="last_name"]').val() || "");
+                if (!lastName) {
+                    showError('[name="last_name"]', "Please enter your last name.");
+                }
 
                 let email = $.trim($('[name="email"]').val() || "");
                 let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

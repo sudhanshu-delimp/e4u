@@ -47,12 +47,12 @@ class AgentCommission extends Model
 
     public function items()
     {
-        return $this->hasOne(PaymentItem::class, 'payment_history_id', 'commissionable_id')->select(['id', 'payment_history_id', 'item_type', 'item_id', 'amount']);
+        return $this->hasOne(PaymentItem::class, 'payment_history_id', 'commissionable_id')->select(['id', 'payment_history_id', 'item_type', 'item_id', 'amount', 'adjustment_amount', 'net_amount']);
     }
 
     public function itemsMany()
     {
-        return $this->hasMany(PaymentItem::class, 'payment_history_id', 'commissionable_id')->select(['id', 'payment_history_id', 'item_type', 'item_id', 'amount']);
+        return $this->hasMany(PaymentItem::class, 'payment_history_id', 'commissionable_id')->select(['id', 'payment_history_id', 'item_type', 'item_id', 'amount', 'adjustment_amount', 'net_amount']);
     }
 
     /**

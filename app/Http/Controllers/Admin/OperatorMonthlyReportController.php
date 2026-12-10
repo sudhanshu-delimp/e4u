@@ -175,54 +175,49 @@ class OperatorMonthlyReportController extends BaseController
       if ($item->status == 'pending') {
         //Approve
         if ($this->editAccessEnabled) {
-          $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Approve</a><div class="dropdown-divider"></div>';
-          $divider = '<div class="dropdown-divider"></div>';
-
-
-          //Query
-          /* $dropDown .= '<div class="dropdown-divider"></div><a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query"  id="openQueryModel"><i class="fa fa-search-minus"></i>Query</a>';
+          /* $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Approve</a><div class="dropdown-divider"></div>';
           $divider = '<div class="dropdown-divider"></div>'; */
+
         }
       } else if ($item->status == 'approved') {
         //Query
         if ($this->editAccessEnabled) {
-          $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayOperatorRreport"><i class="fa fa-star"></i>Pay</a>';
-
-          $dropDown .= '<div class="dropdown-divider"></div><a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="pending"  id="updateMonthlyReportStatus"><i class="fa fa-search-minus"></i>Pending</a><div class="dropdown-divider"></div>';
-          $divider = '<div class="dropdown-divider"></div>';
+          $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayOperatorRreport"><i class="fa fa-star"></i>Pay</a><div class="dropdown-divider"></div>';
         }
+         $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
+           
+          $divider = '<div class="dropdown-divider"></div>';
+          $queryTitle = "View Query";
       } else if ($item->status == 'paid') {
         //pending
         if ($this->editAccessEnabled) {
-          $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="pending"  id="updateMonthlyReportStatus"><i class="fa fa-search-minus"></i>Pending</a>';
+          /* $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="pending"  id="updateMonthlyReportStatus"><i class="fa fa-search-minus"></i>Pending</a>'; */
+        }
+        $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
           $divider = '<div class="dropdown-divider"></div>';
           $queryTitle = "View Query";
           $queryShowHide = false;
           if ($queryCount > 0) {
             $queryShowHide = true;
           }
-        }
       } else if ($item->status == 'query') {
 
         if ($this->editAccessEnabled) {
-          $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query_resolved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Query Resolve</a><div class="dropdown-divider"></div>';
-
-          /*   $dropDown .= '<div class="dropdown-divider"></div><a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query" id="openQueryModel"><i class="fa fa-search-minus"></i></i>Reply Query</a>'; */
-          $divider = '<div class="dropdown-divider"></div>';
+          /* $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query_resolved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Query Resolve</a><div class="dropdown-divider"></div>';
+          $divider = '<div class="dropdown-divider"></div>'; */
         }
       } else if ($item->status == 'query_resolved') {
         //Approve
         if ($this->editAccessEnabled) {
           $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Approve</a><div class="dropdown-divider"></div>';
         }
-        /*$dropDown .= '<div class="dropdown-divider"></div><a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query"  id="openQueryModel"><i class="fa fa-search-minus"></i>Query</a>';
-        */
+       
         $divider = '<div class="dropdown-divider"></div>';
       }
 
       //View Query
       if ($queryShowHide) {
-        $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query" data-original_status="' . $item->status . '"  id="openQueryModel"><i class="fa fa-search-minus"></i>' . $queryTitle . '</a>';
+        $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query" data-original_status="' . $item->status . '"  id="openQueryModel"><i class="fa fa-eye"></i>' . $queryTitle . '</a>';
         $divider = '<div class="dropdown-divider"></div>';
       }
 
@@ -277,18 +272,7 @@ class OperatorMonthlyReportController extends BaseController
           $report->report_approved = now();
         }
         if ($report->save()) {
-          if ($status == 'query' || $status == 'query_resolved') {
-            $userId = auth()->user()->id;
-            $userType = auth()->user()->type;
-            $reportQueryObj = (new MonthlyReportQuery);
-            $reportQueryObj->fee_report_id = $id;
-            $reportQueryObj->status = $status;
-            $reportQueryObj->submitted_by = $userId;
-            $reportQueryObj->user_type = $userType;
-            $reportQueryObj->report_date = date('Y-m-d H:i:s');;
-            $reportQueryObj->notes = $note;
-            //$reportQueryObj->save();
-          }
+          
           return $this->successResponse('Monthly fee report status successfully updated.');
         }
       } else {
@@ -365,11 +349,11 @@ class OperatorMonthlyReportController extends BaseController
     $response['data'] = [];
 
     if (!empty($reportId)) {
-
+      $gstPercent = config("app.payment.gst_percentage");
       $report = OperatorMonthlyReport::where('id', $reportId)->first();
       if ($report) {
-        $reportDate = Carbon::parse($report->report_date)->format('d-m-Y');
-        $reportMonth = Carbon::parse($report->report_date)->format('F');
+        $reportDate = Carbon::parse($report->billing_period_to)->format('d-m-Y');
+        $reportMonth = Carbon::parse($report->billing_period_to)->format('F');
 
         $reportStartDate = Carbon::parse($report->billing_period_from)->format('d-m-Y');
         $reportEndDate = Carbon::parse($report->billing_period_to)->format('d-m-Y');
@@ -377,8 +361,11 @@ class OperatorMonthlyReportController extends BaseController
 
         $reportData['operatorId'] = $report->operator->member_id;
         $reportData['payMonthlyReportDate'] = $reportDate;
-        $reportData['payMonthlyReportMonth'] = $reportPeriod;
+        $reportData['payMonthlyReportMonth'] = $reportMonth;
         $reportData['payOperatorFee'] = number_format($report->fees, 2);
+        $totalGst = ($report->fees * $gstPercent) / 100;
+        $reportData['payMonthlyGST'] = number_format($totalGst, 2);
+        $reportData['agentPayAmount'] = number_format(($report->fees + $totalGst), 2);
 
 
         $response['error'] = 0;
@@ -400,11 +387,11 @@ class OperatorMonthlyReportController extends BaseController
       $reportId  = $request->monthly_report_id;
 
       if (!empty($reportId)) {
-
+        $gstPercent = config("app.payment.gst_percentage");
         $report = OperatorMonthlyReport::where('id', $reportId)->first();
         if ($report) {
-          $reportDate = Carbon::parse($report->report_date)->format('d-m-Y');
-          $reportMonth = Carbon::parse($report->report_date)->format('F');
+          $reportDate = Carbon::parse($report->billing_period_to)->format('d-m-Y');
+          $reportMonth = Carbon::parse($report->billing_period_to)->format('F');
 
           $reportStartDate = Carbon::parse($report->billing_period_from)->format('d-m-Y');
           $reportEndDate = Carbon::parse($report->billing_period_to)->format('d-m-Y');
@@ -412,8 +399,11 @@ class OperatorMonthlyReportController extends BaseController
 
           $reportData['payOperatorId'] = $report->operator->member_id;
           $reportData['payMonthlyReportDate'] = $reportDate;
-          $reportData['payMonthlyReportMonth'] = $reportPeriod;
+          $reportData['payMonthlyReportMonth'] = $reportMonth;
           $reportData['payOperatorFee'] = number_format($report->fees, 2);
+          $totalGst = ($report->fees * $gstPercent) / 100;
+          $reportData['payMonthlyGST'] = number_format($totalGst, 2);
+          $reportData['agentPayAmount'] = number_format(($report->fees + $totalGst), 2);
           $operatorId = $report->operator_id;
 
           $pdf = PDF::loadView(

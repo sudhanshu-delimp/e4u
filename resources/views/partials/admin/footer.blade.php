@@ -220,5 +220,6 @@
         @endif
         @endforeach
   @stack('script')
+    <x-chat.notifier :url="url('/admin-dashboard/management/messages')" />
         </body>
         </html>

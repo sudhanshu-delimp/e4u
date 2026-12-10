@@ -49,7 +49,7 @@
                             </ol>
                         </li>
                         <li>All Fees paid to the Agent under the Agent Agreement will be paid into your nominated
-                            Bank Account, as the Operator. Fees are inclusive of GST.</li>
+                            Bank Account, @if(config('constants.bbt_pay_enabled')) by the E4U Accounts @else as the Operator @endif. Fees are inclusive of GST.</li>
                     </ol>
                     </div>
                 </div>
@@ -103,8 +103,7 @@
                             {{ csrf_field() }}
                             <input type="hidden" name="fee_print_id" id="fee_print_id" value="">
                             <button type="submit" class="btn-success-modal">🖨️ Print Report</button>
-                            <button type="button" class="btn-success-modal" data-dismiss="modal"
-                                aria-label="Close">Close</button>
+                            <button type="button" class="btn-success-modal close-model" data-dismiss="modal" aria-label="Close">Close</button>
                         </form>
                         {{--  <button type="button" class="btn-success-modal" data-dismiss="modal">Query</button>
                         <button type="button" class="btn-success-modal" data-dismiss="modal">Approve</button> --}}
@@ -173,8 +172,8 @@
                             <form action="{{ route('operator.agents.fees.print.pay-detail') }}" method="post" target="_blank" onClick="javascrpt:refreshThePage()">
                                 {{ csrf_field() }}
                                 <input type="hidden" name="monthly_report_id" id="monthly_report_id" value="">
-                                <button type="submit" class="btn-success-modal">Print</button>
-                                <button type="button" class="btn-success-modal" data-dismiss="modal">
+                                <button type="submit" class="btn-success-modal">Print & Pay</button>
+                                <button type="button" class="btn-success-modal  close-model" data-dismiss="modal">
                                     Close
                                 </button>
                             </form>
@@ -184,6 +183,8 @@
             </div>
         </div>
 @include('modal.monthly_report_query', ['console'=>'operator', 'reportFor' => 'agent', 'dataTableId' => "commissionStatementTable"])
+
+@include('modal.monthly_report.monthly_tax_invoice', ['console'=>'operator', 'reportFor' => 'agent'])
         {{-- end --}}
     @endsection
     @push('script')

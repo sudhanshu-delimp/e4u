@@ -75,3 +75,5 @@ Route::post('management/operator/print-pay-detail', [OperatorController::class, 
 Route::get('operator-messages', function () {
             return view('admin.management.operator.messages');
         })->name('operator.operator-messages');
+
+Route::get('test-tax-invoice', [App\Http\Controllers\MonthlyReportQueryController::class, 'viewMonthlyTaxInvoiceTest'])->name('web.tesr.monthly.report.tax.invoice');        

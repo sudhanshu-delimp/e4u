@@ -10,12 +10,15 @@ use App\Models\PaymentHistory;
 use App\Models\PaymentItem;
 use App\Models\User;
 use App\Services\CalculateAgentFeeService;
+use App\Mail\monthlyReport\MonthlyTaxInvoiceEmail;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+
 use PDF;
 
 class MonthlyReportController extends BaseController
@@ -142,6 +145,7 @@ class MonthlyReportController extends BaseController
 
         $divider = '<div class="dropdown-divider"></div>';
       } else if ($item->status == 'approved') {
+        $queryTitle = "View Query";
         //
       } else if ($item->status == 'paid') {
 
@@ -158,6 +162,16 @@ class MonthlyReportController extends BaseController
       } else if ($item->status == 'query_resolved') {
         //Approve
         $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Approve</a><div class="dropdown-divider"></div>';
+      } else if ($item->status == 'bbt_paid') {
+        //BBT Paid
+        $item->status_name = '<span class="custom_badge_lg ' . getStatusBadgeClass($status) . '">BBT Paid </span>';
+      }
+
+      if (in_array($item->status, ['approved', 'paid', 'bbt_paid', 'authorise', 'manual_pay'])) {
+
+        //View Invoice
+        $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
+        $queryTitle = "View Query";
       }
 
       //View Query
@@ -216,21 +230,36 @@ class MonthlyReportController extends BaseController
       $agentId = auth()->user()->id;
       $report = AgentMonthlyReport::where('id', $id)->first();
       if ($report) {
+        $currentStatus = $report->status;
         $report->status = $status;
+        $agentIds = $report->agent_ids;
+        $billingPeriodFrom = $report->billing_period_from;
+        $billingPeriodTo = $report->billing_period_to;
+
         if ($status == 'approved') {
+          $invoiceNumber = "INV-" . now()->format('Ymd') . 'A' . str_pad($id, 4, '0', STR_PAD_LEFT);
           $report->report_approved = now();
+          $report->invoice_number = $invoiceNumber;
+          // Send email with attachment to the E4U Accounts department
+          $sentTo = config('constants.agent_monthly_report_tax_invoice_to_email');
+          $sentToCC = config('constants.agent_monthly_report_tax_invoice_to_email_cc');
+
+          try {
+            $mailResp = false;
+            if (!empty($sentTo)) {
+              $mail = Mail::to($sentTo);
+              if (!empty($sentToCC)) {
+                $mail->cc($sentTo);
+              }
+              $mailResp = $mail->queue(new MonthlyTaxInvoiceEmail($report, 'agent', 'agent'));
+            }
+          } catch (\Throwable $e) {
+            $report->status = $currentStatus;
+            $report->report_approved = null;
+            Log::info('Monthly report invoice not found for view. ' . $e->getMessage() . " Line no.:" . $e->getLine() . " Line no.:" . $e->getFile());
+          }
         }
         if ($report->save()) {
-          if ($status == 'query' || $status == 'query_resolved') {
-            $reportQueryObj = (new MonthlyReportQuery);
-            $reportQueryObj->fee_report_id = $id;
-            $reportQueryObj->status = $status;
-            $reportQueryObj->submitted_by = $agentId;
-            $reportQueryObj->user_type = 5;
-            $reportQueryObj->report_date = date('Y-m-d H:i:s');;
-            $reportQueryObj->notes = $note;
-            //$reportQueryObj->save();
-          }
 
           return $this->successResponse('Monthly fee report status successfully updated.');
         }

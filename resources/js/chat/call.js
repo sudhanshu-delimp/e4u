@@ -49,7 +49,7 @@ export function initCalls({ socket, me, cfg }) {
     const iceServers = JSON.parse(cfg.ice || '[]') || [];
 
     configure({ avatarBase: cfg.avatarBase || '' });
-
+    
     // The single call this tab is part of (null when idle)
     let call = null;
     let ringTimer = null;
@@ -732,6 +732,10 @@ export function initCalls({ socket, me, cfg }) {
 
     socket.on('CallOffer', (data) => {
         if (!data || !data.call_id || !data.from || data.from.id === me) {
+            return;
+        }
+
+        if (call && call.id === data.call_id) {
             return;
         }
 

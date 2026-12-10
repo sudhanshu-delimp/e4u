@@ -151,5 +151,23 @@ return [
 
  'escort_list_base_slug'   => env('ESCORT_LIST_BASE_SLUG', 'find_escorts'),
  'massage_list_base_slug'   => env('MASSAGE_LIST_BASE_SLUG', 'find_massage_centres'),
+
+
+
+  'country_currency_symbol' => [
+        14 => ['name' => 'Australia', 'currency' => 'AUD', 'symbol' => '$'],
+        158 => ['name' => 'New Zealand', 'currency' => 'NZD', 'symbol' => '$'],
+        39 => ['name' => 'Canada', 'currency' => 'CAD', 'symbol' => '$'],
+        101 => ['name' => 'India', 'currency' => 'INR', 'symbol' => '₹'],
+        102 => ['name' => 'Indonesia', 'currency' => 'IDR', 'symbol' => '$'],
+        231 => ['name' => 'UAE', 'currency' => 'AED', 'symbol' => 'د.إ'],
+        232 => ['name' => 'United Kingdom', 'currency' => 'GBP', 'symbol' => '₤'],
+    ],
+
+    'agent_monthly_report_tax_invoice_to_email' => env('AGENT_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL', 'mithilesh@delimp.com'),
+    'operator_monthly_report_tax_invoice_to_email' => env('OPERATOR_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL', 'mithilesh@delimp.com'),
+    'agent_monthly_report_tax_invoice_to_email_cc' => env('AGENT_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL_CC', ''),
+    'operator_monthly_report_tax_invoice_to_email_cc' => env('OPERATOR_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL_CC', ''),
+    'bbt_pay_enabled' => env('BBT_PAY_ENABLED', false),
 ];
 

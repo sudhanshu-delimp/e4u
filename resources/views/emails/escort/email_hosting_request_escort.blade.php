@@ -27,7 +27,7 @@
                                             <br>
                                         </span>
                                     </td>
-                                </tr>
+                                </tr> 
                             </table>
                         </td>
                     </tr>
@@ -53,19 +53,19 @@
 
                             <div class="email-service-notes">
                                 <strong>Notes:</strong>
-                                <ol>
+                                <ol style="padding-left: 15px;">
                                     <li>
                                         Your Email service:
                                         <ol style="padding-left:0px; margin: 0; line-height: 22px; font-size: 13px;">
-                                            <div style="padding-left: 15px; margin-top: 10px; margin-bottom:10px;">
-                                                <div>(a)&nbsp;&nbsp;will be established within 24 hours of this request;</div>
-                                                <div>(b)&nbsp;&nbsp;will be active when you receive the notification; and</div>
-                                                <div>(c) &nbsp;&nbsp;can be accessed through a browser or by installing the Email account on your device.</div>
+                                            <div style="padding-left: 0px; margin-top: 10px; margin-bottom:10px;">
+                                                <div>(a) &nbsp;&nbsp; will be established within 24 hours of this request;</div>
+                                                <div>(b) &nbsp;&nbsp; will be active when you receive the notification; and</div>
+                                                <div>(c) &nbsp;&nbsp; can be accessed through a browser or by installing the Email account on your device.</div>
                                             </div>
                                         </ol>
                                     </li>
                                     <li>
-                                        See <a href="#" target="_blank">Terms &amp; Conditions</a> for how to use
+                                        See <a href="{{ route('pages.terms-conditions') }}" style="font-size: 13px;" target="_blank">Terms &amp; Conditions</a> for how to use
                                         this service.
                                     </li>
                                 </ol>

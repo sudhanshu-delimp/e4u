@@ -1636,7 +1636,7 @@
                                         <div class="col-lg-4 col-md-12 col-sm-12">
                                             <div class="form-group row tab-about-me-row-padding">
                                                 <label class="col-sm-4 font-weight-500"
-                                                    for="exampleFormControlSelect1">Ethnicity</label>
+                                                    for="exampleFormControlSelect1">Ethnicity:</label>
                                                 <div class="col-sm-8">
                                                     <select
                                                         class="change_default form-control form-control-sm select_tag_remove_box_sadow"
@@ -2421,7 +2421,8 @@
                      <label class="font-weight-500" for="title">
                             Title:
                         </label>
-                    @if ($hasTitles)
+                        <div class="form-group">
+                             @if ($hasTitles)
                        
                         {{-- Dropdown: existing saved titles --}}
                         <select id="title" name="about_title" onclick="titleInput(this)"
@@ -2455,6 +2456,8 @@
                             data-parsley-group="group_one" data-parsley-errors-container="#title-errors">
 
                     @endif
+                        </div>
+                   
 
                 </div>
 
@@ -2463,7 +2466,8 @@
                     <label class="font-weight-500" for="narration">
                         Narration:
                     </label>
-                    {{-- Dropdown: existing saved titles --}}
+                    <div  class="form-group">
+                        {{-- Dropdown: existing saved titles --}}
                     <select id="narration" name="about_narration"
                         class="js-stage-name-select form-control form-control-sm select_tag_remove_box_sadow change_default"
                         title="Narration" data-parsley-group="group_one"
@@ -2478,6 +2482,8 @@
                             </option>
                         @endforeach
                     </select>
+                    </div>
+                    
                 </div>
             </div>
 

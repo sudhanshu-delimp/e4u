@@ -214,6 +214,22 @@
 padding: 37px !important;
 }
  
+        .form-control{
+            height: 48px;
+            border-radius: 10px !important;
+            padding: 10px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0px;
+            color: var(--label-color);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        .form-check-label{
+            line-height: 20px !important;
+        }
     </style>
 @stop
 @section('content')
@@ -359,39 +375,39 @@ padding: 37px !important;
                                     <div class="d-flex justify-content-start gap-10">
                                         <div class="form-check">
                                             @if(!isPriceValid($default_duration['massage_price']))
-                                            <input class="form-check-input" type="checkbox"  required data-label="Vaccination" disabled name="service[]" value="massage" >
+                                            <input class="form-check-input" type="checkbox" id="message" required data-label="Vaccination" disabled name="service[]" value="massage" >
                                             @else
-                                            <input class="form-check-input" type="checkbox"  required data-label="Vaccination" checked name="service[]" value="massage" >
+                                            <input class="form-check-input" type="checkbox" id="message" required data-label="Vaccination" checked name="service[]" value="massage" >
                                             @endif
 
-                                            <label class="form-check-label">
+                                            <label class="form-check-label" for="message">
                                                 Massage
                                             </label>
                                         </div>
                                         <div class="form-check">
 
                                             @if(!isPriceValid($default_duration['incall_price']))
-                                            <input class="form-check-input" type="checkbox" disabled  name="service[]" value="2_hand"
+                                            <input class="form-check-input" id="2-hand" type="checkbox" disabled  name="service[]" value="2_hand"
                                                 value="2">
                                             @else
-                                            <input class="form-check-input" type="checkbox"  name="service[]" value="2_hand"
+                                            <input class="form-check-input" type="checkbox" id="2-hand" name="service[]" value="2_hand"
                                                 value="2" >
                                                 @endif
 
-                                            <label class="form-check-label">
+                                            <label class="form-check-label" for="2-hand">
                                                 +2 Hands
                                             </label>
                                         </div>
                                         <div class="form-check">
                                             @if(!isPriceValid($default_duration['outcall_price']))
-                                            <input class="form-check-input" type="checkbox" disabled name="service[]"  value="4_hand"
+                                            <input class="form-check-input" type="checkbox" id="4-hand" disabled name="service[]"  value="4_hand"
                                                 value="3">
                                             @else
-                                                <input class="form-check-input" type="checkbox"  name="service[]"  value="4_hand"
+                                                <input class="form-check-input" id="4-hand" type="checkbox"  name="service[]"  value="4_hand"
                                                 value="3" >
                                             @endif    
 
-                                            <label class="form-check-label">
+                                            <label class="form-check-label" for="4-hand">
                                                 +4 Hands.
                                             </label>
                                         </div>

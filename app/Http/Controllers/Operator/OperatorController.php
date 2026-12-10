@@ -31,6 +31,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use PDF;
 use App\Models\MonthlyReportQuery;
+use App\Mail\monthlyReport\MonthlyTaxInvoiceEmail;
+use Illuminate\Support\Facades\Mail;
+use App\Models\AgentMonthlyReport;
 
 class OperatorController extends BaseController
 {
@@ -419,6 +422,25 @@ class OperatorController extends BaseController
     }
     public function operatorMonthlyreport()
     {
+
+        //eport = AgentMonthlyReport::where('id', 9)->first();
+        //turn  view('emails.monthlyReport.agent_tax_invoice', compact('report'));
+        //$report = OperatorMonthlyReport::where('id', 2)->first();
+        //return  view('emails.monthlyReport.operator_tax_invoice', compact('report'));
+        /* 
+        try {
+            $report =  AgentMonthlyReport::where('id', 9)->first();
+            Mail::to('mithilesh@delimp.com')->send(new MonthlyTaxInvoiceEmail($report, 'agent', 'agent'));
+        } catch (\Throwable $e) {
+            Log::info('Monthly report invoice not found for view. ' . $e->getMessage() . " Line no.:" . $e->getLine() . " Line no.:" . $e->getFile());
+        } */
+        /* $report = OperatorMonthlyReport::where('id', 2)->first();
+        $agentIds = $report->agent_ids;
+        $billingPeriodFrom = $report->billing_period_from;
+        $billingPeriodTo = $report->billing_period_to;
+        $res = $this->compareAgentMonthlyReportApproval([$report->agent_ids], $billingPeriodFrom, $billingPeriodTo);
+        dd($res); */
+
         return  view('operator.management.reports.operators.fees.operator-monthly-report');
     }
 
@@ -544,38 +566,27 @@ class OperatorController extends BaseController
                 /*  $dropDown .= '<div class="dropdown-divider"></div><a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query"  id="openQueryModel"><i class="fa fa-search-minus"></i>Query</a>';
                     $divider = '<div class="dropdown-divider"></div>'; */
             } else if ($item->status == 'approved') {
-                //Query
-
-                /* $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayOperatorRreport"><i class="fa fa-star"></i>Pay</a>';
-                    $divider = '<div class="dropdown-divider"></div>'; */
-                /* 
-                     $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="pending"  id="updateMonthlyReportStatus"><i class="fa fa-search-minus"></i>Pending</a>';
-                    $divider = '<div class="dropdown-divider"></div>'; */
-                //Query
-
-
+               $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
+               $queryTitle = "View Query";
             } else if ($item->status == 'paid') {
-                //pending
 
-                /* $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="pending"  id="updateMonthlyReportStatus"><i class="fa fa-search-minus"></i>Pending</a>';
-                    $divider = '<div class="dropdown-divider"></div>'; */
+                 $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
                 $queryShowHide = false;
                 if ($queryCount > 0) {
                     $queryShowHide = true;
                 }
                 $queryTitle = "View Query";
-    
             } else if ($item->status == 'query') {
                 $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query_resolved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Query Resolve</a><div class="dropdown-divider"></div>';
             } else if ($item->status == 'query_resolved') {
                 //query_resolved
 
-                /*  $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Approve</a><div class="dropdown-divider"></div>'; */
+                $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="approved"  id="updateMonthlyReportStatus"><i class="fa fa-check-circle"></i>Approve</a><div class="dropdown-divider"></div>';
             }
 
             //View Query
             if ($queryShowHide) {
-                $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query" data-original_status="' . $item->status . '"  id="openQueryModel"><i class="fa fa-search-minus"></i>' . $queryTitle . '</a>';
+                $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query" data-original_status="' . $item->status . '"  id="openQueryModel"><i class="fa fa-eye"></i>' . $queryTitle . '</a>';
                 $divider = '<div class="dropdown-divider"></div>';
             }
             //  View Detail
@@ -623,24 +634,45 @@ class OperatorController extends BaseController
             $status = $data['status'];
             $note = $data['note'] ?? "";
             $report = OperatorMonthlyReport::where('id', $id)->first();
+
             if ($report) {
+                $currentStatus = $report->status;
                 $report->status = $status;
+                $agentIds = $report->agent_ids;
+                $billingPeriodFrom = $report->billing_period_from;
+                $billingPeriodTo = $report->billing_period_to;
+
                 if ($status == 'approved') {
+                    $msg = "All agents in your territory have monthly reports that are still pending approval. Once all their reports have been approved, you can approve your report.";
+                    $res = $this->compareAgentMonthlyReportApproval([$report->agent_ids], $billingPeriodFrom, $billingPeriodTo);
+                    if (!$res['all_agents_approved']) {
+                        return $this->errorResponse($msg);
+                    }
+
                     $report->report_approved = now();
+                    $invoiceNumber = "INV-" . now()->format('Ymd') . 'O' . str_pad($id, 4, '0', STR_PAD_LEFT);
+                    $report->invoice_number = $invoiceNumber;
+
+                    // Send email with attachment to the BBT
+                    $sentTo = config('constants.operator_monthly_report_tax_invoice_to_email');
+                    $sentToCC = config('constants.operator_monthly_report_tax_invoice_to_email_cc');
+
+                    try {
+                        $mailResp = false;
+                        if (!empty($sentTo)) {
+                            $mail = Mail::to($sentTo);
+                            if (!empty($sentToCC)) {
+                                $mail->cc($sentTo);
+                            }
+                            $mailResp = $mail->queue(new MonthlyTaxInvoiceEmail($report, 'operator', 'operator'));
+                        }
+                    } catch (\Throwable $e) {
+                        $report->status = $currentStatus;
+                        $report->report_approved = null;
+                        Log::info('Monthly report invoice not found for view. ' . $e->getMessage() . " Line no.:" . $e->getLine() . " Line no.:" . $e->getFile());
+                    }
                 }
                 if ($report->save()) {
-                    if ($status == 'query' || $status == 'query_resolved') {
-                        $userId = auth()->user()->id;
-                        $userType = auth()->user()->type;
-                        $reportQueryObj = (new monthlyReportQuery);
-                        $reportQueryObj->fee_report_id = $id;
-                        $reportQueryObj->status = $status;
-                        $reportQueryObj->submitted_by = $userId;
-                        $reportQueryObj->user_type = $userType;
-                        $reportQueryObj->report_date = date('Y-m-d H:i:s');;
-                        $reportQueryObj->notes = $note;
-                        //$reportQueryObj->save();
-                    }
                     $msg = ($status == 'query') ? 'Query submitted successfully.' : 'Monthly fee report status successfully updated.';
                     return $this->successResponse($msg);
                 }
@@ -800,5 +832,41 @@ class OperatorController extends BaseController
             return response()->redirectTo('/operator-dashboard/management/reports/operator-monthly-report')->with('error', 'Error occurred while fetching the report data. Please try later.');
         }
         return response()->redirectTo('/operator-dashboard/management/reports/operator-monthly-report')->with('error', 'Monthly fee record not found.');
+    }
+
+    public function compareAgentMonthlyReportApproval($agentIds = [], $billingPeriodFrom, $billingPeriodTo)
+    {
+        if (empty($agentIds) || !$billingPeriodFrom || !$billingPeriodTo) {
+            $response = [
+                'error' => true,
+                'total_agents' => 0,
+                'approved_agents' => 0,
+                'pending_approval_agents' => 0,
+                'all_agents_approved' => false,
+            ];
+        }
+
+        $agentIds = is_array($agentIds)
+            ? $agentIds
+            : array_filter(array_map('trim', explode(',', $agentIds)));
+
+        $totalAgents = count(array_unique($agentIds));
+
+        $approvedAgents = AgentMonthlyReport::whereIn('agent_id', $agentIds)
+            ->whereDate('billing_period_from', $billingPeriodFrom)
+            ->whereDate('billing_period_to', $billingPeriodTo)
+            ->where('status', 'approved')
+            ->distinct()
+            ->count('agent_id');
+
+        $response = [
+            'error' => false,
+            'total_agents' => $totalAgents,
+            'approved_agents' => $approvedAgents,
+            'pending_approval_agents' => max(0, $totalAgents - $approvedAgents),
+            'all_agents_approved' => $approvedAgents === $totalAgents,
+        ];
+
+        return $response;
     }
 }

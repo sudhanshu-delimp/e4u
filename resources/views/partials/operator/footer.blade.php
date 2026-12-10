@@ -246,6 +246,7 @@
                     });
                 </script>
             @endif
-        @endforeach    
+        @endforeach 
+         <x-chat.notifier :url="url('/operator-dashboard/operator-messages')" />   
 </body>
 </html>

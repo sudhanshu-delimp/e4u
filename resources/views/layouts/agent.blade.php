@@ -47,7 +47,7 @@
             </div>
         </div>
     </div>
-
+<div id="ajaxLoader" class="ajaxLoading" style="display:none;"></div> 
 @include('partials.agent.footer')
 
 

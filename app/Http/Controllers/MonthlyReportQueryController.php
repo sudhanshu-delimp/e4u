@@ -3,12 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\BaseController;
-use Carbon\Carbon;
+use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use App\Models\MonthlyReportQuery;
 use App\Models\AgentMonthlyReport;
 use App\Models\OperatorMonthlyReport;
+use App\Models\Operator;
 use Exception;
+use PDF;
+use App\Models\Notification;
+
 
 class MonthlyReportQueryController extends BaseController
 {
@@ -24,6 +28,7 @@ class MonthlyReportQueryController extends BaseController
         try {
             $data = $request->all();
             $userId = auth()->user()->id;
+            $userType = auth()->user()->type;
             $feeReportType = "";
             if ($data) {
                 $id = $data['id'];
@@ -43,8 +48,20 @@ class MonthlyReportQueryController extends BaseController
 
                 if ($report) {
                     $sreportStatus = $report->status;
-                    if (in_array($sreportStatus, ['approved', 'pending', 'query_resolved', 'query'])) {
-                        $report->status = 'query';
+                    if (in_array($sreportStatus, ['pending', 'query_resolved', 'query'])) {
+                       
+                        if(in_array($userType, ['1', '9']) && $reportFor == 'agent' &&  $sreportStatus == 'pending'){
+                            $report->status = 'query';
+                        } else if(in_array($userType, ['1']) && $reportFor == 'operator' &&  $sreportStatus == 'pending'){
+                            $report->status = 'query';
+                        } else if(in_array($userType, ['1', '9']) && $reportFor == 'agent' &&  $sreportStatus == 'query_resolved'){
+                            $report->status = 'query_resolved';
+                        } else if(in_array($userType, ['1']) && $reportFor == 'operator' &&  $sreportStatus == 'query_resolved'){
+                            $report->status = 'query_resolved';
+                        } else {
+                              $report->status = 'query';
+                        }
+                       
                     }
 
                     if ($report->save()) {
@@ -112,17 +129,13 @@ class MonthlyReportQueryController extends BaseController
 
                         $msg['messages'][] = [
                             'member_id'  => $result->submittedBy->member_id,
-                            'email'      => $result->submittedBy->email,
-                            'name'       => ($result->user_type == '5')
-                                ? $result->submittedBy->business_name
-                                : $result->submittedBy->name,
-                            'message'    => $result->notes,
-                            'user_type'  => (string) $result->user_type,
-                            'report_date' => $result->report_date,
+                            'email' => $result->submittedBy->email,
+                            'name' => ($result->user_type == '5') ? $result->submittedBy->business_name : $result->submittedBy->name,
+                            'message' => $result->notes,
+                            'user_type'=> (string) $result->user_type,
+                            'report_date'=> $result->report_date,
                             'created_at' => $result->created_at,
-                            'side'        => ($userType == $result->user_type)
-                                ? 'sender'
-                                : 'receiver',
+                            'side' => ($userType == $result->user_type)? 'sender' : 'receiver',
                         ];
                     }
 
@@ -139,5 +152,101 @@ class MonthlyReportQueryController extends BaseController
             'status' =>  false,
             'conversations' => [],
         ], 200);
+    }
+
+    /**
+     * View monthly fee invoice
+     * 
+     * @param \Illuminate\Http\Request $request
+     */
+    public function viewMonthlyTaxInvoice(Request $request)
+    {
+        try {
+            $reportId  = $request->report_id;
+            $reportFor  = $request->report_for;
+            $console  = $request->console;
+            if ($reportFor == 'operator') {
+                $report = OperatorMonthlyReport::where('id', $reportId)->first();
+            } else {
+                $report = AgentMonthlyReport::where('id', $reportId)->first();
+            }
+            if ($report) {
+                $html = view(
+                    'modal.monthly_report.partial_monthly_tax_invoice',
+                    compact('report', 'console', 'reportFor')
+                )->render();
+
+                return response()->json([
+                    'status' =>  true,
+                    'html' => $html,
+                ], 200);
+            }
+        } catch (\Throwable $e) {
+            \Log::error('Monthly report invoice not found for view. ' . $e->getMessage());
+        }
+        return response()->json([
+            'status' =>  false,
+            'html' => "",
+            'message' => "Tax invoice data not found.",
+        ], 200);
+    }
+
+    /**
+     * Print the monthly tax invoice
+     * 
+     * @param \Illuminate\Http\Request $request
+     */
+    public function printMonthlyTaxInvoice(Request $request)
+    {
+        try {
+            $reportId  = $request->invoice_monthly_report_id;
+            $reportFor  = $request->invoice_report_for;
+            $invoiceConsole  = $request->invoice_console;
+
+           if ($reportFor == 'operator') {
+                $report = OperatorMonthlyReport::with('operator')->where('id', $reportId)->first();
+            } else {
+                 $report = AgentMonthlyReport::with('state', 'agent')->where('id', $reportId)->first();
+            }
+
+            if ($report) {
+                $pdfName = "monthly_'.$reportFor.'_tax_invoice.pdf";
+                $pdf = PDF::loadView(
+                    'operator.management.reports.print_monthly_tax_invoice',
+                    ['report' => $report, 'console' => $invoiceConsole, 'reportFor' => $reportFor]
+                )->setOption(['isRemoteEnabled' => true]);
+                return $pdf->stream($pdfName);
+            }
+        } catch (\Throwable $e) {
+            \Log::error('Monthly report invoice not found for print. ' . $e->getMessage());
+        }
+        return redirect()->back()->with('error', __('Monthly report tax invoice not found for print'));
+    }
+
+    /** 
+     * For testing purpose
+     */
+        public function viewMonthlyTaxInvoiceTest()
+    {
+        try {
+            $reportId  = 2;
+            $reportFor  = 'agent';
+            $console  = 'operator';
+            if ($reportFor == 'operator') {
+                $report = OperatorMonthlyReport::with('operator')->where('id', $reportId)->first();
+            } else {
+                $report = AgentMonthlyReport::with('state', 'agent')->where('id', $reportId)->first();
+            }
+            if ($report) {
+               // dd( $report->toArray());
+                return view(
+                    'modal.monthly_report.partial_monthly_tax_invoice',
+                    compact('report', 'console', 'reportFor')
+                );
+            }
+        } catch (\Throwable $e) {
+            \Log::error('Monthly report invoice not found for view. ' . $e->getMessage());
+        }
+       
     }
 }
