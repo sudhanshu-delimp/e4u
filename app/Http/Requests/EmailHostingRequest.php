@@ -30,7 +30,7 @@ class EmailHostingRequest extends FormRequest
 
       'email' => ['required', 'email', 'max:255'],
       'first_name' => ['required', 'max:255'],
-      'last_name' => ['nullable', 'max:255'],
+      'last_name' => ['required', 'max:255'],
       'term_condition' => ['required', 'accepted'],
       'auth' => ['required', 'accepted'],
       'period_required' => ['required', 'numeric'],
