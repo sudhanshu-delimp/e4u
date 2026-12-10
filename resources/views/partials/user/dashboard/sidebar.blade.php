@@ -345,13 +345,37 @@
                 'guide',
                 'laws',
                 'ticket-list','submitticket','view-and-reply-ticket','profile'
-            ]) || in_array(request()->segment(1), [])) show @endif"
+            ]) || in_array(request()->segment(1), []) || in_array(request()->segment(3), ['my-wallet', 'transaction-summary'])) show @endif"
             data-parent="#accordionSidebar">
             <div class="collapse-inner">
 
                
+                
+                <!-- Bookkeeping -->
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Bookkeeping"
+                    aria-expanded="false" aria-controls="Bookkeeping">
+                    <img width="16" height="17"
+                        src="{{ asset('assets/dashboard/img/menu-icon/bookshelf.png') }}">
+                    <span>Bookkeeping</span>
+                </a>
 
-                {{-- Communication --}}
+                <div id="Bookkeeping" class="collapse @if (in_array(request()->segment(3), ['my-wallet', 'transaction-summary'])) show @endif"
+                    data-parent="#Administration">
+
+                    <div class="py-0 collapse-inner rounded mb-2">
+                        <a class="collapse-item" href="{{ route('user.my-wallet') }}">
+                            <img src="{{ asset('assets/dashboard/img/menu-icon/credit-card-plus.png') }}">
+                            <span style="{{ request()->segment(3) == 'my-wallet' ? 'color: #e5365a;' : '' }}">My Wallet</span>
+                        </a>
+                        <a class="collapse-item" href="{{ route('user.transaction-summary') }}">
+                            <img src="{{ asset('assets/dashboard/img/menu-icon/credit-card-settings.png') }}">
+                            <span style="{{ request()->segment(3) == 'transaction-summary' ? 'color: #e5365a;' : '' }}">Transaction Summary</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- end -->
+
+                <!-- Communication -->
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Communication"
                     aria-expanded="false" aria-controls="Communication">
                     <img width="16" height="17"
