@@ -128,6 +128,23 @@ textarea {
         grid-template-columns: 1fr 1fr 1fr;
             gap:5px;
     }
+    
+        .form-control{
+            height: 48px;
+            border-radius: 10px !important;
+            padding: 10px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0px;
+            color: var(--label-color);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        .form-check-label{
+            line-height: 20px !important;
+        }
 
 @media (min-width:600px) and (max-width: 1024px) {
    .grid-container {
@@ -169,7 +186,7 @@ img#blah8 {
          </div>
          <div class="business-info-field pt-4">
             <div class="form-group business-field">
-               <label for="profile_name">Profile Name:</label>
+               <label for="profile_name">Profile Name</label>
                  <!-- <input type="hidden" value="{{ $user->business_name}}" class="form-control" id="profile_profile_name"> -->
                   <input type="text"  value="" name="profile_name" class="form-control" id="profile_name"   placeholder="Enter Profile Name" required data-tab="group_one">
                  
@@ -177,7 +194,7 @@ img#blah8 {
 
             <div class="form-group business-field">
                <label for="business_name">
-                  Business Name:</label>
+                  Business Name</label>
                   <!-- <input type="hidden" value="{{ $user->business_name}}" class="form-control" id="profile_business_name"> -->
                   <input type="text" value="{{ $user->name }}" name="business_name" class="form-control" id="business_name" placeholder="Enter Business Name"  required data-tab="group_one">
                   
@@ -185,20 +202,20 @@ img#blah8 {
 
             <div class="form-group business-field">
                <label for="business_no">
-                  Business No:</label>
+                  Business No</label>
                   <!-- <input type="hidden" value="{{ $user->business_number}}" class="form-control" id="profile_business_no"> -->
                   <input type="text" value="{{ $user->getRawOriginal('business_number')}}" name="business_no" class="form-control" id="business_no" placeholder="Enter Business Number" >               
             </div>
 
             <div class="form-group business-field">
                <label for="phone">
-                  Mobile No: </label>
+                  Mobile No </label>
                   <!-- <input type="hidden" value="{{ $user->phone}}" class="form-control" id="profile_phone"> -->
                   <input type="text" value="{{ $user->getRawOriginal('phone')}}" name="phone" class="form-control" id="phone" placeholder="Enter Mobile Number">           
             </div>
 
             <div class="form-group business-field">
-               <label for="address">Address:</label>
+               <label for="address">Address</label>
                <input type="text" value="{{ $user->business_address}}" class="form-control" id="address" name="address" >           
                            
             </div>

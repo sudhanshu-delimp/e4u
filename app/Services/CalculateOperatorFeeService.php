@@ -38,7 +38,7 @@ class CalculateOperatorFeeService
             $billingStartDate = $report->billing_period_from;
             $billingEndDate = $report->billing_period_to;
             $agentMemberId = $report->agent?->member_id ?? '';
-            $operatorCommission = ($report->commission_amount > 0) ? $report->commission_amount : $operatorVariableCommission;
+            $operatorCommission = ($report->commission_amount > 0) ? (float) $report->commission_amount : (float) $operatorVariableCommission;
 
             $billingStartDate = Carbon::parse($billingStartDate)->format('Y-m-d');
             $billingEndDate = Carbon::parse($billingEndDate)->format('Y-m-d');
@@ -100,12 +100,12 @@ class CalculateOperatorFeeService
                         'itemsMany.item',
                     ])
                     ->where('agent_id', (int)$agentId)
-                    ->whereBetween('commission_date', [$billingStartDate." 00:00:00", $billingEndDate." 23:59:59"])
+                    ->whereBetween('commission_date', [$billingStartDate . " 00:00:00", $billingEndDate . " 23:59:59"])
                     ->get();
                 if ($commissions->isNotEmpty()) {
 
                     $agentMemberId = $commissions[0]->agent?->member_id ?? '';
-                    $result = $commissions->groupBy('user_id')->map(function ($records) use( $operatorCommission) {
+                    $result = $commissions->groupBy('user_id')->map(function ($records) use ($operatorCommission) {
 
                         $first = $records->first();
                         $total_purchase_amount = number_format($records->sum('purchase_amount'), 2, '.', '');
@@ -116,7 +116,7 @@ class CalculateOperatorFeeService
                             'user_type' => $first->user_type,
                             'user_name' => (filled($first->user->name)
                                 ? $first->user->name
-                                : $first->user->business_name)." (".($first->user->member_id).")",
+                                : $first->user->business_name) . " (" . ($first->user->member_id) . ")",
                             'user_member_id' => filled($first->user->member_id)
                                 ? $first->user->member_id
                                 : '',
@@ -129,7 +129,7 @@ class CalculateOperatorFeeService
                                 ? $first->agent->name
                                 : $first->agent->business_name,
 
-                            'total_purchase_amount' =>$total_purchase_amount,
+                            'total_purchase_amount' => $total_purchase_amount,
                             'total_commission_amount' => $total_commission_amount,
                             'total_days' => $records->sum(function ($record) {
 
@@ -196,9 +196,9 @@ class CalculateOperatorFeeService
             $result = $result->groupBy('user_type');
             //$feeDetails = $this->calculateFeeDetails($commissions, $operatorCommission);
             $feeDetails = $this->calculateFeeDetailsMany($commissions, $operatorCommission);
-            
+
             foreach ($result as $userType => $rows) {
-               
+
                 foreach ($rows as $index => $row) {
                     if (isset($row['user_id'])) {
                         $userId = $row['user_id'];
@@ -229,7 +229,7 @@ class CalculateOperatorFeeService
 
     private function calculateFeeDetails($reports, $operatorCommission = 2)
     {
-        $result = $reports->groupBy('user_id')->map(function ($rows) use($operatorCommission) {
+        $result = $reports->groupBy('user_id')->map(function ($rows) use ($operatorCommission) {
 
             $summary = [
                 'P' => ['days' => 0, 'purchase' => 0, 'commission' => 0],
@@ -346,6 +346,7 @@ class CalculateOperatorFeeService
         return  $result;
     }
 
+
     private function calculateFeeDetailsMany($reports, $commissionPercent = 2)
     {
         $result = $reports->groupBy('user_id')->map(function ($rows) use ($commissionPercent) {
@@ -361,7 +362,7 @@ class CalculateOperatorFeeService
 
             foreach ($rows as $row) {
 
-                // Get multiple items, otherwise use the single item
+                // Get multiple items, otherwise fallback to single item
                 $items = collect($row->itemsMany ?? []);
 
                 if ($items->isEmpty() && $row->items) {
@@ -377,10 +378,19 @@ class CalculateOperatorFeeService
                         continue;
                     }
 
-                    $purchase = (float) data_get($item, 'paid_rate', 0);
-                    $commission = round(($purchase * $commissionPercent) / 100, 2 );
+                    /*
+                 * Calculate purchase amount using net_amount.
+                 */
+                    $purchase = (float) data_get($paymentItem, 'net_amount', 0);
 
-                    // Calculate days
+                    /*
+                 * Calculate fixed commission percentage (2%).
+                 */
+                    $commission = number_format((($purchase * $commissionPercent) / 100), 2, '.', '');
+
+                    /*
+                 * Calculate days.
+                 */
                     $days = 0;
 
                     $startDate = data_get($item, 'start_date');
@@ -403,23 +413,14 @@ class CalculateOperatorFeeService
                  */
                     if ($row->user_type == 3 && $itemType == \App\Models\Purchase::class) {
 
-                        switch ((int) data_get($item, 'membership')) {
+                        $membership = (int) data_get($item, 'membership');
 
-                            case 1:
-                                $key = 'P';
-                                break;
-
-                            case 2:
-                                $key = 'G';
-                                break;
-
-                            case 3:
-                                $key = 'S';
-                                break;
-
-                            default:
-                                $key = null;
-                        }
+                        $key = match ($membership) {
+                            1 => 'P',
+                            2 => 'G',
+                            3 => 'S',
+                            default => null,
+                        };
 
                         if ($key) {
                             $summary[$key]['days'] += $days;
@@ -441,7 +442,6 @@ class CalculateOperatorFeeService
                  */
                     } elseif ($row->user_type == 3 && $itemType == \App\Models\EscortBumpup::class) {
 
-                        $summary['EBU']['days'] = 0;
                         $summary['EBU']['purchase'] += $purchase;
                         $summary['EBU']['commission'] += $commission;
 
@@ -459,19 +459,11 @@ class CalculateOperatorFeeService
                  */
                     } elseif ($row->user_type == 4 && $itemType == \App\Models\MassageBumpup::class) {
 
-                        $summary['PU']['days'] = 0;
                         $summary['MBU']['purchase'] += $purchase;
                         $summary['MBU']['commission'] += $commission;
                     }
                 }
             }
-
-            // Format amounts after all calculations
-            foreach ($summary as &$value) {
-                $value['purchase'] = number_format($value['purchase'], 2, '.', '');
-                $value['commission'] = number_format($value['commission'], 2, '.', '');
-            }
-            unset($value);
 
             $firstRow = $rows->first();
 

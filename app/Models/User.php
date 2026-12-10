@@ -409,12 +409,7 @@ class User extends Authenticatable
     {
         # code...
     }
-
-    public function getHomeStateAttribute()
-    {
-        return $this->state->iso2;
-        //return strtoupper(substr(config('escorts.profile.statesName')[$this->state->name],0,2));
-    }
+    
     public function ContactType($val)
     {
         $arr = [];
@@ -694,19 +689,24 @@ class User extends Authenticatable
         return $this->belongsTo('App\Models\City', 'city_id');
     }
 
-    public function state()
-    {
-        return $this->belongsTo('App\Models\State', 'state_id');
-    }
-
     public function country()
     {
         return $this->belongsTo('App\Models\Country', 'country_id');
     }
 
+    public function state()
+    {
+        return $this->belongsTo('App\Models\State', 'state_id');
+    }
+
     public function currentState()
     {
         return $this->belongsTo('App\Models\State', 'current_state_id');
+    }
+
+    public function getHomeStateAttribute()
+    {
+        return $this->state->iso2;
     }
 
     public function pages()

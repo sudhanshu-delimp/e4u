@@ -97,7 +97,7 @@
                                 <tr>
                                     <td width="40%" valign="bottom" align="left" style="font-size: 12px; line-height: 1.6; color: #0c223d; padding-bottom: 2px;">
                                         <div><strong>Member ID:</strong> {{ $payment?->user?->member_id ?? '---' }}</div>
-                                        <div><strong>Location:</strong> {{ $payment?->user?->home_state ?? '---' }}</div>
+                                        <div><strong>Location:</strong> {{ !empty($payment) && !empty($payment->currentState) ? $payment->currentState->iso2 : '---' }}</div>
                                     </td>
                                     <td width="60%" valign="bottom" align="right">
                                         <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; border: 1px solid #cbd5e1; text-align: center;">

@@ -340,7 +340,7 @@ private function calculateFeeDetailsMany($reports)
 
             // Total item amount for proportional commission calculation
             $totalItemsAmount = (float) $items->sum(function ($paymentItem) {
-                return (float) data_get($paymentItem, 'amount', 0);
+                return (float) data_get($paymentItem, 'net_amount', 0);
             });
 
             foreach ($items as $paymentItem) {
@@ -357,7 +357,7 @@ private function calculateFeeDetailsMany($reports)
                  * Use payment item amount, not report purchase_amount,
                  * because a report can contain multiple items.
                  */
-                $purchase = (float) data_get($paymentItem, 'amount', 0);
+                $purchase = (float) data_get($paymentItem, 'net_amount', 0);
 
                 /*
                  * Calculate proportional commission.
@@ -467,167 +467,4 @@ private function calculateFeeDetailsMany($reports)
     return $result;
 }
 
-
-
-    private function calculateFeeDetailsMany2($reports)
-    {
-
-        $result = $reports->groupBy('user_id')->map(function ($rows) {
-
-            $summary = [
-                'P'   => ['days' => 0, 'purchase' => 0, 'commission' => 0],
-                'G'   => ['days' => 0, 'purchase' => 0, 'commission' => 0],
-                'S'   => ['days' => 0, 'purchase' => 0, 'commission' => 0],
-                'PU'  => ['days' => 0, 'purchase' => 0, 'commission' => 0],
-                'EBU' => ['days' => 0, 'purchase' => 0, 'commission' => 0],
-                'MBU' => ['days' => 0, 'purchase' => 0, 'commission' => 0],
-            ];
-             //echo "<pre/>";
-            //print_r($rows->toArray());die;
-
-            foreach ($rows as $row) {
-               
-                
-                $commissionPercent = $row->commission_amount;
-                //Get multiple items, otherwise use the single item
-                $items = collect($row->itemsMany ?? []);
-
-                if ($items->isEmpty() && $row->items) {
-                    $items = collect([$row->items]);
-                }
-               
-                foreach ($items as $paymentItem) {
-                $purchase = 0;
-                $commission = 0;
-                    $itemType = data_get($paymentItem, 'item_type');
-                    $item = data_get($paymentItem, 'item');
-
-                    if (!$item) {
-                        continue;
-                    }
-                    $tour_location_id = $item->tour_location_id;
-                    if($tour_location_id > 0) {
-                        $purchase = (float) data_get($item, 'paid_rate', 0);
-                        $commission = round(($purchase * $commissionPercent) / 100,2);
-                    } else {
-                        $purchase = 0;
-                        $commission = 0;
-                        $purchase = (float)$row->purchase_amount;
-                        $commission = (float)$row->total_commission_amount;
-                    }
-
-
-                    // Calculate days
-                    $days = 0;
-
-                    $startDate = data_get($item, 'start_date');
-                    $endDate = data_get($item, 'end_date');
-
-                    if (!empty($startDate) && !empty($endDate)) {
-
-                        $format = preg_match('/^\d{2}-\d{2}-\d{4}$/', $startDate)
-                            ? 'd-m-Y'
-                            : 'Y-m-d';
-
-                        $start = Carbon::createFromFormat($format, $startDate);
-                        $end = Carbon::createFromFormat($format, $endDate);
-
-                        $days = $start->diffInDays($end) + 1;
-                    }
-
-                    /*
-                 * Escort Membership
-                 */
-                    if ($row->user_type == 3 && $itemType == "App\Models\Purchase") {
-
-                        switch ($item['membership']) {
-
-                            case 1:
-                                $key = 'P';
-                                break;
-
-                            case 2:
-                                $key = 'G';
-                                break;
-
-                            case 3:
-                                $key = 'S';
-                                break;
-
-                            default:
-                                $key = null;
-                        }
-
-                        if ($key) {
-                            $summary[$key]['days'] += $days;
-                            $summary[$key]['purchase'] += $purchase;
-                            $summary[$key]['commission'] += $commission;
-                        }
-
-                /*
-                 * Escort Pinup
-                 */
-                    } elseif ($row->user_type == 3 && $itemType == \App\Models\EscortPinup::class) {
-
-                        //echo "<pre/>";
-                        //print_r($item->toArray());die;
-                        $summary['PU']['days'] += $days;
-                        $summary['PU']['purchase'] += $purchase;
-                        $summary['PU']['commission'] += $commission;
-
-                /*
-                 * Escort Bumpup
-                 */
-                    } elseif ($row->user_type == 3 && $itemType == \App\Models\EscortBumpup::class) {
-
-                        $summary['EBU']['days'] = 0;
-                        $summary['EBU']['purchase'] += $purchase;
-                        $summary['EBU']['commission'] += $commission;
-
-                        /*
-                 * Massage Pinup
-                 */
-                    } elseif ($row->user_type == 4 && $itemType == \App\Models\MassagePinup::class) {
-
-                        $summary['PU']['days'] += $days;
-                        $summary['PU']['purchase'] += $purchase;
-                        $summary['PU']['commission'] += $commission;
-
-                        /*
-                 * Massage Bumpup
-                 */
-                    } elseif ($row->user_type == 4 && $itemType == \App\Models\MassageBumpup::class) {
-
-                        $summary['PU']['days'] = 0;
-                        $summary['MBU']['purchase'] += $purchase;
-                        $summary['MBU']['commission'] += $commission;
-                    }
-                }
-            }
-
-            // Format amounts after all calculations
-           /*  foreach ($summary as &$value) {
-                $value['purchase'] = number_format($value['purchase'], 2, '.', '');
-                $value['commission'] = number_format($value['commission'], 2, '.', '');
-            }
-            unset($value); */
-
-            $firstRow = $rows->first();
-
-            return [
-                'user_id'   => $firstRow->user_id,
-                'user_type' => $firstRow->user_type,
-                'user_name' => $firstRow->user['name'] ?: $firstRow->user['business_name'],
-
-                'P'   => $summary['P'],
-                'G'   => $summary['G'],
-                'S'   => $summary['S'],
-                'PU'  => $summary['PU'],
-                'EBU' => $summary['EBU'],
-                'MBU' => $summary['MBU'],
-            ];
-        });
-
-        return $result;
-    }
 }

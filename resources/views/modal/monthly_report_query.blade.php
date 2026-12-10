@@ -196,7 +196,7 @@
         let maxLength = parseInt('{{$maxlength}}');
         $("#showHideQueryForm").show();
         $(document).ready(function() {
-
+             $('#ajaxLoader').hide();
             $(document).on('click', '#openQueryModel', function() {
                 $('#queryForm')[0].reset();
                 let id = $(this).data('id');
@@ -210,7 +210,7 @@
                 $('#original_status').val(origin_status);
                 
                 $("#showHideQueryForm").show();
-                 if(origin_status == 'paid') {
+                 if(origin_status == 'paid' || origin_status == 'approved' || origin_status == 'bbt_paid' || origin_status == 'authorise') {
                     $("#queryForm").hide();
                     $("#queryTitle").text("View Query");
                  }
@@ -278,6 +278,7 @@
             /*** Submit the query */
             $(document).on('click', '#submitQuery', function(e) {
                 e.preventDefault();
+                $('#ajaxLoader').hide();
                 $('#submitQuery').text("Send");
                 $('#submitQuery').prop('disabled', false);
                 let id = $('#fee_id').val();
@@ -298,6 +299,7 @@
                         _token: '{{ csrf_token() }}'
                     },
                     beforeSend: function() {
+                    $('#ajaxLoader').show();
                     $('#submitQuery').text("Sending");
                     $('#submitQuery').prop('disabled', true);
                     
@@ -323,7 +325,10 @@
                     },
                     error: function() {
                         swal_error_popup("Error occurred while updating the status.");
-                    }
+                    },
+                    complete: function () {
+                    $('#ajaxLoader').hide();
+                }
                 });
             });
 

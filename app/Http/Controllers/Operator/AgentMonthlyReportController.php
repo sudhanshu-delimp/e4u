@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use PDF;
 use App\Models\Notification;
+use App\Mail\monthlyReport\MonthlyTaxInvoiceEmail;
 
 class AgentMonthlyReportController extends BaseController
 {
@@ -50,8 +51,8 @@ class AgentMonthlyReportController extends BaseController
       ->get();
 
     //dd( $reports->toArray());
-    //return  view('operator.management.reports.agents.fees.monthly-report');
-    return view('operator.dashboard.reports.agents-monthly-report');
+    return  view('operator.management.reports.agents.fees.monthly-report');
+    //return view('operator.dashboard.reports.agents-monthly-report');
   }
 
 
@@ -180,12 +181,13 @@ class AgentMonthlyReportController extends BaseController
         $dropDown .= '<div class="dropdown-divider"></div><a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query"  id="openQueryModel"><i class="fa fa-search-minus"></i>Query</a>';
         $divider = '<div class="dropdown-divider"></div>'; */
       } else if ($item->status == 'approved') {
-        //Query
-        $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayAgentreport"><i class="fa fa-star"></i>Pay</a><div class="dropdown-divider"></div>';
-        $divider = '<div class="dropdown-divider"></div>';
+        //View Invoice
+         $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
+
+        /* $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayAgentreport"><i class="fa fa-star"></i>Pay</a><div class="dropdown-divider"></div>';
+        $divider = '<div class="dropdown-divider"></div>'; */
       } else if ($item->status == 'paid') {
-        //Query
-        //$dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query"  id="updateMonthlyReportStatus"><i class="fa fa-search-minus"></i>Query</a>';
+        $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
 
         $queryTitle = "View Query";
         $queryShowHide = false;
@@ -201,6 +203,16 @@ class AgentMonthlyReportController extends BaseController
 
         $dropDown .= '<div class="dropdown-divider"></div><a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="query"  id="openQueryModel"><i class="fa fa-search-minus"></i>Query</a>';
         $divider = '<div class="dropdown-divider"></div>'; */
+      } else if ($item->status == 'bbt_paid') {
+        //BBT Paid
+       
+       $item->status_name = '<span class="custom_badge_lg ' . getStatusBadgeClass($status) . '">BBT Paid </span>';
+       $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid"  id="viewPayAgentreport"><i class="fa fa-star"></i>Pay</a><div class="dropdown-divider"></div>';
+
+       $dropDown .= '<a class="dropdown-item d-flex align-items-center justify-content-start gap-10 monthlyViewTaxInvoice" href="javascript:void(0)" data-id="' . $item->id . '" data-status="paid" "><i class="fa fa-eye"></i>View Invoice</a><div class="dropdown-divider"></div>';
+
+       $divider = '<div class="dropdown-divider"></div>';
+       $queryTitle = "View Query";
       }
 
       //View Query

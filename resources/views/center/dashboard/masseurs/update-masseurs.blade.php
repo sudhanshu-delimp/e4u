@@ -175,7 +175,23 @@
         .time-field {
             width: 95px;
         }
-
+        
+        .form-control{
+            height: 48px;
+            border-radius: 10px !important;
+            padding: 10px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0px;
+            color: var(--label-color);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        .form-check-label{
+            line-height: 20px !important;
+        }
     </style>
 @stop
 @section('content')
@@ -337,23 +353,23 @@
                                             <label class="label">Services</label>
                                             <div class="d-flex justify-content-start gap-10">
                                                 <div class="form-check">
-                                                    <input class="form-check-input" type="checkbox" name="service[]" value="massage"
+                                                    <input class="form-check-input" id="message" type="checkbox" name="service[]" value="massage"
                                                         {{ in_array('massage', $services) ? 'checked' : '' }} required data-label="Vaccination" @if(!$exists) {{ !isPriceValid($default_duration['massage_price']) ? 'disabled' : '' }} @endif >
-                                                    <label class="form-check-label">
+                                                    <label class="form-check-label" for="message">
                                                         Massage
                                                     </label>
                                                 </div>
                                                 <div class="form-check">
-                                                    <input class="form-check-input" type="checkbox"  name="service[]" value="2_hand" 
+                                                    <input class="form-check-input" id="2-hand" type="checkbox"  name="service[]" value="2_hand" 
                                                          {{ in_array('2_hand', $services) ? 'checked' : '' }} @if(!$exists) {{ !isPriceValid($default_duration['incall_price']) ? 'disabled' : '' }} @endif >
-                                                    <label class="form-check-label">
+                                                    <label class="form-check-label" for="2-hand">
                                                         +2 Hands
                                                     </label>
                                                 </div>
                                                 <div class="form-check">
-                                                    <input class="form-check-input" type="checkbox" name="service[]"  value="4_hand"
+                                                    <input class="form-check-input" id="4-hand" type="checkbox" name="service[]"  value="4_hand"
                                                        {{ in_array('4_hand', $services) ? 'checked' : '' }}  @if(!$exists) {{ !isPriceValid($default_duration['outcall_price']) ? 'disabled' : '' }} @endif>
-                                                    <label class="form-check-label">
+                                                    <label class="form-check-label" for="4-hand">
                                                         +4 Hands.
                                                     </label>
                                                 </div>

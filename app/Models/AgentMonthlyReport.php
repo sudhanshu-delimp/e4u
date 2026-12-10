@@ -21,7 +21,8 @@ class AgentMonthlyReport extends Model
         'report_approved',
         'approved_by',
         'created_by',
-        'updated_by'
+        'updated_by',
+        'invoice_number'
     ];
 
     protected $casts = [

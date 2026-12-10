@@ -79,7 +79,9 @@
         $payAgentId = $reportData['payAgentId'];
         $payMonthlyReportDate = $reportData['payMonthlyReportDate'];
         $payMonthlyReportMonth = $reportData['payMonthlyReportMonth'];
-        $payAgenFee = number_format($reportData['payAgenFee'], 2); 
+        $payAgenFee = number_format($reportData['payAgenFee'], 2);
+        $payMonthlyGST = number_format($reportData['payMonthlyGST'], 2); 
+        $agentPayAmount = number_format($reportData['agentPayAmount'], 2); 
     @endphp    
     <!-- Body -->
 
@@ -94,21 +96,33 @@
         </table>
         <table class="w-100 table common_modal_table" style="padding: 20px 0 0 0;">
             <tr>
-                <td style="font-weight: bold; color: #000 !important;">Agent ID:</td>
+                <td style="font-weight: bold; color: #000 !important;text-align:right;">Agent ID:</td>
                 <td style="text-align:right;"><span id="payAgentId">{{$payAgentId}}</span></td>
-                <td style="font-weight: bold; color: #000 !important;">Date:</td>
+                <td style="font-weight: bold; color: #000 !important;text-align:right;">Period Ending:</td>
                 <td><span id="payMonthlyReportDate">{{$payMonthlyReportDate}}</span></td>
             </tr>
             <tr>
-                <td style="font-weight: bold; color: #000 !important;">Fee Total:</td>
-                <td style="text-align:right;"><span id="payAgenFee">${{$payAgenFee}}</span></td>
-                <td style="font-weight: bold; color: #000 !important;">Month:</td>
+                <td style="font-weight: bold; color: #000 !important;text-align:right;">Fee Total:</td>
+                <td style="text-align:right;"><span id="payAgenFee">${{number_format($payAgenFee,2)}}</span></td>
+                <td style="font-weight: bold; color: #000 !important;text-align:right;">Month:</td>
                 <td><span id="payMonthlyReportMonth">{{$payMonthlyReportMonth}}</span></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold; color: #000;text-align:right;" colspan="3">GST:</td>
+                <td><span id="payMonthlyGST"></span>${{$payMonthlyGST}}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold; color: #000;text-align:right;"  colspan="3">Balance Due:</td>
+                <td><span id="agentPayAmount"></span>${{$agentPayAmount}}</td>
             </tr>
         </table>
         <p style="font-size: 14px;">
-            The Fee for the month is authorised for payment into the
-            Operator’s nominated Bank Account for the Agent.
+            
+            @if(config('constants.bbt_pay_enabled'))
+            The Fee for the month is authorised for payment into the Operator’s nominated Bank Account for the Agent.
+            @else
+            The Fee for the month is authorised for payment into the Agent’s nominated Bank Account for the Agent.
+            @endif
         </p>
         <p style="margin-top: 25px;font-size: 14px;">
         Managing Director: <span style="display: inline-block; border-bottom: 1px solid #000; width: 250px;"></span>
