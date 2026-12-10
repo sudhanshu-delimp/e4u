@@ -185,7 +185,7 @@
 
             <span>Management</span>
         </a>
-        <div id="Management" class="collapse  @if (in_array(request()->segment(2), ['advertiser-list', 'calculate-reckoner','edit-my-reports']) ||
+        <div id="Management" class="collapse  @if (in_array(request()->segment(2), ['advertiser-list', 'calculate-reckoner','edit-my-reports','personals-new','my-report','personals-listed','personals-archive']) ||
                 in_array(request()->segment(3), [
                     'escort',
                     'massage','list','new','my-report','dashboard','add-report']) ||
@@ -226,7 +226,7 @@
 
                     </div>
                 </div>
-                {{-- end --}}
+                <!-- end -->
 
                 {{-- fee --}}
                 <a class="nav-link collapsed @if (isset(auth()->user()->viewer_settings) && auth()->user()->viewer_settings->features_enable_my_notebox != '1') inactive_li @endif" href="#" data-toggle="collapse" data-target="#Fees">
@@ -253,11 +253,41 @@
 
                     </div>
                 </div> 
-                {{-- end --}}
-                {{-- Punterbox --}}
+                <!-- end -->
+                 
+                <!-- Personals -->
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Personals">
+                   <img class="mr-2 pl-1 cstm--icon "
+                    src="{{ asset('assets/dashboard/img/boxicon/icon_punterbox-2.png') }}">
+                    <span>Personals</span>
+                </a>
+
+                <div id="Personals" class=" collapse  @if (request()->segment(2) == 'personals-new' ||
+                         request()->segment(2) == 'personals-listed' ||
+                        request()->segment(2) == 'personals-archive') show @endif;"
+                    data-parent="#Management">
+                    <div class="py-0 collapse-inner rounded mb-2">
+                        <a class="collapse-item show" href="{{ route('user.personals-new') }}">
+                            <img src="{{ asset('assets/dashboard/img/menu-icon/add-exot.png') }}">
+                            <span style="{{ request()->segment(2) == 'personals-new' ? 'color: #e5365a;' : '' }}">New</span>
+                        </a>
+                        <a class="collapse-item show" href="{{ route('user.personals-listed') }}">
+                            <img src="{{ asset('assets/dashboard/img/menu-icon/list-current.png') }}">
+                            <span style="{{ request()->segment(2) == 'personals-listed' ? 'color: #e5365a;' : '' }}">Listed</span>
+                        </a>
+                        <a class="collapse-item" href="{{ route('user.personals-archive') }}">
+                            <img src="{{ asset('assets/dashboard/img/menu-icon/list-archive.png') }}">
+                            <span
+                                style="{{ request()->segment(2) == 'personals-archive' || request()->is('user-dashboard/edit-my-reports/*') ? 'color: #e5365a;' : '' }}">Archive</span>
+                        </a>
+
+                    </div>
+                </div>
+                <!-- end -->
+                <!-- Punterbox -->
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Punterbox">
                    <img class="mr-2 pl-1 cstm--icon "
-                src="{{ asset('assets/dashboard/img/boxicon/icon_punterbox-2.png') }}">
+                    src="{{ asset('assets/dashboard/img/boxicon/icon_punterbox-2.png') }}">
                     <span>Punterbox</span>
                 </a>
 
@@ -285,7 +315,7 @@
 
                     </div>
                 </div>
-                {{-- end --}}
+                <!-- end -->
             </div>
         </div>
     </li>
@@ -352,7 +382,7 @@
                         </a>
                     </div>
                 </div>
-                {{-- end --}}
+                <!-- end -->
 
                 {{-- Community --}}
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Community"
@@ -389,7 +419,7 @@
                         </a>
                     </div>
                 </div>
-                {{-- end --}}
+                <!-- end -->
 
 
 
@@ -420,7 +450,7 @@
 
                     </div>
                 </div>
-                {{-- end --}}
+                <!-- end -->
             </div>
         </div>
     </li>
