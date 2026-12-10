@@ -54,7 +54,7 @@
                             <div class="email-service-notes">
                               
                                 <p style="margin: 20px 0 10px 0;"><strong>Notes:</strong></p>
-                                <ol style="padding-left: 15px;">
+                                <ol style="padding-left: 15px; margin: 0; line-height: 22px; font-size: 13px;">
                                     <li>
                                         Your Email service:
                                         <ol style="padding-left:0px; margin: 0; line-height: 22px; font-size: 13px;">
@@ -66,7 +66,7 @@
                                         </ol>
                                     </li>
                                     <li>
-                                        See <a href="{{ route('pages.terms-conditions') }}" style="font-size: 16px;" target="_blank">Terms &amp; Conditions</a> for how to use
+                                        See <a href="{{ route('pages.terms-conditions') }}" style="font-size: 13px;" target="_blank">Terms &amp; Conditions</a> for how to use
                                         this service.
                                     </li>
                                 </ol>
