@@ -65,7 +65,7 @@
                                         </ol>
                                     </li>
                                     <li>
-                                        See <a href="#" target="_blank">Terms &amp; Conditions</a> for how to use
+                                        See <a href="{{ route('pages.terms-conditions') }}" style="font-size: 13px;" target="_blank">Terms &amp; Conditions</a> for how to use
                                         this service.
                                     </li>
                                 </ol>
