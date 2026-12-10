@@ -15,7 +15,6 @@ class PaymentHistory extends Model
     'user_id',
     'completed_by',
     'current_state_id',
-    'ref_no',
     'service',
     'amount',
     'wallet_amount',
@@ -48,6 +47,18 @@ class PaymentHistory extends Model
               $paymentHistory->current_state_id = Auth::user()->current_state_id;
           }
       });
+
+      static::created(function ($paymentHistory) {
+
+        if (empty($paymentHistory->ref_no)) {
+            $paymentHistory->ref_no = 'URN'
+                . now()->format('Ymd')
+                . str_pad($paymentHistory->id, 5, '0', STR_PAD_LEFT);
+
+            $paymentHistory->saveQuietly();
+        }
+
+    });
   }
 
   public function items()
