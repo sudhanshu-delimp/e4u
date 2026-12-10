@@ -41,7 +41,7 @@
                                 </ol>
                             </li>
                             <li>
-                                The Fees will be paid to you, by the Operator, within seven Business Days of the
+                                The Fees will be paid to you, by the @if (config('constants.bbt_pay_enabled')) Operator @else E4U Accounts @endif, within seven Business Days of the
                                 Monthly Report having been approved by you, provided:
                                 <ol class="level-2">
                                     <li>you have confirmed the correctness of the Monthly Report within three days;</li>
@@ -51,7 +51,7 @@
                                     <li>a Resolved Query will be included in the following Monthly Report.</li>
                                 </ol>
                             </li>
-                            <li>All Fees paid to you under the Agent Agreement will be paid into your nominated Bank Account, by @if (config('constants.bbt_pay_enabled')) E4U Accounts @else the Operator @endif. Fees are inclusive of GST.
+                            <li>All Fees paid to you under the Agent Agreement will be paid into your nominated Bank Account, by the @if (config('constants.bbt_pay_enabled')) Operator @else E4U Accounts @endif. Fees are inclusive of GST.
                             </li>
                         </ol>
                     </div>

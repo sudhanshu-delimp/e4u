@@ -34,12 +34,12 @@
                                     </li>
                                 </ol>
                             </li>
-                            <li>The Fees are paid to the Operator upon the Agent having approved them. Where there
+                            <li>The Fees are paid to the  @if(config('constants.bbt_pay_enabled')) Operator  @else Agent @endif upon the Agent having approved them. Where there
                                 is a query raised by an Agent in respect of the Monthly Report, the Fee corresponding
                                 to the Query will be separated from the Report and remain in escrow until the query is
                                 resolved.
                             </li>
-                            <li>Fees are exclusive of GST.</li>
+                            <li>Fees are inclusive of GST.</li>
                         </ol>
                     </div>
                 </div>
