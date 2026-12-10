@@ -195,6 +195,14 @@
         min-width: unset !important;
     }
 }   
+
+
+.nav-item.dropdown.show .esc-tooltip,
+.nav-item.dropdown .dropdown-menu.show ~ .esc-tooltip {
+    display: none !important;
+}
+
+
  </style>
 
     @section('style')

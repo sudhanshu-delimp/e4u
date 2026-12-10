@@ -114,7 +114,7 @@
                                             </span>`;
                                 });
 
-                                alert_notifications_html+=`<a class="dropdown-item text-center small text-gray-800" href="show-ALL">Show All Alerts</a>`;
+                                //alert_notifications_html+=`<a class="dropdown-item text-center small text-gray-800" href="show-ALL">Show All Alerts</a>`;
                                 $('.alert_notify_html').html(alert_notifications_html);
                             } else if (fee_report_notifications?.data?.length > 0) {   
                                 if(fee_report_notifications.is_new)
@@ -282,5 +282,28 @@
                 </script>
             @endif
         @endforeach
+
+
+        <script>
+
+                $(document).on('click', '.show_all_alerts', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    $('#historicalSection').removeClass('d-none');
+                });
+
+                // "Close" click karne par sirf neeche wala historical section band hoga
+                $(document).on('click', '.hist-close', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    $('#historicalSection').addClass('d-none');
+                });
+
+                // Jab poora dropdown band ho jaye, tab historical section ko reset (hide) kar dein
+                $(document).on('hide.bs.dropdown', '.nav-item.dropdown', function () {
+                    $('#historicalSection').addClass('d-none');
+                });
+
+        </script>    
         </body>
         </html>
