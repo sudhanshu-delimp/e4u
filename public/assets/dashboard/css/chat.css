@@ -2144,13 +2144,12 @@ emoji-picker {
 .chat-user .user-top {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: flex-start;
+    gap: 20px;
     min-width: 0;
 }
 
 .chat-user .user-top .user-type {
-    flex: 1;
     min-width: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -2162,11 +2161,53 @@ emoji-picker {
     white-space: nowrap;
 }
 
+/* =========================
+   SIDEBAR NOTE FOOTER
+========================= */
 
+.sidebar-footer {
+    margin-top: auto;
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 32px 16px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.sidebar-footer strong {
+    flex-shrink: 0;
+    font-size: 15px;
+    color: #000;
+}
+
+.sidebar-footer-note {
+    margin: 0;
+    font-size: 14px;
+}
+
+.sidebar-footer-note strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+@media (max-width: 800px) {
+    .sidebar-footer {
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        font-size: 11.5px;
+    }
+}
 
 /* RESPONSIVE */
 
 @media (max-width: 500px) {
+    .user-time {
+    font-size: 10px;
+    }
     .filter-dropdown {
         right: -20px;
     }

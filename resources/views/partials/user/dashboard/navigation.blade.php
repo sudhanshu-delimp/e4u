@@ -65,7 +65,7 @@
 
             </div>
         </form>
-        <li class="nav-item dropdown no-arrow d-sm-none">
+        <li class="nav-item dropdown no-arrow d-none">
             <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button" data-toggle="dropdown"
                 aria-haspopup="true" aria-expanded="false">
                 <i class="fas fa-search fa-fw"></i>
@@ -116,7 +116,7 @@
                             <line class="cls-1" x1="9.14" y1="11.98" x2="11.05" y2="11.98"></line>
                             <line class="cls-1" x1="12.95" y1="11.98" x2="14.86" y2="11.98"></line>
                         </g>
-                    </svg> Messages
+                    </svg> <p>Messages</p>
                 </span>
             </a>
         </li>
