@@ -14,8 +14,8 @@ class Notebox extends Model
     protected $fillable = [
         'escort_type',
         'stage_name',
-        'member_id'
-,        'mobile',
+        'member_id',
+        'mobile',
         'advertised_price_per_hour',
         'state',
         'location',
@@ -48,9 +48,16 @@ class Notebox extends Model
     ];
 
 
-    public function getMobileAttribute($value)
+    // Relationship with the Viewer (member who created the Notebox)
+    public function viewer()
     {
-        return formatMobileNumber($value);
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    // Relationship with the Advertiser (member being reported)
+    public function advertiser()
+    {
+        return $this->belongsTo(User::class, 'member_id', 'member_id');
     }
 
 }

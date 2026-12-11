@@ -29,7 +29,7 @@ use App\Http\Controllers\Admin\CenterNotificationController;
 use App\Http\Controllers\Admin\EscortNotificationController;
 use App\Http\Controllers\Admin\GlobalNotificationController;
 use App\Http\Controllers\Admin\ViewerNotificationController;
-use App\Http\Controllers\Admin\AdminMakeNotificationController;
+use App\Http\Controllers\Admin\AdminNoteboxReportController;
 use App\Http\Controllers\Admin\AdminPunterBoxController;
 use App\Http\Controllers\Admin\Mannagement\SetFeesVariablesUsers;
 use App\Http\Controllers\Admin\ShareholderNotificationController;
@@ -1005,6 +1005,10 @@ Route::get('/management/punterbox-reports', function () {
 Route::get('/management/notebox', function () {
   return view('admin.management.reports.notebox');
 })->name('admin.notebox');
+
+Route::get('/management/notebox', [AdminNoteboxReportController::class, 'index'])->name('admin.notebox');
+Route::get('/management/notebox/{id}', [AdminNoteboxReportController::class, 'show'])->name('admin.notebox.show');
+Route::post('/management/notebox/status', [AdminNoteboxReportController::class, 'updateStatus'])->name('admin.notebox.updateStatus');
 
 Route::get('/management/messages', function () {
   return view('admin.management.messages');

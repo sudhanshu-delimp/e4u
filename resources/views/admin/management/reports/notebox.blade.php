@@ -1,113 +1,82 @@
 @extends('layouts.admin')
+
 @section('style')
+<style>
+    @media print {
+        body * { visibility: hidden; }
+        #printableSummary, #printableSummary * { visibility: visible; }
+        #printableSummary { position: absolute; left: 0; top: 0; width: 100%; }
+        .no-print { display: none !important; }
+    }
+</style>
 @stop
+
 @section('content')
-
-        <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
-            <!--middle content-->
-            <div class="row">
-                <div class="custom-heading-wrapper col-md-12">
-                    <h1 class="h1">Notebox</h1>
-                    <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"
-                        style="font-size:16px"><b>Help?</b> </span>
-                </div>
-                <div class="col-md-12">
-                    <div class="card collapse" id="notes">
-                        <div class="card-body">
-                            <h3 class="NotesHeader"><b>Notes:</b> </h3>
-                            <ol>
-                                <li>Notebox Reports is a consolidation of reports made by Viewers (<b>Report</b>) on
-                                    Advertisers. <u>No action is required by E4U</u>.
-                                </li>
-                                <li>At the discretion of the Managing Director, to action a Report which is being
-                                    considered for removal, the Viewer’s consent must be obtained. Where a Report
-                                    needs to be removed, or to the lesser extent amended, the Report can be amended
-                                    and the amendment forwarded to the Viewer for approval (Support Ticket). <u>The
-                                        Member can not be contacted by phone</u>.
-                                </li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mb-3">
-                <div class="col-sm-12 d-flex justify-content-end" style="gap: 50px;">
-
-                    <div class="total_listing">
-                        <div><span>Total Noteboxes: </span></div>
-                        <div><span>01</span></div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="table-responsive common-card">
-                        <table class="table w-100" id="noteboxReportTable" width="100%">
-                            <thead class="table-bg">
-                                <tr>
-                                    <th>Ref</th>
-                                    <th>Viewer ID</th>
-                                    <th>Home State</th>
-                                    <th>Mobile</th>
-                                    <th>Advertiser ID</th>
-                                    <th>Home State</th>
-                                    <th>Created</th>
-                                    <th>Status</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-
-                                <tr>
-                                    <td>URN20251228123</td>
-                                    <td>V400161</td>
-                                    <td>Qld</td>
-                                    <td>1438 028 733</td>
-                                    <td>E400145</td>
-                                    <td>Qld</td>
-                                    <td>28-12-2025</td>
-                                    <td><span class="custom_badge badge_active">Completed</span></td>
-                                    <td class=" text-center">
-                                        <div class="dropdown no-arrow">
-                                            <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
-                                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i
-                                                    class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i></a>
-                                            <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in"
-                                                aria-labelledby="dropdownMenuLink" style="">
-                                                <a class="dropdown-item d-flex justify-content-start gap-10 align-items-center"
-                                                    href="javascript:void(0)" data-id="12">
-                                                    <i class="fa fa-check "></i> Active</a>
-                                                <div class="dropdown-divider"></div>
-                                                <a class="dropdown-item d-flex justify-content-start gap-10 align-items-center view-feedback-btn"
-                                                    href="javascript:void(0)">
-                                                    <i class="fa fa-ban"></i> Withdrawn
-                                                </a>
-
-                                                <div class="dropdown-divider"></div>
-
-                                                <a class="dropdown-item d-flex justify-content-start gap-10 align-items-center view-feedback-btn"
-                                                    href="javascript:void(0)">
-                                                    <i class="fa fa-clock"></i> Pending
-                                                </a>
-
-                                                <div class="dropdown-divider"></div>
-                                                <a class="dropdown-item d-flex justify-content-start gap-10 align-items-center view-feedback-btn"
-                                                    data-target="#viewMemberdetails" data-toggle="modal"
-                                                    href="javascript:void(0)"> <i class="fa fa-eye"></i> View</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
+<div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
+    <div class="row">
+        <div class="custom-heading-wrapper col-md-12">
+            <h1 class="h1">Notebox Listings</h1>
+            <span class="helpNoteLink" data-toggle="collapse" data-target="#notes" style="font-size:16px">
+                <b>Help?</b>
+            </span>
         </div>
+        <div class="col-md-12">
+            <div class="card collapse" id="notes">
+                <div class="card-body">
+                    <h3 class="NotesHeader"><b>Notes:</b></h3>
+                    <ol>
+                        <li>Notebox Reports is a consolidation of reports made by Viewers (<b>Report</b>) on
+                            Advertisers. <u>No action is required by E4U</u>.
+                        </li>
+                        <li>At the discretion of the Managing Director, to action a Report which is being
+                            considered for removal, the Viewer’s consent must be obtained. Where a Report
+                            needs to be removed, or to the lesser extent amended, the Report can be amended
+                            and the amendment forwarded to the Viewer for approval (Support Ticket). <u>The
+                            Member can not be contacted by phone</u>.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-sm-12 d-flex justify-content-end" style="gap: 50px;">
+            <div class="total_listing">
+                <div><span>Total Noteboxes: </span></div>
+                <div><span>{{ $totalNoteboxes ?? 0 }}</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="table-responsive common-card">
+                <table class="table w-100" id="noteboxReportTable" width="100%">
+                    <thead class="table-bg">
+                        <tr>
+                            <th>Ref</th>
+                            <th>Viewer ID</th>
+                            <th>Home State</th>
+                            <th>Mobile</th>
+                            <th>Advertiser ID</th>
+                            <th>Home State</th>
+                            <th>Created</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- View Summary Modal -->
 <div class="modal fade upload-modal" id="viewMemberdetails" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable" role="document">
-        <div class="modal-content">
+        <div class="modal-content" id="printableSummary">
             <div class="modal-header">
                 <h5 class="modal-title" id="confirmationPopup">
                     <svg fill="#ff3c5f" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve" width="24px" height="24px">
@@ -145,76 +114,43 @@
                                 </g>
                             </g>
                         </g>
-                    </svg>
+                    </svg>    
                     View Summary
                 </h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <button type="button" class="close no-print" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">
-                        <img src="{{ asset('assets/app/img/newcross.png') }}"
-                            class="img-fluid img_resize_in_smscreen">
+                        <img src="{{ asset('assets/app/img/newcross.png') }}" class="img-fluid img_resize_in_smscreen">
                     </span>
                 </button>
             </div>
             <div class="modal-body pb-0">
                 <div class="row">
                     <div class="col-sm-12">
-                        <!-- Details Table -->
                         <table class="table table-bordered mb-3">
-                            <tbody>
-                                <tr>
-                                    <th><b>Name</b></th>
-                                    <td>jayde</td>
-                                </tr>
-                                <tr>
-                                    <th><b>Viewer ID</b></th>
-                                    <td>V400161</td>
-                                </tr>
-                                <tr>
-                                    <th><b>Home State</b></th>
-                                    <td>Qld</td>
-                                </tr>
-                                <tr>
-                                    <th><b>Mobile</b></th>
-                                    <td>1438 028 822</td>
-                                </tr>
-                                <tr>
-                                    <th><b>Advertiser ID</b></th>
-                                    <td>E400145</td>
-                                </tr>
-                                <tr>
-                                    <th><b>Home State</b></th>
-                                    <td>Qld</td>
-                                </tr>
-                                <tr>
-                                    <th><b>Status</b></th>
-                                    <td class="border-0">Active </td>
-                                </tr>
-
-                                <tr>
-                                    <th><b>Created</b></th>
-                                    <td>18-05-2026</td>
-                                </tr>
+                            <tbody id="summaryTableBody">
+                                
                             </tbody>
                         </table>
-                        <div class="d-flex justify-content-end mb-2">
-                            <button type="button" class="btn-success-modal ml-2" data-dismiss="modal"
-                                aria-label="Close">Print</button>
-                            <button type="button" class="btn-cancel-modal ml-2" data-dismiss="modal"
-                                aria-label="Close">Close</button>
+                        <div class="d-flex justify-content-end mb-3 no-print">
+                            <button type="button" class="btn-success-modal ml-2" id="printSummaryBtn">Print</button>
+                            <button type="button" class="btn-cancel-modal ml-2" data-dismiss="modal">Close</button>
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<!-- end -->
 @endsection
-@push('script')
 
+@push('script')
 <script>
+
+$(document).ready(function () {
     var table = $("#noteboxReportTable").DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: "{{ route('admin.notebox') }}",
         language: {
             search: "Search: _INPUT_",
             searchPlaceholder: "Search by Viewer ID"
@@ -223,78 +159,111 @@
         paging: true,
         lengthChange: true,
         searching: true,
-        bStateSave: true,
-        order: [
-            [1, 'desc']
-        ],
-        pageLength: `{{$datatable_entries}}`,
-        lengthMenu: `{{config('app.paginate_range')}}`.split(','),
-
-        columns: [{
-                data: 'Ref',
-                name: 'Ref',
-                searchable: true,
-                orderable: true,
-                defaultContent: 'NA'
-            },
-            {
-                data: 'viewer_id',
-                name: 'viewer_id',
-                searchable: true,
-                orderable: true,
-                defaultContent: 'NA'
-            },
-            {
-                data: 'home_state',
-                name: 'home_state',
-                searchable: true,
-                orderable: false,
-                defaultContent: 'NA'
-            },
-            {
-                data: 'mobile',
-                name: 'mobile',
-                searchable: true,
-                orderable: true,
-                defaultContent: 'NA'
-            },
-            {
-                data: 'adv_id',
-                name: 'adv_id',
-                searchable: true,
-                orderable: true,
-                defaultContent: 'NA'
-            },
-            {
-                data: 'adv_home_state',
-                name: 'adv_home_state',
-                searchable: true,
-                orderable: true,
-                defaultContent: 'NA'
-            },
-            {
-                data: 'created',
-                name: 'created',
-                searchable: true,
-                orderable: true,
-                defaultContent: 'NA'
-            },
-            {
-                data: 'status',
-                name: 'status',
-                searchable: false,
-                orderable: true,
-                defaultContent: 'NA'
-            },
-            {
-                data: 'action',
-                name: 'edit',
-                searchable: false,
-                orderable: false,
-                defaultContent: 'NA',
-                class: 'text-center'
-            },
-        ],
+        bStateSave: false,
+        // Default sorting by Created column (descending)
+        order: [[6, 'desc']],
+        pageLength: {{ $datatable_entries ?? 10 }},
+        lengthMenu: "{{ config('app.paginate_range', '10,25,50,100') }}".split(',').map(Number),
+        columns: [
+            { data: 'ref', name: 'ref', searchable: false, orderable: true },
+            { data: 'viewer_id', name: 'viewer_id', searchable: true, orderable: true },
+            { data: 'home_state', name: 'home_state', searchable: false, orderable: true },
+            { data: 'mobile', name: 'mobile', searchable: false, orderable: false },
+            { data: 'adv_id', name: 'member_id', searchable: false, orderable: true },
+            { data: 'adv_home_state', name: 'state', searchable: false, orderable: true },
+            { data: 'created', name: 'created', searchable: false, orderable: true },
+            { data: 'status', name: 'status', searchable: false, orderable: true },
+            { data: 'action', name: 'action', searchable: false, orderable: false, className: 'text-center' }
+        ]
     });
+
+    // Helper function to send status update request via AJAX
+    function updateNoteboxStatus(id, status) {
+        $.ajax({
+            url: "{{ route('admin.notebox.updateStatus') }}",
+            type: "POST",
+            data: {
+                _token: "{{ csrf_token() }}",
+                id: id,
+                status: status
+            },
+            success: function (res) {
+                if (res.success) {
+                    table.ajax.reload(null, false);
+                    showAlert('success', '', res.message,'Ok');
+                } else {
+                    showAlert('Error', '', res.message || 'Unable to update status.','Ok');
+                }
+            },
+            error: function (xhr) {
+                var errorMessage = xhr.responseJSON && xhr.responseJSON.message
+                    ? xhr.responseJSON.message
+                    : 'Something went wrong while updating status.';
+                showAlert('Error', '', errorMessage,'Ok');
+            }
+        });
+    }
+
+// Handle status change (Active / Withdrawn / Pending) using isConfirm()
+    $(document).on('click', '.change-status-btn', async function () {
+        var id = $(this).data('id');
+        var status = $(this).data('status');
+
+        if (status === 'Withdrawn') {
+            const confirmed = await isConfirm({
+                text: 'You want to mark this Notebox as Withdrawn? This will remove the listing from VC and notify the Viewer.',
+                action: 'withdraw'
+            });
+
+            if (confirmed === true) {
+                updateNoteboxStatus(id, status);
+            }
+        } else {
+            updateNoteboxStatus(id, status);
+        }
+    });
+
+    // Load full Notebox summary inside the View modal
+    $(document).on('click', '.view-summary-btn', function () {
+        var id = $(this).data('id');
+        var url = "{{ route('admin.notebox.show', ':id') }}".replace(':id', id);
+
+        $('#summaryTableBody').html('<tr><td colspan="2" class="text-center">Loading...</td></tr>');
+        $('#viewMemberdetails').modal('show');
+
+        $.get(url, function (res) {
+            if (res.success) {
+                var d = res.data;
+                var imgUrl = d.profile_pic
+                    ? d.profile_pic
+                    : "{{ asset('assets/dashboard/img/no-imag-placeholder_new.png') }}";
+               
+                var html = `
+                    <tr><td colspan="2"><img src="${imgUrl}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 100%; border: 1px solid #ccc;"></td></tr>
+                   <tr><th><b>Name</b></th><td>${d.viewer_name}</td></tr>
+                    <tr><th><b>Viewer ID</b></th><td>${d.viewer_id}</td></tr>
+                    <tr><th><b>Home State</b></th><td>${d.viewer_home_state}</td></tr>
+                    <tr><th><b>Mobile</b></th><td>${d.viewer_mobile}</td></tr>
+                    <tr><th><b>Advertiser ID</b></th><td>${d.advertiser_id}</td></tr>
+                    <tr><th><b>Home State</b></th><td>${d.adv_home_state}</td></tr>
+                    <tr><th><b>Status</b></th><td>${d.status}</td></tr>
+                    <tr><th><b>Created</b></th><td>${d.created_at}</td></tr>
+                `;
+                $('#summaryTableBody').html(html);
+            } else {
+                $('#viewMemberdetails').modal('hide');
+                showAlert('Error', '', 'Unable to load Notebox summary.','Ok');
+            }
+        }).fail(function () {
+            $('#viewMemberdetails').modal('hide');
+            showAlert('Error', '', 'Failed to fetch Notebox summary.','Ok');
+        });
+    });
+
+    // Trigger browser print for the summary modal
+    $('#printSummaryBtn').on('click', function () {
+        window.print();
+    });
+});
 </script>
 @endpush
