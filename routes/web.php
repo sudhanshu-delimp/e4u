@@ -1086,3 +1086,6 @@ Route::get('/age/google', [GoogleAuthController::class, 'googleRedirect'])->name
 Route::get('/age/google/callback', [GoogleAuthController::class, 'googleCallback'])->name('age.google.callback');
 Route::post('/age/verify-dob', [GoogleAuthController::class, 'verifyDob'])->name('age.dob.verify');
 Route::post('/age/reset', [GoogleAuthController::class, 'reset'])->name('age.reset');
+
+Route::get('/verify', [GoogleAuthController::class, 'show'])->name('verify.form');
+Route::post('/verify-age', [GoogleAuthController::class, 'store'])->name('verify.store');

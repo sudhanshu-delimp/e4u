@@ -2739,8 +2739,7 @@ margin-right: 5px;
     </div>
 
 
-
-   
+   @include('age.age_modal')
 
 @endsection
 @push('scripts')
@@ -2754,23 +2753,16 @@ margin-right: 5px;
 <script src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_map.api_key') }}&libraries=places&callback=initMap" async defer></script>
 
 <script src="{{ asset('assets/app/lightbox/js/glightbox.min.js') }}"> </script>
-<script src="{{ asset('assets/app/lightbox/js/script.js') }}"> </script>
+
 
 <script>
 
-    //  function openAgeVerificationModal(event) {
-    //         event.preventDefault();
-    //         $('#ageVerificationModal').modal('show');
-    //     }
 
 
-    function openAgeVerificationModal(event, key = null) {
-        if (event) {
-            event.preventDefault();
-        }
-        const returnUrl = encodeURIComponent(window.location.href);
-        window.location.href = "{{ route('age.verification') }}?redirect=" + returnUrl;
-    }
+
+
+
+  
 
 document.addEventListener('click', async function (e) {
 
@@ -3791,6 +3783,8 @@ function getStars(rating) {
 
 window.initMap = initMap;
 </script>
+
+
 @endpush
 
 

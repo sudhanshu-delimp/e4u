@@ -1,8 +1,11 @@
 <?php
+
+
 namespace App\Http\Controllers;
 
 use Carbon\Carbon;
 use Google\Client as GoogleClient;
+use Google\Service\PeopleService as Google_Service_PeopleService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -11,37 +14,49 @@ class GoogleAuthController extends Controller
 {
     public function index(Request $request)
     {
+        if ($request->filled('redirect')) {
+            $request->session()->put('age_return_url', $request->query('redirect'));
+            $request->session()->save();
+        }
 
-            if ($request->filled('redirect')) {
-                $request->session()->put('age_return_url', $request->query('redirect'));
-                $request->session()->save();
-            }
+        if ($this->isVerified()) {
+            $returnUrl = $this->resolveSafeReturnUrl(
+                $request,
+                $request->session()->pull('age_return_url')
+            );
 
-            if ($this->isVerified()) {
-                    $returnUrl = $this->resolveSafeReturnUrl(
-                        $request,
-                        $request->session()->pull('age_return_url')
-                    );
+            return redirect()->to($returnUrl);
+        }
 
-                    return redirect()->to($returnUrl);
-            }
-
-            return view('age.verification');
+        return view('age.verification');
     }
 
     public function googleRedirect(Request $request)
     {
         $client = $this->googleClient();
+        if ($request->filled('redirect')) {
+
+            $returnUrl = $this->resolveSafeReturnUrl(
+                $request,
+                $request->query('redirect')
+            );
+
+            $request->session()->put('age_return_url', $returnUrl);
+        }
 
         $state = Str::random(40);
         $request->session()->put('google_oauth_state', $state);
         $request->session()->save();
 
         $client->setState($state);
+
         $client->addScope('openid');
         $client->addScope('email');
         $client->addScope('profile');
-        $client->setPrompt('select_account');
+        $client->addScope('https://www.googleapis.com/auth/user.birthday.read');
+
+        $client->setIncludeGrantedScopes(true);
+        $client->setPrompt('select_account consent');
 
         return redirect()->away($client->createAuthUrl());
     }
@@ -49,6 +64,7 @@ class GoogleAuthController extends Controller
     public function googleCallback(Request $request)
     {
         $expectedState = $request->session()->pull('google_oauth_state');
+        $returnUrl = $request->session()->get('age_return_url', url('/'));
 
         if (
             !$expectedState ||
@@ -61,15 +77,13 @@ class GoogleAuthController extends Controller
                 'host' => $request->getHost(),
             ]);
 
-            return redirect()
-                ->route('age.verification')
-                ->with('error', 'Invalid Google authentication request.');
+            return redirect()->to($returnUrl)
+                ->with('error_verification', 'Invalid Google authentication request.');
         }
 
         if (!$request->filled('code')) {
-            return redirect()
-                ->route('age.verification')
-                ->with('error', 'Google login was cancelled.');
+            return redirect()->to($returnUrl)
+                ->with('error_verification', 'Google login was cancelled.');
         }
 
         try {
@@ -95,17 +109,52 @@ class GoogleAuthController extends Controller
                 throw new \Exception('Google email is not verified.');
             }
 
-            $request->session()->put('age_google_identity', [
-                'sub' => $payload['sub'],
-                'email' => $payload['email'],
-                'name' => $payload['name'] ?? null,
-                'authenticated_at' => now()->timestamp,
-            ]);
-            $request->session()->save();
+            
+            $client->setAccessToken($token);
+            $peopleService = new Google_Service_PeopleService($client);
 
-            return redirect()
-                ->route('age.verification')
-                ->with('success', 'Google account verified. Enter your date of birth.');
+            $isAdult = false;
+
+            try {
+                $person = $peopleService->people->get('people/me', [
+                    'personFields' => 'birthdays'
+                ]);
+
+                $birthdays = $person->getBirthdays();
+                if (!empty($birthdays)) {
+                    foreach ($birthdays as $birthday) {
+                        $date = $birthday->getDate();
+                        if ($date && $date->getYear() && $date->getMonth() && $date->getDay()) {
+                            $dob = Carbon::createFromDate($date->getYear(), $date->getMonth(), $date->getDay());
+
+                            if ($dob->age >= 18) {
+                                $isAdult = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (\Throwable $apiEx) {
+                Log::info('Google People API birthday fetch skipped or unavailable.', ['message' => $apiEx->getMessage()]);
+            }
+
+          
+            if ($isAdult) {
+                $finalReturnUrl = $this->resolveSafeReturnUrl(
+                    $request,
+                    $request->session()->pull('age_return_url')
+                );
+
+                $this->markVerified($request, 'google_api_dob');
+
+                return redirect()->to($finalReturnUrl);
+            }
+
+           
+            $request->session()->forget(['age_google_identity', 'google_oauth_state']);
+
+            return redirect()->to($returnUrl)
+                ->with('error_verification', 'Error : Access denied. You must be 18 or older, or your Google account age information was not found.');
         } catch (\Throwable $e) {
             Log::error('Google OAuth callback error.', [
                 'message' => $e->getMessage(),
@@ -113,58 +162,17 @@ class GoogleAuthController extends Controller
 
             report($e);
 
-            return redirect()
-                ->route('age.verification')
-                ->with('error', 'Google verification failed. Please try again.');
+            return redirect()->to($returnUrl)
+                ->with('error_verification', 'Google verification failed. Please try again.');
         }
     }
 
     public function verifyDob(Request $request)
     {
-        if (!$request->session()->has('age_google_identity')) {
-            return redirect()
-                ->route('age.verification')
-                ->with('error', 'Please complete Google login first.');
-        }
-
-        $googleIdentity = $request->session()->get('age_google_identity');
-
-        if (now()->timestamp - $googleIdentity['authenticated_at'] > 600) {
-            $request->session()->forget('age_google_identity');
-
-            return redirect()
-                ->route('age.verification')
-                ->with('error', 'Google verification expired. Please login again.');
-        }
-
-        $request->validate([
-            'date_of_birth' => [
-                'required',
-                'date',
-                'before_or_equal:' . now()->subYears(18)->toDateString(),
-            ],
-        ], [
-            'date_of_birth.before_or_equal' => 'You must be at least 18 years old.',
-        ]);
-
-        $dob = Carbon::parse($request->date_of_birth);
-
-        if ($dob->age < 18) {
-            return back()->with('error', 'Access denied. You must be 18 or older.');
-        }
-
-        // Pull before markVerified() regenerates the session
-        $returnUrl = $this->resolveSafeReturnUrl(
-            $request,
-            $request->session()->pull('age_return_url')
-        );
-
-        $this->markVerified($request, 'google_dob');
-
-        return redirect()->to($returnUrl);
+        $returnUrl = $request->session()->get('age_return_url', url('/'));
+        return redirect()->to($returnUrl)
+            ->with('error_verification', 'Please use Google Sign-In to verify your age.');
     }
-
-
 
     private function resolveSafeReturnUrl(Request $request, ?string $url): string
     {
@@ -174,7 +182,6 @@ class GoogleAuthController extends Controller
             return $fallback;
         }
 
-        // Allow relative paths starting with a single slash
         if (strpos($url, '/') === 0 && strpos($url, '//') !== 0) {
             return $url;
         }
@@ -195,8 +202,6 @@ class GoogleAuthController extends Controller
 
         return $fallback;
     }
-
-
 
     private function markVerified(Request $request, string $method)
     {
@@ -248,6 +253,36 @@ class GoogleAuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('age.verification');
+        $returnUrl = $request->session()->get('age_return_url', route('age.verification'));
+        return redirect()->to($returnUrl);
     }
+
+
+
+    public function show()
+    {
+        return view('verify');
+    }
+
+    public function store(Request $request)
+    {
+        $age = $request->input('age');
+        if ($age >= 18) {
+            session(['age_verified' => true]);
+
+            return response()->json([
+                'success' => true,
+                'redirect_url' => route('dashboard') 
+            ]);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Verification failed.'
+        ], 403);
+    }
+
+
+
+
 }
