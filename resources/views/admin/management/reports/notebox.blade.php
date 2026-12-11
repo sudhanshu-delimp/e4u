@@ -165,14 +165,14 @@ $(document).ready(function () {
         pageLength: {{ $datatable_entries ?? 10 }},
         lengthMenu: "{{ config('app.paginate_range', '10,25,50,100') }}".split(',').map(Number),
         columns: [
-            { data: 'ref', name: 'ref', searchable: false, orderable: true },
+            { data: 'ref', name: 'ref', searchable: false, orderable: false },
             { data: 'viewer_id', name: 'viewer_id', searchable: true, orderable: true },
             { data: 'home_state', name: 'home_state', searchable: false, orderable: true },
             { data: 'mobile', name: 'mobile', searchable: false, orderable: false },
             { data: 'adv_id', name: 'member_id', searchable: false, orderable: true },
             { data: 'adv_home_state', name: 'state', searchable: false, orderable: true },
-            { data: 'created', name: 'created', searchable: false, orderable: true },
-            { data: 'status', name: 'status', searchable: false, orderable: true },
+            { data: 'created', name: 'created', searchable: false, orderable: false },
+            { data: 'status', name: 'status', searchable: false, orderable: false },
             { data: 'action', name: 'action', searchable: false, orderable: false, className: 'text-center' }
         ]
     });
