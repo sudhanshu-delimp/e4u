@@ -797,8 +797,12 @@ class MassageCentre extends Controller
         //use For Escirt SEO in the lisging page.
         $seo = (object) SeoResolver::resolve('massage', $path);
   
+        if($request->test)
+        return view('web.mc.massage-description-test', compact('listing', 'durations', 'massage_durations', 'reviews', 'spamReportAdvertiser', 'lp', 'dp', 'massageLike', 'nextId', 'prevId', 'ids', 'star_rating', 'prevSlug', 'nextSlug', 'prevList', 'nextList', 'seo'));
+        else
         return view('web.mc.massage-description', compact('listing', 'durations', 'massage_durations', 'reviews', 'spamReportAdvertiser', 'lp', 'dp', 'massageLike', 'nextId', 'prevId', 'ids', 'star_rating', 'prevSlug', 'nextSlug', 'prevList', 'nextList', 'seo'));
-    }
+    
+        }
 
 
     public function storeShortList(Request $request)

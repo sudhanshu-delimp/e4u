@@ -2558,16 +2558,11 @@ margin-right: 5px;
                             <div class="swiper mySwiper" id="dvSource">
     <div class="swiper-wrapper">
         @foreach($galleryVideos as $key => $media)
-            @php
-                // Adjust this condition if 18+ is per-media or session-wide
-                $isAdultContent = $media->is_18_plus ?? true;
-                $isAgeVerified = session('age_verified', false);
-                $canWatch = !$isAdultContent || $isAgeVerified;
-            @endphp
+           
 
             <div class="swiper-slide">
                 <div id="dm_{{ $key }}" class="w-100 video-wrapper">
-                    @if($canWatch)
+                   
                         <video style="z-index: 1" controls id="videoId_{{ $key }}" src="{{ asset($media->path) }}">
                             <source src="{{ asset($media->path) }}" type="video/mp4">
                         </video>
@@ -2576,8 +2571,8 @@ margin-right: 5px;
                         <span
                             type="button"
                             class="video-screenshot-btn"
-                            data-video-id="videoId_{{ $key }}"
-                        >
+                            data-video-id="videoId_{{ $key }}">
+                            
                             <svg width="24px" height="24px" class="screeenshot-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#ffffff">
                                 <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                                 <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -2610,24 +2605,7 @@ margin-right: 5px;
                                 </button>
                             </div>
                         </div>
-                    @else
-                        {{-- Thumbnail Gate for Unverified 18+ Content --}}
-                        <a
-                            href="javascript:void(0)"
-                            onclick="openAgeVerificationModal(event, {{ $key }})"
-                            class="video-thumbnail d-block position-relative"
-                        >
-                            <img
-                                src="https://thumbs.dreamstime.com/b/adults-plus-sensitive-content-explicit-video-vector-stock-illustration-adults-plus-sensitive-content-explicit-video-254465481.jpg"
-                                alt="18+ Restricted Video"
-                                class="w-100"
-                            >
-                            <div class="age-gate-overlay">
-                                <span class="badge bg-danger">18+</span>
-                                <span>Verify age to watch</span>
-                            </div>
-                        </a>
-                    @endif
+                    
                 </div>
             </div>
         @endforeach
@@ -2739,7 +2717,7 @@ margin-right: 5px;
     </div>
 
 
-   @include('age.age_modal')
+   
 
 @endsection
 @push('scripts')
