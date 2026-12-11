@@ -45,6 +45,10 @@
     .messages_btn a span:hover {
         background-color: var(--primary-color);
     }
+    .messages_btn a span p{
+        margin-bottom: 0px;
+        font-size: 12px;
+    }
 
     .opr-console .table-responsive {
         box-shadow: var(--primary-shadow);
@@ -742,5 +746,13 @@
          .common-form .inner-field-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+        }
+        .messages_btn a span p{
+            display: none;
+        }
+        .messages_btn a span {
+            border-radius: 100px;
+            width: 42px;
+            height: 42px;
         }
     }

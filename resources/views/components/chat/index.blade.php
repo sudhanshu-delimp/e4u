@@ -114,6 +114,13 @@ $chatAssetVersion = @filemtime(public_path('chat-build/js/chat.js')) ?: time();
 
         <!-- CHAT LIST (rendered by chat.js) -->
         <div class="chat-list" id="chatList"></div>
+         <!-- SIDEBAR INFO / NOTE FOOTER -->
+        <footer class="sidebar-footer">
+            <strong>Note:</strong>
+            <p class="sidebar-footer-note">
+                Stay respectful in chats. Never share passwords, banking details, or private OTPs.
+            </p>
+        </footer>
 
     </aside>
 
