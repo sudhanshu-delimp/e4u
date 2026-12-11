@@ -1451,6 +1451,13 @@ emoji-picker {
     .more-info-dropdown button i {
         font-size: 16px;
     }
+    .user-type {
+        color: #73839a;
+        font-size: 10px;
+    }
+    .user-name {
+        font-size: 12px;
+    }
 }
 /* =====================================================
    ADD MEMBER MODAL
@@ -1738,164 +1745,6 @@ emoji-picker {
 }
 
 
-/* =====================================================
-   RESPONSIVE
-===================================================== */
-
-@media (max-width: 800px) {
-    .chat-search-area {
-        padding: 10px 15px;
-    }
-    .more-dropdown {
-        right: -5px;
-        width: 205px;
-    }
-    .add-member-modal {
-        max-width: 100%;
-    }
-}
-
-@media (max-width: 500px) {
-    .filter-dropdown {
-        right: -20px;
-    }
-    .chat-search-area {
-        padding: 8px 10px;
-    }
-    .modal-overlay {
-        padding: 10px;
-    }
-    .add-member-modal {
-        border-radius: 16px;
-    }
-}
-
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 1100px) {
-     :root {
-        --sidebar-width: 390px;
-    }
-    .chat-user {
-        padding: 15px;
-    }
-    .avatar {
-        width: 70px;
-        height: 70px;
-    }
-    .message-row {
-        max-width: 88%;
-    }
-}
-
-@media (max-width: 800px) {
-    .chat_sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 330px;
-        height: 100vh;
-        transform: translateX(-100%);
-        transition: transform .3s ease;
-        box-shadow: 10px 0 30px rgba(0, 0, 0, .12);
-    }
-    .chat_sidebar.open {
-        transform: translateX(0);
-    }
-    .sidebar-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(12, 28, 45, .35);
-        z-index: 90;
-    }
-    .sidebar-overlay.show {
-        display: block;
-    }
-    .mobile-menu {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .chat-header {
-        min-height: 85px;
-        padding: 12px 15px;
-        gap: 10px;
-    }
-    .header-avatar {
-        width: 55px;
-        height: 55px;
-        border-radius: 10px;
-        font-size: 12px;
-    }
-    .header-user h2 {
-        font-size: 19px;
-    }
-    .user-meta {
-        display: none;
-    }
-    .header-actions button {
-        width: 40px;
-        height: 40px;
-        font-size: 17px;
-    }
-    .header-actions button:nth-child(3) {
-        display: none;
-    }
-    .messages {
-        padding: 20px 14px;
-    }
-    .message-row {
-        max-width: 92%;
-        gap: 7px;
-    }
-    .message-avatar {
-        width: 35px;
-        height: 35px;
-        font-size: 10px;
-    }
-    .message-bubble {
-        font-size: 14px;
-        padding: 10px 13px;
-    }
-    .message-composer {
-        min-height: 78px;
-        padding: 10px;
-        gap: 7px;
-    }
-    .composer-btn {
-        width: 42px;
-        height: 42px;
-        font-size: 18px;
-    }
-    .input-wrapper {
-        height: 44px;
-    }
-    .send-btn {
-        width: 44px;
-        height: 44px;
-    }
-}
-
-@media (max-width: 500px) {
-    .header-actions {
-        gap: 5px;
-    }
-    .header-actions button:first-child {
-        display: none;
-    }
-    .title-row h1 {
-        font-size: 26px;
-    }
-    .location {
-        display: none;
-    }
-    .message-row {
-        max-width: 96%;
-    }
-}
 
 /* Responsive layout and touch-friendly chat controls */
 .composer-tools-menu,
@@ -1993,398 +1842,6 @@ emoji-picker {
     display: none;
 }
 
-@media (max-width: 1100px) and (min-width: 801px) {
-    .chat_sidebar {
-        width: min(var(--sidebar-width), 36vw);
-    }
-
-    .sidebar-header {
-        padding-right: 14px;
-        padding-left: 14px;
-    }
-
-    .title-row {
-        flex-wrap: wrap;
-    }
-
-    .location-selector {
-        gap: 10px;
-    }
-
-    .location-option {
-        font-size: 12px;
-    }
-
-    .header-actions {
-        gap: 7px;
-    }
-}
-
-@media (max-width: 800px) {
-    .chat-app {
-        position: fixed;
-        inset: 0;
-        z-index: 999;
-        width: 100%;
-        height: 100vh;
-        height: 100dvh;
-        min-height: 0;
-        border: 0;
-        border-radius: 0;
-        padding-top: env(safe-area-inset-top);
-        box-sizing: border-box;
-        overflow: hidden;
-        margin-top: 65px;
-    }
-
-    .chat_sidebar {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        width: auto;
-        height: auto;
-        transform: none;
-        border-right: 0;
-        box-shadow: none;
-        z-index: 2;
-    }
-
-    .chat-app.mobile-chat-open .chat_sidebar {
-        display: none;
-    }
-
-    .chat-area {
-        display: none;
-        width: 100%;
-        height: 100%;
-        min-height: 0;
-    }
-
-    .chat-app.mobile-chat-open .chat-area {
-        display: flex;
-    }
-
-    .sidebar-header {
-        padding: 14px 14px 12px;
-    }
-
-    .title-row {
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .title-row h1 {
-        margin: 0;
-        font-size: 24px;
-    }
-
-    .location-selector {
-        order: 3;
-        flex: 1 0 100%;
-        gap: 18px;
-    }
-
-    .location-option {
-        font-size: 13px;
-    }
-
-    .sidebar-actions {
-        margin-left: auto;
-        gap: 8px;
-    }
-
-    .sidebar-actions button {
-        min-width: 40px;
-        min-height: 40px;
-        justify-content: center;
-        padding: 0 10px !important;
-        border-radius: 10px;
-        background: var(--icon-bg);
-    }
-
-    .filter-desktop-icon,
-    .filter-label {
-        display: none;
-    }
-
-    .filter-mobile-icon {
-        display: inline-block;
-    }
-
-    #filterBtn {
-        width: 42px;
-        padding: 0 !important;
-    }
-
-    .filter-dropdown {
-        top: calc(100% + 6px);
-        right: 0;
-        width: min(230px, calc(100vw - 28px));
-    }
-
-    .chat-list {
-        flex: 1;
-        min-height: 0;
-        max-height: none;
-        padding-bottom: env(safe-area-inset-bottom);
-    }
-
-    .chat-user {
-        min-height: 72px;
-        padding: 10px 12px;
-        gap: 12px;
-    }
-
-    .chat-user .more-info-wrapper > .chatInfoBtn {
-        width: 36px;
-        height: 36px;
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-    }
-
-    .chat-header {
-        flex: 0 0 auto;
-        min-height: 64px;
-        padding: 8px 10px;
-        gap: 8px;
-    }
-
-    .mobile-menu {
-        display: flex;
-        flex: 0 0 40px;
-        width: 40px;
-        height: 40px;
-        align-items: center;
-        justify-content: center;
-        padding: 0 !important;
-    }
-
-    .header-avatar {
-        flex: 0 0 40px;
-        width: 40px;
-        height: 40px;
-    }
-
-    .header-user {
-        flex: 1;
-        overflow: hidden;
-    }
-
-    .header-user h2 {
-        margin: 0 0 3px;
-        font-size: 15px;
-    }
-
-    .active-status {
-        font-size: 12px;
-    }
-
-    .user-meta {
-        display: none;
-    }
-
-    .header-actions {
-        flex: 0 0 auto;
-        gap: 4px;
-    }
-
-    .header-actions button {
-        width: 38px;
-        height: 38px;
-        font-size: 16px;
-    }
-
-    .header-actions button:first-child,
-    .header-actions button:nth-child(3) {
-        display: none;
-    }
-
-    .messages {
-        flex: 1 1 auto;
-        width: 100%;
-        min-height: 0;
-        max-height: none;
-        padding: 16px 10px;
-        overscroll-behavior: contain;
-    }
-
-    .message-row {
-        gap: 7px;
-        margin-bottom: 16px;
-    }
-
-    .message-avatar {
-        width: 32px;
-        height: 32px;
-        font-size: 10px;
-    }
-
-    .message-wrapper {
-        max-width: calc(100% - 40px);
-    }
-
-    .message-bubble {
-        padding: 9px 12px;
-        font-size: 14px;
-    }
-
-    .message-composer {
-        display: grid;
-        grid-template-columns: 40px minmax(0, 1fr) 40px;
-        grid-template-areas: "tools input send";
-        flex: 0 0 auto;
-        align-items: center;
-        min-height: 0;
-        gap: 20px;
-        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-    }
-
-    .composer-tools-menu {
-        position: relative;
-        grid-area: tools;
-        display: block;
-        width: 40px;
-        height: 40px;
-    }
-
-    .composer-menu-btn {
-        display: flex;
-        width: 40px;
-        height: 40px;
-        align-items: center;
-        justify-content: center;
-        border: 0;
-        border-radius: 10px;
-        background: var(--icon-bg);
-        color: var(--icon-text);
-        font-size: 19px;
-        cursor: pointer;
-    }
-
-    .composer-tools-dropdown {
-        position: absolute;
-        left: 0;
-        bottom: calc(100% + 8px);
-        display: flex;
-        gap: 8px;
-        padding: 8px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        background: var(--white);
-        box-shadow: 0 8px 24px rgba(28, 54, 84, .16);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(5px);
-        transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
-        z-index: 20;
-    }
-
-    .composer-tools-menu.open .composer-tools-dropdown {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0);
-    }
-
-    .composer-tools-dropdown .composer-btn,
-    .send-btn {
-        width: 38px;
-        height: 40px;
-        border-radius: 10px;
-        font-size: 18px;
-    }
-
-    .composer-tools-dropdown .composer-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .input-wrapper {
-        grid-area: input;
-        width: 100%;
-        min-width: 0;
-        min-height: 44px;
-        border-radius: 16px;
-    }
-
-    .input-wrapper textarea {
-        min-height: 44px;
-        max-height: 44px;
-        padding: 10px 12px;
-    }
-
-    .send-btn {
-        grid-area: send;
-        justify-self: end;
-        flex: none;
-    }
-
-    .composer-menu-btn {
-        -webkit-tap-highlight-color: transparent;
-    }
-
-    .emoji-picker-container {
-        position: fixed;
-        left: 8px;
-        right: 8px;
-        bottom: calc(112px + env(safe-area-inset-bottom));
-        width: min(350px, calc(100vw - 16px));
-        margin: 0 auto;
-    }
-
-    emoji-picker {
-        width: 100%;
-        max-width: 350px;
-        height: min(430px, 60dvh);
-    }
-
-    .sidebar-overlay {
-        display: none !important;
-    }
-
-}
-
-@media (max-width: 380px) {
-    .sidebar-header {
-        padding-right: 10px;
-        padding-left: 10px;
-    }
-
-    .location-selector {
-        gap: 12px;
-    }
-
-    .chat-user {
-        gap: 9px;
-    }
-
-    .chat-user .avatar {
-        width: 42px;
-        height: 42px;
-    }
-
-    .message-composer {
-        gap: 20px;
-        padding-right: 8px;
-        padding-left: 8px;
-        grid-template-columns: 36px minmax(0, 1fr) 34px;
-    }
-
-    .composer-tools-menu,
-    .composer-menu-btn {
-        width: 36px;
-        height: 38px;
-    }
-
-    .composer-tools-dropdown .composer-btn,
-    .send-btn {
-        width: 34px;
-        height: 38px;
-    }
-}
 
 .message-wrapper {
     position: relative;
@@ -2704,3 +2161,570 @@ emoji-picker {
     flex-shrink: 0;
     white-space: nowrap;
 }
+
+
+
+/* RESPONSIVE */
+
+@media (max-width: 500px) {
+    .filter-dropdown {
+        right: -20px;
+    }
+    .chat-search-area {
+        padding: 8px 10px;
+    }
+    .modal-overlay {
+        padding: 10px;
+    }
+    .add-member-modal {
+        border-radius: 16px;
+    }
+    
+    .header-actions {
+        gap: 5px;
+    }
+    .header-actions button:first-child {
+        display: none;
+    }
+    .title-row h1 {
+        font-size: 26px;
+    }
+    .location {
+        display: none;
+    }
+    .message-row {
+        max-width: 96%;
+    }
+    .search-box {
+        height: 40px;
+        border: 1px solid #dce3ec;
+        border-radius: 25px;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        padding: 0 15px;
+        background: var(--white);
+        flex: 1;
+    }
+    
+    .chat-image-gallery {
+        width: 100px;
+    }
+    .chat-gallery-more {
+        font-size: 16px;
+    }
+    .date-divider span {
+        padding: 5px 20px;
+        font-size: 10px;
+    }
+    .input-wrapper textarea {
+        font-size: 14px;
+    }
+}
+@media (max-width: 800px) {
+    .chat-search-area {
+        padding: 10px 15px;
+    }
+    .more-dropdown {
+        right: -5px;
+        width: 205px;
+    }
+    .add-member-modal {
+        max-width: 100%;
+    }
+    
+    .chat_sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 330px;
+        height: 100vh;
+        transform: translateX(-100%);
+        transition: transform .3s ease;
+        box-shadow: 10px 0 30px rgba(0, 0, 0, .12);
+    }
+    .chat_sidebar.open {
+        transform: translateX(0);
+    }
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(12, 28, 45, .35);
+        z-index: 90;
+    }
+    .sidebar-overlay.show {
+        display: block;
+    }
+    .mobile-menu {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .chat-header {
+        min-height: 85px;
+        padding: 12px 15px;
+        gap: 10px;
+    }
+    .header-avatar {
+        width: 55px;
+        height: 55px;
+        border-radius: 10px;
+        font-size: 12px;
+    }
+    .header-user h2 {
+        font-size: 19px;
+    }
+    .user-meta {
+        display: none;
+    }
+    .header-actions button {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+    }
+    .header-actions button:nth-child(3) {
+        display: none;
+    }
+    .messages {
+        padding: 20px 14px;
+    }
+    .message-row {
+        max-width: 92%;
+        gap: 7px;
+    }
+    .message-avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 10px;
+    }
+    .message-bubble {
+        font-size: 14px;
+        padding: 10px 13px;
+    }
+    .message-composer {
+        min-height: 78px;
+        padding: 10px;
+        gap: 7px;
+    }
+    .composer-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+    .input-wrapper {
+        height: 44px;
+    }
+    .send-btn {
+        width: 44px;
+        height: 44px;
+    }
+    .chat-app {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        border: 0;
+        border-radius: 0;
+        padding-top: env(safe-area-inset-top);
+        box-sizing: border-box;
+        overflow: hidden;
+        margin-top: 65px;
+    }
+
+    .chat_sidebar {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        width: auto;
+        height: auto;
+        transform: none;
+        border-right: 0;
+        box-shadow: none;
+        z-index: 2;
+    }
+
+    .chat-app.mobile-chat-open .chat_sidebar {
+        display: none;
+    }
+
+    .chat-area {
+        display: none;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .chat-app.mobile-chat-open .chat-area {
+        display: flex;
+    }
+
+    .sidebar-header {
+        padding: 14px 14px 12px;
+    }
+
+    .title-row {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .title-row h1 {
+        margin: 0;
+        font-size: 20px;
+    }
+
+    .location-selector {
+        order: 3;
+        flex: 1 0 100%;
+        gap: 18px;
+    }
+
+    .location-option {
+        font-size: 12px;
+    }
+
+    .sidebar-actions {
+        margin-left: auto;
+        gap: 8px;
+    }
+
+    .sidebar-actions button {
+        min-width: 28px;
+        min-height: 32px;
+        justify-content: center;
+        padding: 0 10px !important;
+        border-radius: 10px;
+        background: var(--icon-bg);
+    }
+
+    .filter-desktop-icon,
+    .filter-label {
+        display: none;
+    }
+
+    .filter-mobile-icon {
+        display: inline-block;
+    }
+
+    #filterBtn {
+        width: 28px;
+        padding: 0 !important;
+    }
+
+    .filter-dropdown {
+        top: calc(100% + 6px);
+        right: 0;
+        width: min(230px, calc(100vw - 28px));
+    }
+
+    .chat-list {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .chat-user {
+        min-height: 72px;
+        padding: 10px 12px;
+        gap: 12px;
+    }
+
+    .chat-user .more-info-wrapper > .chatInfoBtn {
+        width: 25px;
+        height: 25px;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .chat-header {
+        flex: 0 0 auto;
+        min-height: 64px;
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .mobile-menu {
+        display: flex;
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 !important;
+    }
+
+    .header-avatar {
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .header-user {
+        flex: 1;
+        overflow: hidden;
+    }
+
+    .header-user h2 {
+        margin: 0 0 3px;
+        font-size: 14px;
+    }
+
+    .active-status {
+        font-size: 12px;
+    }
+
+    .user-meta {
+        display: none;
+    }
+
+    .header-actions {
+        flex: 0 0 auto;
+        gap: 4px;
+    }
+
+    .header-actions button {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+
+    .header-actions button:first-child,
+    .header-actions button:nth-child(3) {
+        display: none;
+    }
+
+    .messages {
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: 0;
+        max-height: none;
+        padding: 16px 10px;
+        overscroll-behavior: contain;
+    }
+    .search-box input {
+        font-size: 12px;
+    }
+    .message-row {
+        gap: 7px;
+        margin-bottom: 16px;
+    }
+
+    .message-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 10px;
+    }
+
+    .message-wrapper {
+        max-width: calc(100% - 40px);
+    }
+
+    .message-bubble {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    .message-composer {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr) 40px;
+        grid-template-areas: "tools input send";
+        flex: 0 0 auto;
+        align-items: center;
+        min-height: 0;
+        gap: 20px;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .composer-tools-menu {
+        position: relative;
+        grid-area: tools;
+        display: block;
+        width: 40px;
+        height: 40px;
+    }
+
+    .composer-menu-btn {
+        display: flex;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 10px;
+        background: var(--icon-bg);
+        color: var(--icon-text);
+        font-size: 19px;
+        cursor: pointer;
+    }
+
+    .composer-tools-dropdown {
+        position: absolute;
+        left: 0;
+        bottom: calc(100% + 8px);
+        display: flex;
+        gap: 8px;
+        padding: 8px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--white);
+        box-shadow: 0 8px 24px rgba(28, 54, 84, .16);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(5px);
+        transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+        z-index: 20;
+    }
+
+    .composer-tools-menu.open .composer-tools-dropdown {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .composer-tools-dropdown .composer-btn,
+    .send-btn {
+        width: 38px;
+        height: 40px;
+        border-radius: 10px;
+        font-size: 18px;
+    }
+
+    .composer-tools-dropdown .composer-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .input-wrapper {
+        grid-area: input;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        border-radius: 16px;
+    }
+
+    .input-wrapper textarea {
+        min-height: 44px;
+        max-height: 44px;
+        padding: 10px 12px;
+    }
+
+    .send-btn {
+        grid-area: send;
+        justify-self: end;
+        flex: none;
+    }
+
+    .composer-menu-btn {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .emoji-picker-container {
+        position: fixed;
+        left: 8px;
+        right: 8px;
+        bottom: calc(112px + env(safe-area-inset-bottom));
+        width: min(350px, calc(100vw - 16px));
+        margin: 0 auto;
+    }
+
+    emoji-picker {
+        width: 100%;
+        max-width: 350px;
+        height: min(430px, 60dvh);
+    }
+
+    .sidebar-overlay {
+        display: none !important;
+    }
+
+}
+
+@media (max-width: 380px) {
+    .sidebar-header {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .location-selector {
+        gap: 12px;
+    }
+
+    .chat-user {
+        gap: 9px;
+    }
+
+    .chat-user .avatar {
+        width: 42px;
+        height: 42px;
+    }
+
+    .message-composer {
+        gap: 20px;
+        padding-right: 8px;
+        padding-left: 8px;
+        grid-template-columns: 36px minmax(0, 1fr) 34px;
+    }
+
+    .composer-tools-menu,
+    .composer-menu-btn {
+        width: 36px;
+        height: 38px;
+    }
+
+    .composer-tools-dropdown .composer-btn,
+    .send-btn {
+        width: 34px;
+        height: 38px;
+    }
+}
+
+@media (max-width: 1100px) and (min-width: 801px) {
+    .chat_sidebar {
+        width: min(var(--sidebar-width), 36vw);
+    }
+
+    .sidebar-header {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .title-row {
+        flex-wrap: wrap;
+    }
+
+    .location-selector {
+        gap: 10px;
+    }
+
+    .location-option {
+        font-size: 12px;
+    }
+
+    .header-actions {
+        gap: 7px;
+    }
+     :root {
+        --sidebar-width: 390px;
+    }
+    .chat-user {
+        padding: 15px;
+    }
+    .avatar {
+        width: 70px;
+        height: 70px;
+    }
+    .message-row {
+        max-width: 88%;
+    }
+}
+
+
+
+

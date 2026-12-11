@@ -40,17 +40,18 @@ $levelName = $levels[$level] ?? "";
     <div class="navbar-nav">
         <!-- Nav Item - Search Dropdown (Visible Only XS) -->
         <form class="form-inline form-inline-custom navbar-search custom-nav-search d-none" style="width: 23rem;">
-                            <div class="input-group dk-border-radius">
-                                <div class="input-group-append">
-                                    <button class="btn" type="button">
-                                        <i class="fas fa-search fa-sm"></i>
-                                    </button>
-                                </div>
-                                <input type="text" class="form-control border-0 small" placeholder="Enter keywords..." aria-label="Search" aria-describedby="basic-addon2">
+            <div class="input-group dk-border-radius">
+                <div class="input-group-append">
+                    <button class="btn" type="button">
+                        <i class="fas fa-search fa-sm"></i>
+                    </button>
+                </div>
+                <input type="text" class="form-control border-0 small" placeholder="Enter keywords..." aria-label="Search" aria-describedby="basic-addon2">
 
-                            </div>
-                        </form>
-       <li class="nav-item dropdown no-arrow d-sm-none">
+            </div>
+        </form>
+
+       <li class="nav-item dropdown no-arrow d-none">
             <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button" data-toggle="dropdown"
                 aria-haspopup="true" aria-expanded="false">
                 <i class="fas fa-search fa-fw"></i>
@@ -102,13 +103,14 @@ $levelName = $levels[$level] ?? "";
                                 <line class="cls-1" x1="9.14" y1="11.98" x2="11.05" y2="11.98"></line>
                                 <line class="cls-1" x1="12.95" y1="11.98" x2="14.86" y2="11.98"></line>
                             </g>
-                        </svg> Messages
+                        </svg><p>Messages</p>
                     </span>
                 </a>
             </li>
         @endif
         <!--- End --->
-        <!-- //////// Notification ///////////// -->
+
+        <!-- Notification  -->
 
         <li class="nav-item dropdown no-arrow mx-1 esc-tooltip-wrap">
             <span class="esc-tooltip esc-tooltip-support">Support Tickets</span>
