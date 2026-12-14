@@ -96,7 +96,7 @@
                         <table id="listings" class="table w-100 custom--common-table">
                             <thead id="table-sec" class="table-bg">
                                 <tr>
-                                    <th>ID</th>
+                                    <th>Ref ID</th>
                                     <th>Profile Name</th>
                                     <th>Location</th>
                                     <th>Stage Name</th>
