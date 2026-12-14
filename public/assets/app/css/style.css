@@ -257,7 +257,7 @@
         
         .rta_logo img {
             width: 100%;
-            height: 100%;
+            height: auto;
             object-fit: contain;
         }
         /* blogs */
@@ -5770,12 +5770,13 @@
         .blue_and_white_nav_blue_in_small .navbar-nav .nav-link {
             color: #0C223D;
             font-size: clamp(12px, 1vw, 16px);
-            padding-left: clamp(5px, 1vw, 10px);
-            padding-right: clamp(5px, 1vw, 8px);
+            padding-left: 5px;
+            padding-right: 5px;
         }
         
         .nav_center_blue_line {
             color: #0C223D;
+            padding: 0px 25px;
         }
         
         .blue_and_white_nav_blue_in_small .navbar-nav .nav-link:hover {
@@ -11511,9 +11512,9 @@
                 background: #0c223d !important;
             }
             
-.home--header .navbar-light .navbar-nav .nav-link:focus, .home--header .navbar-light .navbar-nav .nav-link:hover {
-    color: #ffffff;
-}
+            .home--header .navbar-light .navbar-nav .nav-link:focus, .home--header .navbar-light .navbar-nav .nav-link:hover {
+                color: #ffffff;
+            }
             .home-banner{
                 background-image: none !important;
             }

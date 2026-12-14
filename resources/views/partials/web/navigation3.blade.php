@@ -87,7 +87,7 @@
                         </div>
                   </li>
                </ul>
-
+                <div class="nav_center_blue_line">|</div>
                <ul class="navbar-nav">
                     <li class="nav-item esc-tooltip-wrap">
                         <a href="https://nationaluglymugs.com.au" class="nav-link" target="_blank"> 
