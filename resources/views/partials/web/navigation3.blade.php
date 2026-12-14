@@ -19,7 +19,7 @@
             <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse collapse_menu_top_of_the_content" id="navbarSupportedContent">
-               <ul class="navbar-nav mx-auto border_right">
+               <ul class="navbar-nav ml-auto border_right">
                   <li class="nav-item">
                      <a class="nav-link" href="{{ route('home') }}">Home</a>
                   </li>
@@ -37,6 +37,10 @@
                   <li class="nav-item">
                      <a class="nav-link" href="{{ route('find.massage.centre') }}">Find Massage Centres</a>
                   </li>
+                                  
+                <li class="nav-item">
+                    <a class="nav-link" href="javascript:void(0);">Personals</a>
+                </li>
                   <li class="nav-item">
                     <a class="nav-link" href="javascript:void(0);" data-toggle="modal" data-target="#myPlayboxModal">
                         <span>My Playbox</span>
@@ -54,7 +58,7 @@
                   </li> -->
                </ul>
                <div class="nav_center_blue_line">|</div>
-               <ul class="navbar-nav mx-auto">
+               <ul class="navbar-nav">
                   <li class="nav-item dropdown">
                      <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         About
@@ -136,7 +140,7 @@
 
                         @endif
                     @else
-                        <li class="nav-item dropdown dropdown_menu_left_align">
+                        <li class="nav-item dropdown dropdown_menu_right_align">
                             <a class="nav-link" href="#" id="userprofileimg" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <img src="{{ !auth()->user()->avatar_img ? asset('assets/app/img/profileimg.jpg') : asset('avatars/'.auth()->user()->avatar_img) }}" class="img-fluid loged_in_profile_img">
                             </a>

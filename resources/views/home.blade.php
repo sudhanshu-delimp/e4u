@@ -643,127 +643,129 @@
     </section>
 
     <section class="register-section">
+        <div class="container-fluid">          
 
-        <div class="containers">
+            <div class="containers">
 
-            <div class="image-box">
+                <div class="image-box">
 
-                <img src="https://staging.e4u.host.powerwebhosting.com.au/assets/app/img/shutterstock_338759729.png"
-                    alt="Register">
+                    <img src="https://staging.e4u.host.powerwebhosting.com.au/assets/app/img/shutterstock_338759729.png"
+                        alt="Register">
 
-                <div class="badge">
-                    ⭐ Dedicated Profile
+                    <div class="badge">
+                        ⭐ Dedicated Profile
+                    </div>
+
+                </div>
+
+                <div class="reg-content">
+
+                    <small>JOIN OUR COMMUNITY</small>
+
+                    <h2>Register Now</h2>
+
+                    <p>
+                        Create your account in just a few minutes. Registration is completely free.
+                        You only pay when you decide to advertise your Profile or Tour according to
+                        your selected Membership plan.
+                    </p>
+
+                    <p>
+                        Massage Centres can create a dedicated Profile and manage multiple Masseurs
+                        from a single account, making profile management simple and efficient.
+                    </p>
+
+                    <div class="features">
+
+                        <div class="feature">
+                            <svg width="25px" height="25px" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <g id="style=stroke">
+                                        <g id="check">
+                                            <path id="vector (Stroke)" fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M19.5303 7.21967C19.8232 7.51256 19.8232 7.98744 19.5303 8.28033L11.6112 16.1994C10.5373 17.2734 8.79607 17.2734 7.72212 16.1995L4.46967 12.947C4.17678 12.6541 4.17678 12.1792 4.46967 11.8863C4.76256 11.5934 5.23744 11.5934 5.53033 11.8863L8.78278 15.1388C9.27094 15.6269 10.0624 15.6269 10.5505 15.1388L18.4697 7.21967C18.7626 6.92678 19.2374 6.92678 19.5303 7.21967Z"
+                                                fill="#0c223d"></path>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg> Free Registration
+                        </div>
+
+                        <div class="feature">
+                            <svg width="25px" height="25px" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <g id="style=stroke">
+                                        <g id="check">
+                                            <path id="vector (Stroke)" fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M19.5303 7.21967C19.8232 7.51256 19.8232 7.98744 19.5303 8.28033L11.6112 16.1994C10.5373 17.2734 8.79607 17.2734 7.72212 16.1995L4.46967 12.947C4.17678 12.6541 4.17678 12.1792 4.46967 11.8863C4.76256 11.5934 5.23744 11.5934 5.53033 11.8863L8.78278 15.1388C9.27094 15.6269 10.0624 15.6269 10.5505 15.1388L18.4697 7.21967C18.7626 6.92678 19.2374 6.92678 19.5303 7.21967Z"
+                                                fill="#0c223d"></path>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg> Flexible Membership
+                        </div>
+
+                        <div class="feature">
+                            <svg width="25px" height="25px" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <g id="style=stroke">
+                                        <g id="check">
+                                            <path id="vector (Stroke)" fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M19.5303 7.21967C19.8232 7.51256 19.8232 7.98744 19.5303 8.28033L11.6112 16.1994C10.5373 17.2734 8.79607 17.2734 7.72212 16.1995L4.46967 12.947C4.17678 12.6541 4.17678 12.1792 4.46967 11.8863C4.76256 11.5934 5.23744 11.5934 5.53033 11.8863L8.78278 15.1388C9.27094 15.6269 10.0624 15.6269 10.5505 15.1388L18.4697 7.21967C18.7626 6.92678 19.2374 6.92678 19.5303 7.21967Z"
+                                                fill="#0c223d"></path>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg> Secure & Private
+                        </div>
+
+                        <div class="feature">
+                            <svg width="25px" height="25px" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <g id="style=stroke">
+                                        <g id="check">
+                                            <path id="vector (Stroke)" fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M19.5303 7.21967C19.8232 7.51256 19.8232 7.98744 19.5303 8.28033L11.6112 16.1994C10.5373 17.2734 8.79607 17.2734 7.72212 16.1995L4.46967 12.947C4.17678 12.6541 4.17678 12.1792 4.46967 11.8863C4.76256 11.5934 5.23744 11.5934 5.53033 11.8863L8.78278 15.1388C9.27094 15.6269 10.0624 15.6269 10.5505 15.1388L18.4697 7.21967C18.7626 6.92678 19.2374 6.92678 19.5303 7.21967Z"
+                                                fill="#0c223d"></path>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg> Trusted Community
+                        </div>
+
+                    </div>
+
+                    <div class="buttons">
+
+                        <a href="{{ route('advertiser.register') }}" class="home-btn btn-light">
+                            I am an Advertiser
+                        </a>
+
+                        <a href="{{ route('register') }}" class="home-btn btn-dark">
+                            I am a Viewer
+                        </a>
+
+                        <a href="{{ route('agent.register') }}" class="home-btn btn-outline">
+                            I am an Agent
+                        </a>
+
+                    </div>
+
                 </div>
 
             </div>
-
-            <div class="reg-content">
-
-                <small>JOIN OUR COMMUNITY</small>
-
-                <h2>Register Now</h2>
-
-                <p>
-                    Create your account in just a few minutes. Registration is completely free.
-                    You only pay when you decide to advertise your Profile or Tour according to
-                    your selected Membership plan.
-                </p>
-
-                <p>
-                    Massage Centres can create a dedicated Profile and manage multiple Masseurs
-                    from a single account, making profile management simple and efficient.
-                </p>
-
-                <div class="features">
-
-                    <div class="feature">
-                        <svg width="25px" height="25px" viewBox="0 0 24 24" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                            <g id="SVGRepo_iconCarrier">
-                                <g id="style=stroke">
-                                    <g id="check">
-                                        <path id="vector (Stroke)" fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M19.5303 7.21967C19.8232 7.51256 19.8232 7.98744 19.5303 8.28033L11.6112 16.1994C10.5373 17.2734 8.79607 17.2734 7.72212 16.1995L4.46967 12.947C4.17678 12.6541 4.17678 12.1792 4.46967 11.8863C4.76256 11.5934 5.23744 11.5934 5.53033 11.8863L8.78278 15.1388C9.27094 15.6269 10.0624 15.6269 10.5505 15.1388L18.4697 7.21967C18.7626 6.92678 19.2374 6.92678 19.5303 7.21967Z"
-                                            fill="#0c223d"></path>
-                                    </g>
-                                </g>
-                            </g>
-                        </svg> Free Registration
-                    </div>
-
-                    <div class="feature">
-                        <svg width="25px" height="25px" viewBox="0 0 24 24" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                            <g id="SVGRepo_iconCarrier">
-                                <g id="style=stroke">
-                                    <g id="check">
-                                        <path id="vector (Stroke)" fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M19.5303 7.21967C19.8232 7.51256 19.8232 7.98744 19.5303 8.28033L11.6112 16.1994C10.5373 17.2734 8.79607 17.2734 7.72212 16.1995L4.46967 12.947C4.17678 12.6541 4.17678 12.1792 4.46967 11.8863C4.76256 11.5934 5.23744 11.5934 5.53033 11.8863L8.78278 15.1388C9.27094 15.6269 10.0624 15.6269 10.5505 15.1388L18.4697 7.21967C18.7626 6.92678 19.2374 6.92678 19.5303 7.21967Z"
-                                            fill="#0c223d"></path>
-                                    </g>
-                                </g>
-                            </g>
-                        </svg> Flexible Membership
-                    </div>
-
-                    <div class="feature">
-                        <svg width="25px" height="25px" viewBox="0 0 24 24" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                            <g id="SVGRepo_iconCarrier">
-                                <g id="style=stroke">
-                                    <g id="check">
-                                        <path id="vector (Stroke)" fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M19.5303 7.21967C19.8232 7.51256 19.8232 7.98744 19.5303 8.28033L11.6112 16.1994C10.5373 17.2734 8.79607 17.2734 7.72212 16.1995L4.46967 12.947C4.17678 12.6541 4.17678 12.1792 4.46967 11.8863C4.76256 11.5934 5.23744 11.5934 5.53033 11.8863L8.78278 15.1388C9.27094 15.6269 10.0624 15.6269 10.5505 15.1388L18.4697 7.21967C18.7626 6.92678 19.2374 6.92678 19.5303 7.21967Z"
-                                            fill="#0c223d"></path>
-                                    </g>
-                                </g>
-                            </g>
-                        </svg> Secure & Private
-                    </div>
-
-                    <div class="feature">
-                        <svg width="25px" height="25px" viewBox="0 0 24 24" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                            <g id="SVGRepo_iconCarrier">
-                                <g id="style=stroke">
-                                    <g id="check">
-                                        <path id="vector (Stroke)" fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M19.5303 7.21967C19.8232 7.51256 19.8232 7.98744 19.5303 8.28033L11.6112 16.1994C10.5373 17.2734 8.79607 17.2734 7.72212 16.1995L4.46967 12.947C4.17678 12.6541 4.17678 12.1792 4.46967 11.8863C4.76256 11.5934 5.23744 11.5934 5.53033 11.8863L8.78278 15.1388C9.27094 15.6269 10.0624 15.6269 10.5505 15.1388L18.4697 7.21967C18.7626 6.92678 19.2374 6.92678 19.5303 7.21967Z"
-                                            fill="#0c223d"></path>
-                                    </g>
-                                </g>
-                            </g>
-                        </svg> Trusted Community
-                    </div>
-
-                </div>
-
-                <div class="buttons">
-
-                    <a href="{{ route('advertiser.register') }}" class="home-btn btn-light">
-                        I am an Advertiser
-                    </a>
-
-                    <a href="{{ route('register') }}" class="home-btn btn-dark">
-                        I am a Viewer
-                    </a>
-
-                    <a href="{{ route('agent.register') }}" class="home-btn btn-outline">
-                        I am an Agent
-                    </a>
-
-                </div>
-
-            </div>
-
         </div>
 
     </section>

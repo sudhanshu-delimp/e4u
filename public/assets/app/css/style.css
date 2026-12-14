@@ -488,7 +488,7 @@
         }
         
         .header_logo {
-            max-width: 195px;
+            max-width: 100px;
             width: 100%;
         }
         
@@ -669,7 +669,7 @@
         }
         
         .manage_header_padding {
-            padding: 0px 81px;
+            padding: 0px;
             /*max-width: 1920px;*/
         }
         
@@ -725,7 +725,9 @@
         .navbar-light .navbar-nav .nav-link {
             color: white;
         }
-        
+       .home--header .navbar-light{
+            background-image: linear-gradient(to right, #0c223d 17%, #fff 15%);
+        }
         .home--header .navbar-light .navbar-nav .nav-link:focus,
         .home--header .navbar-light .navbar-nav .nav-link:hover {
             color: var(--primary-color);
@@ -5788,7 +5790,7 @@
             width: 25px;
         }
         
-        .blue-bg-before::before {
+        /* .blue-bg-before::before {
             background: #0c223d;
             content: "-";
             width: 20%;
@@ -5797,7 +5799,7 @@
             height: 113vh;
             left: 0;
             color: transparent;
-        }
+        } */
         /*blue white menu end here*/
         /*select range start here*/
         
@@ -11470,8 +11472,9 @@
         
         @media only screen and (min-device-width: 991px) and (max-device-width: 1375px) {
             .manage_header_padding {
-                padding: 0px;
+                padding: 0px 20px;
             }
+            
             .nav-item a {
                 font-size: 13px;
             }
@@ -11480,6 +11483,10 @@
             }
             .nav-item {
                 padding: 5px;
+            }
+            .e4u-footer {
+                background: #0c223d;
+                padding: 30px 20px;
             }
         }
         
@@ -11501,7 +11508,10 @@
                 background: none;
             }
             .blue_and_white_nav_blue_in_small {
-                background: #0c223d;
+                background: #0c223d !important;
+            }
+            .home-banner{
+                background-image: none !important;
             }
             .blue_and_white_nav_blue_in_small .navbar-nav .nav-link {
                 color: white;
@@ -11526,12 +11536,13 @@
             }
             .collapse_menu_top_of_the_content {
                 position: absolute;
-                top: 65px;
+                top: 58px;
                 width: 100%;
                 left: 0px;
                 background: #0c223d;
                 z-index: 6666;
                 padding: 0px 20px;
+                border-top: 1px solid #fff;
             }
             .padding_btm_ninty_pxonly {
                 padding-bottom: 55px;
