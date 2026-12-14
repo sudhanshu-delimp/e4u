@@ -257,7 +257,7 @@
         
         .rta_logo img {
             width: 100%;
-            height: 100%;
+            height: auto;
             object-fit: contain;
         }
         /* blogs */
@@ -488,7 +488,7 @@
         }
         
         .header_logo {
-            max-width: 195px;
+            max-width: 100px;
             width: 100%;
         }
         
@@ -669,7 +669,7 @@
         }
         
         .manage_header_padding {
-            padding: 0px 81px;
+            padding: 0px;
             /*max-width: 1920px;*/
         }
         
@@ -725,7 +725,9 @@
         .navbar-light .navbar-nav .nav-link {
             color: white;
         }
-        
+       .home--header .navbar-light{
+            background-image: linear-gradient(to right, #0c223d 17%, #fff 15%);
+        }
         .home--header .navbar-light .navbar-nav .nav-link:focus,
         .home--header .navbar-light .navbar-nav .nav-link:hover {
             color: var(--primary-color);
@@ -793,9 +795,9 @@
         }
         
         .register_dropdown a {
-            font-size: 14px !important;
+            font-size: clamp(12px, 1vw, 16px) !important;
             line-height: 18px !important;
-            font-weight: 600 !important;
+            font-weight: 500 !important;
             color: #FF3C5F !important;
         }
         
@@ -1844,7 +1846,7 @@
         .home-sec-heading {
             font-family: Poppins;
             font-weight: 500;
-            font-size: clamp(14px, 4vw, 18px);
+            font-size: clamp(14px, 4vw, 16px);
             font-style: normal;
             text-align: left;
             display: inline-block;
@@ -5768,12 +5770,13 @@
         .blue_and_white_nav_blue_in_small .navbar-nav .nav-link {
             color: #0C223D;
             font-size: clamp(12px, 1vw, 16px);
-            padding-left: clamp(5px, 1vw, 10px);
-            padding-right: clamp(5px, 1vw, 8px);
+            padding-left: 5px;
+            padding-right: 5px;
         }
         
         .nav_center_blue_line {
             color: #0C223D;
+            padding: 0px 20px;
         }
         
         .blue_and_white_nav_blue_in_small .navbar-nav .nav-link:hover {
@@ -5788,7 +5791,7 @@
             width: 25px;
         }
         
-        .blue-bg-before::before {
+        /* .blue-bg-before::before {
             background: #0c223d;
             content: "-";
             width: 20%;
@@ -5797,7 +5800,7 @@
             height: 113vh;
             left: 0;
             color: transparent;
-        }
+        } */
         /*blue white menu end here*/
         /*select range start here*/
         
@@ -11470,8 +11473,9 @@
         
         @media only screen and (min-device-width: 991px) and (max-device-width: 1375px) {
             .manage_header_padding {
-                padding: 0px;
+                padding: 0px 20px;
             }
+            
             .nav-item a {
                 font-size: 13px;
             }
@@ -11480,6 +11484,10 @@
             }
             .nav-item {
                 padding: 5px;
+            }
+            .e4u-footer {
+                background: #0c223d;
+                padding: 30px 20px;
             }
         }
         
@@ -11501,7 +11509,14 @@
                 background: none;
             }
             .blue_and_white_nav_blue_in_small {
-                background: #0c223d;
+                background: #0c223d !important;
+            }
+            
+            .home--header .navbar-light .navbar-nav .nav-link:focus, .home--header .navbar-light .navbar-nav .nav-link:hover {
+                color: #ffffff;
+            }
+            .home-banner{
+                background-image: none !important;
             }
             .blue_and_white_nav_blue_in_small .navbar-nav .nav-link {
                 color: white;
@@ -11526,12 +11541,13 @@
             }
             .collapse_menu_top_of_the_content {
                 position: absolute;
-                top: 65px;
+                top: 58px;
                 width: 100%;
                 left: 0px;
                 background: #0c223d;
                 z-index: 6666;
                 padding: 0px 20px;
+                border-top: 1px solid #fff;
             }
             .padding_btm_ninty_pxonly {
                 padding-bottom: 55px;
