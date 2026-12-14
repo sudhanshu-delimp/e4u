@@ -170,7 +170,7 @@
                     <table class="table w-100" id="sailorTable">
                         <thead id="table-sec" class="table-bg">
                             <tr>
-                                <th>ID</th>
+                                <th>Ref ID</th>
                                 <!-- <th class="w-auto" colspan="4">Profile Name</th> -->
                                 <th class="w-auto">Profile Details</th>
                                 <th class="w-auto">Stage Name</th>
