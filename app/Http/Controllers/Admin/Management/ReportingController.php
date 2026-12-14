@@ -38,7 +38,6 @@ class ReportingController extends Controller
         $states = config('escorts.profile.states');
         
         $financialYear = getFinancialYear();
-
         $currentStart = $financialYear['currentStart'];
         $currentEnd = $financialYear['currentEnd'];
 
@@ -73,9 +72,6 @@ class ReportingController extends Controller
         $currentTodayEnd = $financialYear['todayEnd'];
         $lastTodayEnd = $financialYear['lastTodayEnd'];
         $daysTillToday = $financialYear['daysTillToday'];
-
-        // return view('admin.management.statistics.credit', compact('states', 'currentStart', 'currentEnd', 'lastStart', 'lastEnd', 'previousStart', 'previousEnd', 'currentTodayEnd','lastTodayEnd','daysTillToday'));
-
 
         return view('admin.management.reporting.revenue', compact('states', 'currentStart', 'currentEnd', 'lastStart', 'lastEnd', 'previousStart', 'previousEnd', 'currentTodayEnd','lastTodayEnd','daysTillToday'));
     }

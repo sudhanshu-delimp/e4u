@@ -81,7 +81,7 @@
     {{-- <li class="nav-item">
         <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-controls="collapseTwo"
             aria-expanded="true">
-            <img class="mr-2 pl-1 cstm--icon"
+            <img 
                 src="{{ asset('assets/dashboard/img/menu-icon/Icon_MyLegbox-light.png') }}">
             <span>My Legbox</span>
         </a>
@@ -185,7 +185,7 @@
 
             <span>Management</span>
         </a>
-        <div id="Management" class="collapse  @if (in_array(request()->segment(2), ['advertiser-list', 'calculate-reckoner','edit-my-reports']) ||
+        <div id="Management" class="collapse  @if (in_array(request()->segment(2), ['advertiser-list', 'calculate-reckoner','edit-my-reports','personals-new','my-report','personals-listed','personals-archive']) ||
                 in_array(request()->segment(3), [
                     'escort',
                     'massage','list','new','my-report','dashboard','add-report']) ||
@@ -195,7 +195,7 @@
 
                 {{-- My Legbox --}}
                 <a class="nav-link  collapsed @if (isset(auth()->user()->viewer_settings) && auth()->user()->viewer_settings->features_enable_my_legbox != '1') inactive_li @endif" href="#" data-toggle="collapse" data-target="#MyAdvertisers">
-                    <img class="mr-2 pl-1 cstm--icon"
+                    <img 
                 src="{{ asset('assets/dashboard/img/menu-icon/Icon_MyLegbox-light.png') }}">
                     <span>My Legbox</span>
                 </a>
@@ -205,13 +205,13 @@
                     <div class="py-2 collapse-inner rounded">
 
                         <a class="collapse-item" href="{{ route('user.my-legbox', ['escort']) }}">
-                            <img class="mr-2 pl-1 cstm--icon"
+                            <img 
                                 src="{{ asset('assets/dashboard/img/menu-icon/escort-listing.png') }}">
                             <span
                                 style="{{ request()->is('user-dashboard/my-legbox/escort') ? 'color: #e5365a;' : '' }} ">Escorts</span>
                         </a>
                         <a class="collapse-item" href="{{ route('user.my-legbox', ['massage']) }}">
-                            <img class="mr-2 pl-1 cstm--icon"
+                            <img 
                                 src="{{ asset('assets/dashboard/img/menu-icon/mc-listings.png') }}">
                             <span
                                 style="{{ request()->is('user-dashboard/my-legbox/massage') ? 'color: #e5365a;' : '' }} ">Massage
@@ -226,11 +226,11 @@
 
                     </div>
                 </div>
-                {{-- end --}}
+                <!-- end -->
 
                 {{-- fee --}}
                 <a class="nav-link collapsed @if (isset(auth()->user()->viewer_settings) && auth()->user()->viewer_settings->features_enable_my_notebox != '1') inactive_li @endif" href="#" data-toggle="collapse" data-target="#Fees">
-                    <img class="mr-2 pl-1 cstm--icon" src="{{ asset('assets/dashboard/img/MyNotebox.png') }}"
+                    <img  src="{{ asset('assets/dashboard/img/MyNotebox.png') }}"
                 style="filter: brightness(0) saturate(100%) invert(99%) sepia(5%) saturate(0%) hue-rotate(101deg) brightness(110%) contrast(100%);">
                     <span>Notebox</span>
                 </a>
@@ -253,11 +253,41 @@
 
                     </div>
                 </div> 
-                {{-- end --}}
-                {{-- Punterbox --}}
+                <!-- end -->
+                 
+                <!-- Personals -->
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Personals">
+                   <img 
+                    src="{{ asset('assets/dashboard/img/menu-icon/man.png') }}">
+                    <span>Personals</span>
+                </a>
+
+                <div id="Personals" class=" collapse  @if (request()->segment(2) == 'personals-new' ||
+                         request()->segment(2) == 'personals-listed' ||
+                        request()->segment(2) == 'personals-archive') show @endif;"
+                    data-parent="#Management">
+                    <div class="py-0 collapse-inner rounded mb-2">
+                        <a class="collapse-item show" href="{{ route('user.personals-new') }}">
+                            <img src="{{ asset('assets/dashboard/img/menu-icon/add-exot.png') }}">
+                            <span style="{{ request()->segment(2) == 'personals-new' ? 'color: #e5365a;' : '' }}">New</span>
+                        </a>
+                        <a class="collapse-item show" href="{{ route('user.personals-listed') }}">
+                            <img src="{{ asset('assets/dashboard/img/menu-icon/list-current.png') }}">
+                            <span style="{{ request()->segment(2) == 'personals-listed' ? 'color: #e5365a;' : '' }}">Listed</span>
+                        </a>
+                        <a class="collapse-item" href="{{ route('user.personals-archive') }}">
+                            <img src="{{ asset('assets/dashboard/img/menu-icon/list-archive.png') }}">
+                            <span
+                                style="{{ request()->segment(2) == 'personals-archive' || request()->is('user-dashboard/edit-my-reports/*') ? 'color: #e5365a;' : '' }}">Archive</span>
+                        </a>
+
+                    </div>
+                </div>
+                <!-- end -->
+                <!-- Punterbox -->
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Punterbox">
-                   <img class="mr-2 pl-1 cstm--icon "
-                src="{{ asset('assets/dashboard/img/boxicon/icon_punterbox-2.png') }}">
+                   <img 
+                    src="{{ asset('assets/dashboard/img/boxicon/icon_punterbox-2.png') }}">
                     <span>Punterbox</span>
                 </a>
 
@@ -285,7 +315,7 @@
 
                     </div>
                 </div>
-                {{-- end --}}
+                <!-- end -->
             </div>
         </div>
     </li>
@@ -315,13 +345,37 @@
                 'guide',
                 'laws',
                 'ticket-list','submitticket','view-and-reply-ticket','profile'
-            ]) || in_array(request()->segment(1), [])) show @endif"
+            ]) || in_array(request()->segment(1), []) || in_array(request()->segment(3), ['my-wallet', 'transaction-summary'])) show @endif"
             data-parent="#accordionSidebar">
             <div class="collapse-inner">
 
                
+                
+                <!-- Bookkeeping -->
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Bookkeeping"
+                    aria-expanded="false" aria-controls="Bookkeeping">
+                    <img width="16" height="17"
+                        src="{{ asset('assets/dashboard/img/menu-icon/bookshelf.png') }}">
+                    <span>Bookkeeping</span>
+                </a>
 
-                {{-- Communication --}}
+                <div id="Bookkeeping" class="collapse @if (in_array(request()->segment(3), ['my-wallet', 'transaction-summary'])) show @endif"
+                    data-parent="#Administration">
+
+                    <div class="py-0 collapse-inner rounded mb-2">
+                        <a class="collapse-item" href="{{ route('user.my-wallet') }}">
+                            <img src="{{ asset('assets/dashboard/img/menu-icon/credit-card-plus.png') }}">
+                            <span style="{{ request()->segment(3) == 'my-wallet' ? 'color: #e5365a;' : '' }}">My Wallet</span>
+                        </a>
+                        <a class="collapse-item" href="{{ route('user.transaction-summary') }}">
+                            <img src="{{ asset('assets/dashboard/img/menu-icon/credit-card-settings.png') }}">
+                            <span style="{{ request()->segment(3) == 'transaction-summary' ? 'color: #e5365a;' : '' }}">Transaction Summary</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- end -->
+
+                <!-- Communication -->
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Communication"
                     aria-expanded="false" aria-controls="Communication">
                     <img width="16" height="17"
@@ -352,7 +406,7 @@
                         </a>
                     </div>
                 </div>
-                {{-- end --}}
+                <!-- end -->
 
                 {{-- Community --}}
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Community"
@@ -389,7 +443,7 @@
                         </a>
                     </div>
                 </div>
-                {{-- end --}}
+                <!-- end -->
 
 
 
@@ -420,7 +474,7 @@
 
                     </div>
                 </div>
-                {{-- end --}}
+                <!-- end -->
             </div>
         </div>
     </li>

@@ -185,6 +185,30 @@ Route::middleware('auth')->group(function () {
             return view('user.dashboard.viewer-statistics');
         })->name('user.viewer-statistics');
 
+
+
+        
+        Route::get('/personals-new', function () {
+            return view('user.dashboard.personals.new.index');
+        })->name('user.personals-new');
+
+        Route::get('/personals-listed', function () {
+            return view('user.dashboard.personals.listed.index');
+        })->name('user.personals-listed');
+
+        Route::get('/personals-archive', function () {
+            return view('user.dashboard.personals.archive.index');
+        })->name('user.personals-archive');
+
+        
+        Route::get('/bookkeeping/my-wallet', function () {
+            return view('user.dashboard.bookkeeping.my-wallet.index');
+        })->name('user.my-wallet');
+        
+        Route::get('/bookkeeping/transaction-summary', function () {
+            return view('user.dashboard.bookkeeping.transaction-summary.index');
+        })->name('user.transaction-summary');
+
         # Escort viewer interaction routes
         Route::get('/my-legbox/{type?}', [EscortMyLegboxViewerController::class, 'dashboard'])->name('user.my-legbox');
         Route::get('/my-escort-legbox-ajax', [EscortMyLegboxViewerController::class, 'escortViewersAjaxList'])->name('escort.viewer-legbox-list');

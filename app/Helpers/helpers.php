@@ -3581,6 +3581,20 @@ if (!function_exists('stateWalletCredit')) {
     }
 }
 
+if (!function_exists('getStateTransaction')) {
+    function getStateTransaction($startDate, $endDate, $stateId = null, $advertiserType = null)
+    {
+        $pinPaymentService = app(\App\Services\PinPaymentService::class);
+
+        return $pinPaymentService->getStateTransaction(
+            $startDate,
+            $endDate,
+            $stateId,
+            $advertiserType
+        );
+    }
+}
+
 
 if (!function_exists('getFinancialYear')) {
     function getFinancialYear()

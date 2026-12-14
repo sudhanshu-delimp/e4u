@@ -234,4 +234,23 @@ class PinPaymentService
     $payment = PaymentHistory::create($insert);
     return $payment;
   }
+
+  public function getStateTransaction($startDate, $endDate, $stateId, $advertiserType)
+    {
+       return $transactions = PaymentHistory::query()
+            ->whereHas('user', function ($q) use ($stateId, $advertiserType) {
+                $q->when(
+                    !is_null($stateId),
+                    fn ($q) => $q->where('state_id', $stateId)
+                )
+                ->when(
+                    !empty($advertiserType),
+                    fn ($q) => $q->where('type', $advertiserType),
+                    fn ($q) => $q->whereIn('type', ['3', '4'])
+                );
+            })
+            ->whereBetween('created_at', [$startDate, $endDate])
+            ->orderByDesc('created_at')
+             ->sum('total_payable_amount');
+    }
 }
