@@ -795,9 +795,9 @@
         }
         
         .register_dropdown a {
-            font-size: 14px !important;
+            font-size: clamp(12px, 1vw, 16px) !important;
             line-height: 18px !important;
-            font-weight: 600 !important;
+            font-weight: 500 !important;
             color: #FF3C5F !important;
         }
         
@@ -1846,7 +1846,7 @@
         .home-sec-heading {
             font-family: Poppins;
             font-weight: 500;
-            font-size: clamp(14px, 4vw, 18px);
+            font-size: clamp(14px, 4vw, 16px);
             font-style: normal;
             text-align: left;
             display: inline-block;
