@@ -38,7 +38,7 @@
                                     <th>Billing Period</th>
                                     <th>Territory</th>
                                     <th>Operator</th>
-                                    <th>Spend</th>
+                                    <th>Advertiser Spend</th>
                                     <th>Fees</th>
                                     <th>Status</th>
                                     <th>Date Approved</th>
