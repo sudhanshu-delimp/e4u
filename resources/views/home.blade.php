@@ -51,7 +51,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
     <section class="homebanner_bg home-banner">
-        <div class="container-fluid banner_width">
+        <div class="container-fluid">
             <div class="row align-items-center">
                 <div class="col-12 col-sm-12 col-md-12 col-lg-5 col-xl-5 js_pinup_profile">
                     <div href="#" class="tip mb-2 d_custom_home_img">
