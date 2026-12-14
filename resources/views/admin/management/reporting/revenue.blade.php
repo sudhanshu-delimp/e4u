@@ -30,7 +30,7 @@
     <!--middle content-->
     <div class="row">
         <div class="custom-heading-wrapper col-md-12">
-            <h1 class="h1"> Reports - Credit </h1>
+            <h1 class="h1"> Reports - Revenue </h1>
             <span class="helpNoteLink" data-toggle="collapse" data-target="#notes"><b>Help?</b> </span>
         </div>
         <div class="col-md-12 ">
@@ -40,7 +40,8 @@
                     <ol>
                         <li>Year to year values are determined by the number of days into the financial year.</li>
                         <li>Total Last Year compared to Current Year.</li>
-                        <li>Collective Credits on the books.</li>
+                        <li>Revenue is broken down to Locations.</li>
+                        <li>Revenue is inclusive of all service / product types.</li>
                     </ol>
                 </div>
             </div>
