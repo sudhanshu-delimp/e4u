@@ -168,9 +168,10 @@ margin-right: 5px;
     margin-top: 10px;
 }
 .bg-danger {
-  background-color: #cbc1c2 !important;
-  color: #000;
+  background-color: #0C223D !important;
+  color: #fff;
   font-size: 17px;
+  padding: 6px 10px 6px 10px;
 }
 </style>
     @stop
@@ -2631,8 +2632,8 @@ margin-right: 5px;
                                 class="w-100"
                             >
                             <div class="age-gate-overlay">
-                                <span class="badge bg-danger">18+</span>
-                                <span>Verify age to watch</span>
+                                <span class="badge bg-danger">18+ Verify age to watch</span>
+                                
                             </div>
                         </a>
                     @endif
