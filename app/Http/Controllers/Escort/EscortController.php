@@ -1011,7 +1011,7 @@ class EscortController extends BaseController
                     ]
                 );
                 $result->main_purchase->update(['status' => 'cancel', 'cancelled_at' => $cancelledAt]);
-                $profile->currentActivePinup()->delete();
+                $profile->latestActivePinup()->delete();
             }
 
             if (!empty($result->other_purchase)) {
