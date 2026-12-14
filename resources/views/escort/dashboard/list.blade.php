@@ -596,6 +596,9 @@
                         $(".listingActionButtons #btn_upgrade").attr('disabled', 'disabled');
                     }
                 }
+                else{
+                    $(".listingActionButtons button").attr('disabled', 'disabled');
+                }
 
 
             },
