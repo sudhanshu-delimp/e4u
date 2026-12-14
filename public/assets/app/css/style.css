@@ -11510,6 +11510,10 @@
             .blue_and_white_nav_blue_in_small {
                 background: #0c223d !important;
             }
+            
+.home--header .navbar-light .navbar-nav .nav-link:focus, .home--header .navbar-light .navbar-nav .nav-link:hover {
+    color: #ffffff;
+}
             .home-banner{
                 background-image: none !important;
             }
