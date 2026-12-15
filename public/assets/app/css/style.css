@@ -1747,7 +1747,7 @@
         .home_heading_first {
             font-family: Poppins;
             font-style: normal;
-            font-size: clamp(21px, 4vw, 48px) !important;
+            font-size: clamp(24px, 4vw, 40px) !important;
             line-height: 48px;
             color: #0C223D;
             margin-bottom: 20px;
@@ -1901,7 +1901,7 @@
         
         .site_second_heading h2 {
             font-family: Poppins;
-            font-size: clamp(21px, 4vw, 48px) !important;
+            font-size: clamp(24px, 4vw, 40px) !important;
             line-height: 72px;
         }
         
@@ -8492,7 +8492,7 @@
             font-family: Poppins;
             font-style: normal;
             /* font-weight: bold; */
-            font-size: clamp(28px, 4vw, 48px);
+            font-size: clamp(25px, 4vw, 40px);
             line-height: 48px;
             color: #0C223D;
             margin-bottom: 50px;

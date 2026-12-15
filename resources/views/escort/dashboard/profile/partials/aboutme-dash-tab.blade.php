@@ -58,7 +58,7 @@
 
     .grid-container {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
         gap: 10px;
     }
 
