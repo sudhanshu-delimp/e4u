@@ -14,7 +14,11 @@
         if (in_array('3', $viewerContactType)) {
             $contact[] = 'Call Me';
         }
-        $contactType = implode(', ', $contact);
+        if(count($contact) > 0) {
+         $contactType = implode(', ', $contact);
+        } else {
+            $contactType = "NA";
+        }
 
     @endphp
 

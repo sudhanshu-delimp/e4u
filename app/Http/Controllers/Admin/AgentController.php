@@ -200,9 +200,8 @@ class AgentController extends BaseController
                         }
                     }
                         
-                      
-
-                      $item->communication = implode(', ', $contact);
+                    
+            $item->communication = (count($contact) > 0) ? implode(', ', $contact) : "NA";
             $item->status_text = "<span class='custom_badge {$badgeClass}'>{$statusText}</span>";
             $item->action = $dropdown;
             $i++;
