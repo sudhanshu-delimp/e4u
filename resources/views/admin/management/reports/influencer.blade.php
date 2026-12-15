@@ -148,7 +148,7 @@ $editAccessEnabled = isset($editAccess['yesNo']) && $editAccess['yesNo'] == 'yes
                         <table class="table w-100" id="InfluencerReportTable">
                             <thead class="table-bg">
                                 <tr>
-                                    <th>Ref</th>
+                                    <th>Ref ID</th>
                                     <th>Requested</th>
                                     <th>Member ID</th>
                                     <th>Mobile</th>

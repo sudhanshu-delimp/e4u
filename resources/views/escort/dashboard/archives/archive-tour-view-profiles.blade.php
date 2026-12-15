@@ -161,7 +161,7 @@
                   <table id="sailorTable" class="table w-100" width="100%">
                      <thead class="table-bg">
                         <tr>
-                           <th>ID</th>
+                           <th>Ref ID</th>
                            <th>Tour Name</th>
                            <th>Locations</th>
                            <th>Start Date</th>

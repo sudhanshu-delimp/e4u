@@ -1290,7 +1290,10 @@ label.cabinet input.file {
     font-weight: 600;
     box-shadow: var(--primary-shadow);
 }
-
+.messages_btn a span p{
+    margin-bottom: 0px;
+    font-size: 12px;
+}
 .messages_btn a span:hover {
     background-color: var(--primary-color);
 }
@@ -2475,7 +2478,15 @@ margin-bottom: 0px;
     .notification-page {
         padding: 16px;
     }
-    .messages_btn {
+    .messages_btn a span {
+        width: 42px;
+        height: 42px;
+        border-radius: 100%;
+    }
+    .topbar .nav-item .nav-link {
+        padding: 0 .20rem;
+    }
+    .messages_btn span p{
         display: none;
     }
     .notification-header {

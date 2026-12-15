@@ -2,6 +2,16 @@
     $title = 'View & Reply';
     $inputHelp = 'Please enter a your query.';
     $maxlength = 500;
+    $type = auth()->user()->type;
+    $showHideQueryForm = 'style=display:block !important;';
+    $levelAccess = "";
+    if( $type == '1') {
+        $user  =  auth()->user();
+        $levelAccess = $user->staff_detail?->position;
+        if($levelAccess != "1") {
+            $showHideQueryForm = 'style=display:none !important;';
+        }
+    }
 @endphp
 
 <style>
@@ -167,9 +177,11 @@
                     </div>
                 </div>
             </div>
-                <div class="reply-wrapper p-3" id="showHideQueryForm">
+            
+                <div class="reply-wrapper p-3" id="showHideQueryForm" >
+                    <div {{$showHideQueryForm }}>
                     <form name="queryForm" id="queryForm">
-                        <div class="reply-message-box flex-grow-1">
+                        <div class="reply-message-box flex-grow-1" >
                             {{ csrf_field() }}
                             <input type="hidden" name="original_status" id="original_status" value="">
                             <input type="hidden" name="report_for" id="report_for" value="{{ $reportFor }}">
@@ -185,6 +197,7 @@
                         <small type="button" class="text-danger d-none" id="message_error">{{ $inputHelp }}</small>
                     </form>
                 </div>
+                    </div>
             </div>
     </div>
 </div>

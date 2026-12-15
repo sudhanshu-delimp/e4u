@@ -63,25 +63,42 @@
 
 
                             <hr style="border: 0; border-top: 1px solid #ccc;">
-                            <p style="margin: 20px 0 10px 0;"><strong>Notes:</strong></p>
+                            <div class="email-service-notes">
+                                <p style="margin: 20px 0 10px 0; font-size: 16px; color: #2b3d50;"><strong>Notes:</strong></p>
 
-                            <ol style="padding-left: 15px; margin: 0; line-height: 22px; font-size: 13px;">
-                                <li>
-                                    Your products will, if by post:
-                                    <ol style="padding-left:0px; margin: 0; line-height: 22px; font-size: 13px;">
+                                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; font-family: Arial, sans-serif; font-size: 13px; line-height: 22px; color: #2b3d50;">
+                                    <!-- Point 1 -->
+                                    <tr>
+                                        <td width="18" valign="top" style="width: 18px; padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">1.</td>
+                                        <td valign="top" style="padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">Your products will, if by post:</td>
+                                    </tr>
 
-                                        <div style="padding-left: 0px; margin-top: 10px;">
-                                            <div>(a) &nbsp;&nbsp; be dispatched on the next business day; and</div>
-                                            <div>(b) &nbsp;&nbsp; can be tracked.</div>
-                                        </div>
-                                    </ol>
-                                </li>
-                                <li style="margin-top: 10px;">
-                                    You can view your order online by going to your Dashboard and selecting Orders
-                                    within the Bookkeeping group.
-                                </li>
-                            </ol>
+                                    <!-- Sub-points (a), (b) -->
+                                    <tr>
+                                        <td width="18" style="width: 18px; padding: 0;"></td>
+                                        <td valign="top" style="padding: 10px 0 0 0;">
+                                            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; font-family: Arial, sans-serif; font-size: 13px; line-height: 22px; color: #2b3d50;">
+                                                <tr>
+                                                    <td width="28" valign="top" style="width: 28px; padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">(a)</td>
+                                                    <td valign="top" style="padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">be dispatched on the next business day; and</td>
+                                                </tr>
+                                                <tr>
+                                                    <td width="28" valign="top" style="width: 28px; padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">(b)</td>
+                                                    <td valign="top" style="padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">can be tracked.</td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
 
+                                    <!-- Point 2 -->
+                                    <tr>
+                                        <td width="18" valign="top" style="width: 18px; padding: 10px 0 0 0; font-size: 13px; line-height: 22px; color: #2b3d50;">2.</td>
+                                        <td valign="top" style="padding: 10px 0 0 0; font-size: 13px; line-height: 22px; color: #2b3d50;">
+                                            You can view your order online by going to your Dashboard and selecting Orders within the Bookkeeping group.
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
                                <!-- email info -->
                             <x-email-info />
                             <!-- end -->

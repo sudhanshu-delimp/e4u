@@ -57,7 +57,7 @@
                 <table class="table w-100" id="communicationsReportTable">
                     <thead class="table-bg">
                         <tr>
-                            <th>Ref</th>
+                            <th>Ref ID</th>
                             <th>Member ID</th>
                             <th>Date & Time</th>
                             <th>Recipient</th>

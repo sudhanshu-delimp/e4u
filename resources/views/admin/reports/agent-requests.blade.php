@@ -72,7 +72,7 @@
             <table class="table w-100" id="agentRequestreportTable">
                <thead class="table-bg">
                   <tr>
-                     <th>Ref</th>
+                     <th>Ref ID</th>
                      <th>Request Date</th>
                      <th>Member ID</th>
                      <th>Mobile</th>

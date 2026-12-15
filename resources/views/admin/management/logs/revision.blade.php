@@ -31,7 +31,7 @@
                         <table class="table w-100" id="AgentReportTable">
                            <thead class="table-bg">
                               <tr>
-                                 <th>Ref</th>
+                                 <th>Ref ID</th>
                                  <th>Date Changed</th>
                                  <th>Time</th>
                                  <th>Staff ID</th>

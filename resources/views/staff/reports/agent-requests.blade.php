@@ -73,7 +73,7 @@
             <table class="table table-bordered text-center" id="agentRequestreportTable">
                  <thead id="table-sec" class="table-bg">
                    <tr>
-                    <th>Ref</th>
+                    <th>Ref ID</th>
                     <th>Request Date</th>
                     <th>Member ID</th>
                     <th>Mobile</th>

@@ -37,6 +37,9 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('find.massage.centre') }}">Find Massage Centres</a>
+                </li>                
+                <li class="nav-item">
+                    <a class="nav-link" href="javascript:void(0);">Personals</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="javascript:void(0);" data-toggle="modal" data-target="#myPlayboxModal">
@@ -109,7 +112,7 @@
 
                         @endif
                     @else
-                        <li class="nav-item dropdown dropdown_menu_left_align">
+                        <li class="nav-item dropdown dropdown_menu_right_align">
                             <a class="nav-link" href="#" id="userprofileimg" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <img src="{{ !auth()->user()->avatar_img ? asset('assets/app/img/profileimg.jpg') : asset('avatars/'.auth()->user()->avatar_img) }}" class="img-fluid loged_in_profile_img">
                             </a>
