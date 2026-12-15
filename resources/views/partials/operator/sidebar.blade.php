@@ -189,7 +189,7 @@
                         <img src="{{ asset('assets/dashboard/img/menu-icon/operator-staff.png') }}">
                         <span style="{{ request()->segment(3) == 'staff' ? 'color: #f5841f;' : '' }}">Staff</span>
                     </a>
-                    <a class="collapse-item" href="javascript:void(0)">
+                    <a class="collapse-item" href="{{ route('operator.management.agent.list') }}">
                         <img src="{{ asset('assets/dashboard/img/menu-icon/manage-agents.png') }}">
                         <span style="{{ request()->segment(3) == 'agent' ? 'color: #f5841f;' : '' }}">Agents</span>
                     </a>

@@ -185,9 +185,24 @@ class AgentController extends BaseController
 
                       if ($preferences['email_enabled']) 
                           $communication[] = 'Email';
+
+                      $viewerContactType = (array)$item->viewer_contact_type ?? [];
+                        $contact = [];
+                        if( count($viewerContactType) > 0) {
+                        if (in_array('1', $viewerContactType)) {
+                            $contact[] = 'Text';
+                        }
+                        if (in_array('2', $viewerContactType)) {
+                            $contact[] = 'Email';
+                        }
+                        if (in_array('3', $viewerContactType)) {
+                            $contact[] = 'Call Me';
+                        }
+                    }
+                        
                       
 
-                      $item->communication = implode(', ', $communication);
+                      $item->communication = implode(', ', $contact);
             $item->status_text = "<span class='custom_badge {$badgeClass}'>{$statusText}</span>";
             $item->action = $dropdown;
             $i++;
