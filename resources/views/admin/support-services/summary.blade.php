@@ -387,7 +387,7 @@
                 <table class="table w-100" id="transactionSummaryTable">
                     <thead class="table-bg">
                         <tr>
-                            <th>Ref</th>
+                            <th>Ref ID</th>
                             <th>Service Type</th>
                             <th>Transaction Date</th>
                             <th>Transaction Value (Inc. GST)</th>

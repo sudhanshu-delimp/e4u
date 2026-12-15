@@ -86,7 +86,7 @@
                                     <tr>
                                         <td width="18" valign="top" style="width: 18px; padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">2.</td>
                                         <td valign="top" style="padding: 0; font-size: 13px; line-height: 22px; color: #2b3d50;">
-                                            See <a href="{{ route('pages.terms-conditions') }}" style="font-size: 13px; color: #1155cc; text-decoration: underline;" target="_blank">Terms &amp; Conditions</a> for how to use this service.
+                                            See <a href="{{ route('pages.terms-conditions') }}" style="font-size: 12px; color: #1155cc; text-decoration: underline;" target="_blank">Terms &amp; Conditions</a> for how to use this service.
                                         </td>
                                     </tr>
                                 </table>

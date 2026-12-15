@@ -170,7 +170,7 @@
                     <table class="table w-100" id="sailorTable">
                         <thead id="table-sec" class="table-bg">
                             <tr>
-                                <th>ID</th>
+                                <th>Ref ID</th>
                                 <!-- <th class="w-auto" colspan="4">Profile Name</th> -->
                                 <th class="w-auto">Profile Details</th>
                                 <th class="w-auto">Stage Name</th>
@@ -463,8 +463,8 @@
             bStateSave: false,
             drawCallback: function(settings) {
                 let records = settings.json;
-                let $select = $('#extendProfileId');
-                $select.empty();
+                let $selectExtend = $('#extendProfileId');
+                $selectExtend.empty();
 
                 let $selectSuspend = $('#suspendProfileId');
                 $selectSuspend.empty();
@@ -482,21 +482,29 @@
                 $selectCancel.empty();
 
                 if (records.recordsTotal > 0) {
+                    $(".listingActionButtons #btn_add_brb").removeAttr('disabled');
 
-                    $select.append('<option value="">-- Select Profile --</option>');
-                    $.each(records.data, function(i, item) {
-                        if (!item.is_extended && item.statusText != 'Upcoming' && !item.tour) {
-                            $select.append(
-                                $('<option>', {
-                                    value: item.id,
-                                    text: `${item.id} - ${item.name} - ${item.state.name}`,
-                                    'data-start': item.start_date_formatted,
-                                    'data-end': item.end_date_formatted,
-                                    'data-membership': item.membership,
-                                })
-                            );
-                        }
-                    });
+                    let availableForExtend = records.data.some(profile => profile.is_extended == false && profile.statusText.toLowerCase() == 'active');
+                    if(availableForExtend){
+                        $selectExtend.append('<option value="">-- Select Profile --</option>');
+                        $.each(records.data, function(i, item) {
+                            if (!item.is_extended && item.statusText != 'Upcoming' && !item.tour) {
+                                $selectExtend.append(
+                                    $('<option>', {
+                                        value: item.id,
+                                        text: `${item.id} - ${item.name} - ${item.state.name}`,
+                                        'data-start': item.start_date_formatted,
+                                        'data-end': item.end_date_formatted,
+                                        'data-membership': item.membership,
+                                    })
+                                );
+                            }
+                        });
+                        $(".listingActionButtons #btn_extend_profile").removeAttr('disabled');
+                    }
+                    else{
+                        $(".listingActionButtons #btn_extend_profile").attr('disabled', 'disabled');
+                    }
 
                     $selectSuspend.append('<option value="">-- Select Profile --</option>');
                     $.each(records.data, function(i, item) {
@@ -510,6 +518,7 @@
                             })
                         );
                     });
+                    $(".listingActionButtons #btn_suspend_profile").removeAttr('disabled');
 
                     $selectCancel.append('<option value="">-- Select Profile --</option>');
                     $.each(records.data, function(i, item) {
@@ -523,6 +532,7 @@
                             })
                         );
                     });
+                    $(".listingActionButtons #btn_cancel_profile").removeAttr('disabled');
 
                     $selectBumpUp.append('<option value="">-- Select Profile --</option>');
                     $.each(records.data, function(i, item) {
@@ -538,11 +548,12 @@
                             );
                         }
                     });
+                    $(".listingActionButtons #btn_bumpup_profile").removeAttr('disabled');
 
-                    let existPinup = records.data.some(profile => profile.latest_active_pinup !=
-                        null);
+                    let availableForPinup = records.data.some(profile => profile.membership.toLowerCase() == 'platinum' && profile.latest_active_pinup == null);
+                    let activePinupExist = records.data.some(profile => profile.latest_active_pinup != null);
 
-                    if (!existPinup) {
+                    if (availableForPinup && !activePinupExist) {
                         $selectPinUp.append('<option value="">-- Select Profile --</option>');
                         $.each(records.data, function(i, item) {
                             if (item.membership == 'Platinum') {
@@ -557,12 +568,16 @@
                                 );
                             }
                         });
-                    } else {
-                        $("#btn_pinup_profile").attr('disabled', 'disabled')
+                        $(".listingActionButtons #btn_pinup_profile").removeAttr('disabled');
+                    }
+                    else{
+                        $(".listingActionButtons #btn_pinup_profile").attr('disabled', 'disabled');
                     }
 
-                    $selectUpgrade.append('<option value="">-- Select Profile --</option>');
-                    $.each(records.data, function(i, item) {
+                    let availableForUpgrade = records.data.some(profile => profile.membership != 'Platinum');
+                    if(availableForUpgrade){
+                        $selectUpgrade.append('<option value="">-- Select Profile --</option>');
+                        $.each(records.data, function(i, item) {
                         if (item.membership !== 'Platinum') {
                             $selectUpgrade.append(
                                 $('<option>', {
@@ -574,8 +589,15 @@
                                 })
                             );
                         }
-                    });
-                    $(".listingActionButtons button").removeAttr('disabled');
+                        });
+                        $(".listingActionButtons #btn_upgrade").removeAttr('disabled');
+                    }
+                    else{
+                        $(".listingActionButtons #btn_upgrade").attr('disabled', 'disabled');
+                    }
+                }
+                else{
+                    $(".listingActionButtons button").attr('disabled', 'disabled');
                 }
 
 

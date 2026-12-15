@@ -31,7 +31,7 @@
                             <table id="visaMigrationRequestTable" class="table w-100"  style="width: 100%;">
                                 <thead class="table-bg">
                                     <tr>
-                                        <th>Ref</th>
+                                        <th>Ref ID</th>
                                         <th>Member Id</th>
                                         <th>Name</th>
                                         <th>Order Date</th>

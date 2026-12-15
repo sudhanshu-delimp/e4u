@@ -100,7 +100,7 @@
                     <table class="table w-100" id="EscortReviewTable">
                         <thead class="table-bg">
                             <tr>
-                                <th>ID</th>
+                                <th>Ref ID</th>
                                 <th>Escort's Name</th>
                                 <th>Viewer ID</th>
                                 <th>Date</th>
