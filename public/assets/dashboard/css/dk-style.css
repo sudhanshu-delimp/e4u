@@ -630,7 +630,9 @@ span.menu-active {
 .btn {
     padding: 0px 0px 0px 9px;
 }
-
+#process-payment-modal .btn-success-modal{
+    margin: 0 auto;
+}
 .btn-success-modal {
     background-color: var(--primary-color);
     color: var(--white);
