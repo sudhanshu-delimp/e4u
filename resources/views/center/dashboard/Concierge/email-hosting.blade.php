@@ -8,7 +8,8 @@
             list-style: none;
             color: rgb(248, 0, 0)
         }
-         .cardImage img {
+
+        .cardImage img {
             height: 40px !important;
         }
     </style>
@@ -136,7 +137,8 @@
 
                                     </div>
                                     <div class="form-group">
-                                        <label for="Point of Contact"><b>Point of Contact</b></label>
+                                        <label for="Point of Contact"><b>Point of Contact </b><span
+                                                class="text-danger">*</span></label>
                                         <input id="name" placeholder="Business Name" name="p_contact"
                                             type="text" class="form-control">
                                         <span class="text-danger error-text p_contact_error"></span>
@@ -159,8 +161,7 @@
 
                                     </div>
                                     <div class="form-group">
-                                        <label for="period_required"><b>Period required</b><span
-                                                class="text-danger">*</span></label>
+                                        <label for="period_required"><b>Period required</b><span class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <input type="number" class="form-control" name="period_required"
                                                 id="period_required" placeholder="Enter months" min="1">
@@ -168,7 +169,7 @@
                                         </div>
                                         <span class="text-danger error-text period_required_error"></span>
                                     </div>
-                             
+
 
                                     <div class="form-group">
                                         <div><label for="preference"><b>Your contact preference</b> </label></div>
@@ -929,7 +930,7 @@
                     _token: "{{ csrf_token() }}"
                 },
                 success: function(response) {
-                  console.log(response);
+                    console.log(response);
                     if (response.success == true) {
                         // Update UI from backend response
                         $("#payment_details").html(response.html);
