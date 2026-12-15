@@ -90,6 +90,7 @@
         <div class="col-lg-3">
             <div class="my-custom-box">
                 <a  href="{{ route('admin.registrations-reports') }}?from=dashboard">
+                    <span class="user-count">480</span>
                     <div class="box-icon">
                         <img src="{{ asset('assets/dashboard/img/boxicon/admin/registratios.png') }}" class="my-svg-icons" alt="Registrations">
                     </div>
