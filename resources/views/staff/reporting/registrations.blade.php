@@ -116,7 +116,7 @@
                     <table class="table" id="RegistrationsReportTable" style="width: 100%">
                         <thead class="table-bg">
                             <tr>
-                                <th>Ref</th>
+                                <th>Ref ID</th>
                                 <th>Member ID</th>
                                 <th>Mobile</th>
                                 <th>Home State</th>
