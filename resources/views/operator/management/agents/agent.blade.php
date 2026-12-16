@@ -55,7 +55,9 @@
                             <div class="card-body">
                                 <h3 class="NotesHeader"><b>Notes:</b> </h3>
                                 <ol>
-                                    <li>List & view Agents here.</li>
+                                    <li>All appointed Agents in your Territory are listed here.</li>
+                                    <li>Agent details can only be updated by E4U management.</li>
+                                    <li>You can 'Switch' to the Agent's Console from here.</li>
                                 </ol>
                             </div>
                         </div>
@@ -73,7 +75,7 @@
                                         <th style="width: 4%">Territory</th>
                                         <th style="width: 10%">Mobile</th>
                                         <th>Email</th>
-                                        <th style="width: 4%">Clients</th>
+                                        <th style="width: 4%">Advertisers</th>
                                         <th style="width: 170px">Last Login</th>
                                         <th>Status</th>
                                         <th>Action</th>
@@ -248,5 +250,24 @@
             });
         });
         });
+
+        async function switchAccount(url, msg) {
+        const result = await Swal.fire({
+            title: "Are you sure?",
+            text: msg,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes Switch",
+            cancelButtonText: "Cancel",
+            showDenyButton: false,
+        });
+
+        if (result.isConfirmed) {
+            window.location.href = url;
+        }
+        return false;
+    }
     </script>
 @endpush

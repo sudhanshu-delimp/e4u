@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Operator\AgentMonthlyReportController;
 use App\Http\Controllers\Operator\AgentController;
+use App\Http\Controllers\Operator\ImpersonateController;
 
 //Route::get('operator-login', [App\Http\Controllers\Admin\AuthController::class,'showOperatorLoginForm'])->name('operator.login');
 Route::get('/', [OperatorController::class, 'index'])->name('operator.index');
@@ -44,7 +45,12 @@ Route::post('/store-operator-staff', [OperatorstaffController::class, 'update_st
 Route::get('/view-operator-staff/{id}', [OperatorstaffController::class, 'viewStaff'])->name('operator.operator.view-staff');
 Route::post('/approve-operator-staff-account', [OperatorstaffController::class, 'approve_staff_account'])->name('operator.operator.approve_staff_account');
 Route::post('/print-operator-staff', [OperatorstaffController::class, 'printStaffDetails'])->name('operator.operator.print_staff');
+
 Route::get('back-to-parent', [App\Http\Controllers\Admin\ImpersonateController::class, 'backToParent'])->name('operator.back-to-parent');
+
+Route::get('back-to-operator', [ImpersonateController::class, 'backToParent'])->name('back.agent.to.operator');
+Route::get('/switch-login/{id}', [ImpersonateController::class, 'switchLogin'])->name('operator.switch-to-child');
+
 
 Route::get('get-notification', [NotificationController::class, 'getNotification'])->name('operator.get-notification');
 Route::post('notification-seen', [NotificationController::class, 'makeNotificationSeen'])->name('operator.notification-seen');
@@ -83,3 +89,4 @@ Route::get('/management/agent', [AgentController::class, 'agent_list'])->name('o
 Route::get('/management/agent-data-list', [AgentController::class, 'agent_data_list'])->name('operator.management.agent.data.list');
 Route::post('/management/view-agent', [AgentController::class, 'viewAgent'])->name('operator.management.agent.view');
 Route::post('/management/print-agent', [AgentController::class, 'printAgent'])->name('operator.management.agent.print');
+

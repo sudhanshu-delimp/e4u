@@ -157,6 +157,7 @@ class AuthController extends Controller
                 $error = 0;
 
                 session()->forget(['parent_user_id','is_impersonated','switch_for']);
+                session()->forget(['parent_operator_id','is_impersonated','switch_for']);
 
                 $user->current_state_id = $request->current_state_id;
 

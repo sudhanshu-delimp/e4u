@@ -110,10 +110,10 @@ class ImpersonateController extends Controller
             // login new user
             Auth::login($childUser);
 
-           // $this->guard()->user();
+            // $this->guard()->user();
             $childUser->update_last_login($childUser);
 
-             // regenerate new authenticated session
+            // regenerate new authenticated session
             request()->session()->regenerate();
 
 
@@ -163,10 +163,11 @@ class ImpersonateController extends Controller
                 'switch_for' => 'agent_to_massage',
                 'is_impersonated' => true,
                 'impersonatedId' => (session()->has('parent_user_id') && session('parent_user_id') > 0) ? session('parent_user_id') : 0,
+                'operatorId' => (session()->has('parent_operator_id') && session('parent_operator_id') > 0) ? session('parent_operator_id') : 0,
             ]);
 
 
-            if (($childUser->type == 3)) {                              
+            if (($childUser->type == 3)) {
                 return redirect('/escort-dashboard')->with('success', "Successfully switched to the Escort account.");
             } else {
                 return redirect('/center-dashboard')->with('success', "Successfully switched to the Massage centre account.");
