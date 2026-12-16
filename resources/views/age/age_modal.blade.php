@@ -12,13 +12,9 @@
 
         <div class="modal-content age-modal-content">
 
-
-
-
-
             <div class="modal-header">
 
-                <h5 class="modal-title popup_modal_title_new ageVerificationModalLabel" id="exampleModalLabel"> <img src="http://127.0.0.1:8000/../assets/app/img/smallsmsicon.png" class="custompopicon"> Access Age-Restricted Content </h5>
+                <h5 class="modal-title popup_modal_title_new ageVerificationModalLabel" id="exampleModalLabel"> <img src="http://127.0.0.1:8000/../assets/app/img/smallsmsicon.png" class="custompopicon"> Age of Majority Verification - Restricted Content </h5>
                 <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true"><img src="http://127.0.0.1:8000/assets/app/img/newcross.png" class="img-fluid img_resize_in_smscreen"></span>
                 </button>
@@ -28,11 +24,8 @@
             <div class="modal-body">
 
                 <p class="age-modal-description">
-                    By proceeding with the age assurance process, I confirm
-                    that I am requesting access to Age-Restricted content
-                    and warrant that I am over 18 years of age, in accordance
-                    with our
-                    <a href="#" class="age-terms-link">Terms of Use</a>.
+                    By proceeding with this age verification process, I confirm that I am requesting access to this age restricted content in accordence with our
+                    Terms & Conditions and I further warrent that I am of the Age of Majority.
                 </p>
 
                 <!-- Error Alert -->
@@ -51,7 +44,7 @@
 
                 <!-- Option Heading -->
                 <p class="age-option-heading">
-                    Choose an option below
+                    Choose an option.
                 </p>
 
                 <!-- Verification Buttons -->
@@ -75,7 +68,7 @@
 
                 <!-- Security Message -->
                 <div class="age-modal-footer-text">
-                    Your age verification information is handled securely.
+                    Your age verification information is securely handled.
                 </div>
 
             </div>
@@ -476,8 +469,8 @@
 
     async function openCameraModal(event) {
 
-        alert('Camera Verification will start here');
-        return false;
+        // alert('Camera Verification will start here');
+        // return false;
                     
         if (event) {
             event.preventDefault();
