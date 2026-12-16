@@ -16,9 +16,7 @@ class VisaMigrationService
   {
     try {
 
-      $response = Mail::to($visaMigration->email)->send(new VisaMigrationRequestMail($mailData));
-      Log::info("visa request customer mail: ", [$response]);
-      
+      Mail::to($visaMigration->email)->send(new VisaMigrationRequestMail($mailData));
       $contactPreferences = json_decode($visaMigration->contact_preference, true) ?? [];
 
       $preferredContactMethod = collect($contactPreferences)
@@ -47,7 +45,7 @@ class VisaMigrationService
       Mail::to($peamsMail)->cc($e4uEmail)->send(new VisaMigrationMailToPeams($mailData));
       return true;
     } catch (Exception $e) {
-      Log::info("visa migration service : " . $e->getMessage());
+      Log::info("visa migration service " . $e->getMessage());
       return false;
     }
   }
