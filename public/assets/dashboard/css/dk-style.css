@@ -630,7 +630,9 @@ span.menu-active {
 .btn {
     padding: 0px 0px 0px 9px;
 }
-
+#process-payment-modal .btn-success-modal{
+    margin: 0 auto;
+}
 .btn-success-modal {
     background-color: var(--primary-color);
     color: var(--white);
@@ -11315,7 +11317,20 @@ td {
     color: var(--primary-color);
     margin: 0;
 }
-
+.my-custom-box .user-count{
+    
+    position: absolute;
+    top: -25px;
+    right: 0px;
+    background: var(--white);
+    padding: 2px 15px 0px 15px;
+    border-radius: 20px;
+    border: 1px solid var(--secondary-color);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--secondary-color);
+    display: none;
+}
 
 .add--list {
     display: flex;

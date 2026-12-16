@@ -160,7 +160,7 @@
                     <table id="myNoteBoxReportListTable" class="table">
                         <thead class="bg-first">
                             <tr>
-                                <th>REF</th>
+                                <th>REF ID</th>
                                 <th>Member ID</th>
                                 <th>Stage Name</th>
                                 <th>Mobile</th>

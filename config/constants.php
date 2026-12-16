@@ -164,8 +164,8 @@ return [
         232 => ['name' => 'United Kingdom', 'currency' => 'GBP', 'symbol' => '₤'],
     ],
 
-    'agent_monthly_report_tax_invoice_to_email' => env('AGENT_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL', 'mithilesh@delimp.com'),
-    'operator_monthly_report_tax_invoice_to_email' => env('OPERATOR_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL', 'mithilesh@delimp.com'),
+    'agent_monthly_report_tax_invoice_to_email' => env('AGENT_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL', ''),
+    'operator_monthly_report_tax_invoice_to_email' => env('OPERATOR_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL', ''),
     'agent_monthly_report_tax_invoice_to_email_cc' => env('AGENT_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL_CC', ''),
     'operator_monthly_report_tax_invoice_to_email_cc' => env('OPERATOR_MONTHLY_REPORT_TAX_INVOICE_TO_EMAIL_CC', ''),
     'bbt_pay_enabled' => env('BBT_PAY_ENABLED', false),

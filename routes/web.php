@@ -31,8 +31,10 @@ use App\Http\Controllers\Escort\MyPlaymatesContoller;
 use App\Http\Controllers\Escort\PinUpsController;
 use App\Http\Controllers\EscortListingController;
 use App\Http\Controllers\GetCurrentUserGeolocationController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\InfluencerController;
 use App\Http\Controllers\MassageCentre;
+use App\Http\Controllers\MonthlyReportQueryController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\NotificationSetting;
 use App\Http\Controllers\PageController;
@@ -59,7 +61,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MonthlyReportQueryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -1102,3 +1103,13 @@ Route::middleware(['web', 'auth'])->prefix('chat')->name('chat.')->group(functio
     Route::post('/conversations/{conversation}/call-log', [ChatController::class, 'callLog'])
     ->whereNumber('conversation')->name('call.log');
 });
+
+
+Route::get('/age/verification', [GoogleAuthController::class, 'index'])->name('age.verification');
+Route::get('/age/google', [GoogleAuthController::class, 'googleRedirect'])->name('age.google.redirect');
+Route::get('/age/google/callback', [GoogleAuthController::class, 'googleCallback'])->name('age.google.callback');
+Route::post('/age/verify-dob', [GoogleAuthController::class, 'verifyDob'])->name('age.dob.verify');
+Route::post('/age/reset', [GoogleAuthController::class, 'reset'])->name('age.reset');
+
+Route::get('/verify', [GoogleAuthController::class, 'show'])->name('verify.form');
+Route::post('/verify-age', [GoogleAuthController::class, 'store'])->name('verify.store');

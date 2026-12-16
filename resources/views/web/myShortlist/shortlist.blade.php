@@ -188,8 +188,8 @@
                                                             @php
                                                                 $query = Arr::except(request()->query(), ['ipinfo']);
                                                             @endphp
-                                                            <a type="submit" href="{{ route('shortlist.clear-list', $query) }}"
-                                                                class="btn reset_filter clear_shortlist_class " data-toggle="tooltip"
+                                                            <a type="button" href="javascript:void(0)"
+                                                                class="btn reset_filter clear_shortlist_class " id="clear_all_escort_list" data-toggle="tooltip"
                                                                 title="">
                                                                 Clear Shortlist
                                                             </a>
@@ -1384,7 +1384,7 @@
 
         $(document).on('click', '.log_social_media', function () {
 
-            let profile_id = "{{ $escort->id}}";  
+            let profile_id = "{{ $escort->id ?? ''}}";  
             let social_link = $(this).attr('href');   
             console.log('profile_id', profile_id);
             console.log('visitorUuid', visitorUuid);
@@ -1419,6 +1419,36 @@
             visitorUuid = crypto.randomUUID();
             localStorage.setItem('visitor_uuid', visitorUuid);
         }
+
+
+
+        $(document).on('click', '#clear_all_escort_list', function() {
+            $.ajax({
+                method: 'GET',
+                url: "{{ route('web.public.shortlist.clear') }}",
+                beforeSend: function() {
+                    $('#page_loader').show();
+                },
+                success: function(response) {
+                    if (response.status === true) {
+                        response.data.forEach(function(val) {
+                            $(`#escort_${val}`).html('Add to Shortlist');
+                        });
+
+                        $('#session_count').html(0);
+                        window.location.href = "{{ route('public.web.escort.listing') }}";
+                    }
+                },
+                error: function(xhr, status) {
+                    if (status === 'abort') {
+                        return;
+                    }
+                },
+                complete: function() {
+                    $('#page_loader').hide();
+                }
+            });
+        });
 
     </script>
 @endpush

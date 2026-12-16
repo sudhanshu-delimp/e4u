@@ -290,7 +290,7 @@
                                                        <tr><th><b>Business Address</b></th><td>${(rowData.business_address) ? rowData.business_address : 'NA'}</td></tr>
                                                     <tr><th><b>Business Number</b></th><td>${(rowData.business_number) ? rowData.business_number : 'NA'}</td></tr>
                                                      <tr><th><b>Contact Person</b></th><td>${(rowData.contact_person) ? rowData.contact_person : 'NA'}</td></tr>
-                                                   <tr><th><b>Mobile</b></th><td>${(rowData.business_number) ? rowData.business_number : 'NA'}</td></tr>
+                                                   <tr><th><b>Mobile</b></th><td>${(rowData.phone) ? rowData.phone : 'NA'}</td></tr>
                                                    <tr><th><b>Private Email</b></th><td>${(rowData.email) ? rowData.email : 'NA'}</td></tr>
                                                     <tr><th><b>E4U Email</b></th><td>${(rowData.email2) ? rowData.email2 : 'NA'}</td></tr>
                                                      <tr><th><b>Territory</b></th><td>${(rowData?.state.name) ? rowData.state.name : 'NA'}</td></tr>
@@ -301,7 +301,7 @@
                                                          <tr><th><b>Commission Registration</b></th><td>${(rowData.agent_detail?.commission_registration_amount) ? '$'+rowData.agent_detail.commission_registration_amount : '$0'}</td></tr>
                                                          ${rowData.communication ? `
     <tr>
-        <th><b>Communication</b></th>
+        <th><b>Method of Contact</b></th>
         <td>${rowData.communication}</td>
     </tr>
 ` : ''}
@@ -1331,7 +1331,7 @@
         </tr>
         <tr>
             <th><b>Mobile</b></th>
-            <td>${(rowData.business_number) ? rowData.business_number : 'NA'}</td>
+            <td>${(rowData.phone) ? rowData.phone : 'NA'}</td>
         </tr>
         <tr>
             <th><b>Private Email</b></th>

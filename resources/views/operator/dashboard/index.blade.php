@@ -27,7 +27,7 @@
     <div class="row mb-4">
          <div class="col-lg-3 ">
           <div class="my-custom-box">
-              <a href="{{route('operator.operator.staff')}}">
+              <a href="{{route('operator.operator.staff')}}" title="Manage Staff">
                   <div class="box-icon">
                       <img src="{{ asset('assets/dashboard/img/boxicon/operator/Manage-Agents.png') }}" alt="Manage Agent">
                   </div>
@@ -58,12 +58,12 @@
       {{-- box start --}}
       <div class="col-lg-3 ">
           <div class="my-custom-box">
-              <a href="#">
+              <a href="{{ route('operator.management.agent.list') }}" title="View Agents list">
                   <div class="box-icon">
-                      <img src="{{ asset('assets/dashboard/img/boxicon/operator/Manage-Agents.png') }}" alt="Manage Agent">
+                      <img src="{{ asset('assets/dashboard/img/boxicon/operator/Manage-Agents.png') }}" alt="View Agents list">
                   </div>
                   <h2>
-                     Manage Agent
+                     Agents
                   </h2>
               </a>
 
