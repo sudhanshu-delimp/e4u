@@ -206,6 +206,9 @@
                   <button style="padding: 10px;" class="btn btn-primary esc-tooltip-wrap" data-toggle="modal" data-target="#suspend_profile" id="btn_suspend_profile">Suspend Listing
                      <span class="esc-tooltip-2">Take down your Listing <br> for a set period</span>
                   </button>
+                  <button style="padding: 10px;" class="btn btn-danger cancel_profile_modal esc-tooltip-wrap" data-toggle="modal" data-target="#cancel_profile_modal_form" id="cancel_profile"  href="javascript:void(0)">
+                        Cancel Listing <span class="esc-tooltip-2">Take down your Listing</span>
+                     </button>
 
 
                </div>
@@ -452,26 +455,31 @@
             var api = this.api();
             var data = api.rows().data();
 
+            if(data.length > 0){
+               $(".listingActionButtons button").removeAttr('disabled');
+               
 
-            $(".cancel_profile_modal").remove();
+               let availableActiveListings= data.toArray().some(row =>
+                  row.statusText.toLowerCase() == 'active'
+               );
 
-            // Find the record where is_live === 1
-            data.each(function(row) {
-               if (parseInt(row.is_live) === 1) {
-                  var liveId = row.id;
+               let availableForExtend = data.toArray().some(row =>
+                  row.is_extended == null  && row.statusText.toLowerCase() == 'active'
+               );
 
-                  var cancelButton = `
-                    <button style="padding: 10px;" class="btn btn-danger cancel_profile_modal esc-tooltip-wrap" data-toggle="modal" data-target="#cancel_profile_modal_form" id="cancel_profile"  href="javascript:void(0)">
-                        Cancel Listing <span class="esc-tooltip-2">Take down your Listing</span>
-                    </button>
-                `;
-
-
-
-                  // Append directly AFTER the suspend button
-                  $("#btn_suspend_profile").after(cancelButton);
+               
+               if(availableActiveListings === false){
+                  $(".listingActionButtons button").attr('disabled','disabled');
                }
-            });
+
+               if(availableForExtend === false){
+                  $(".listingActionButtons #btn_extend_profile").attr('disabled','disabled');
+               }  
+            }
+            else{
+               $(".listingActionButtons button").attr('disabled','disabled');
+            }
+            
          },
 
          columns: [{
@@ -1461,7 +1469,6 @@
                   dataType: "json",
                   success: function(response) {
                      if (response.success) {
-                        $('#cancel_profile').remove();
                         $('#cancel_form').closest('.modal').modal('hide');
                         $('#cancel_form')[0].reset();
                         if ($('#cancelProfileId').hasClass('select2-hidden-accessible')) {
