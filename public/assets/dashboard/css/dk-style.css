@@ -12032,10 +12032,10 @@ td {
     height: 350px !important;
 }
 
-.my-custom-modal-body .userMessage {
-    background-color: lightgray;
+.my-custom-modal-body .userMessage {    
+    background-color: #edeff7;
     padding: 12px 15px;
-    border-radius: 15px;
+    border-radius: 18px;
     position: relative;
     font-size: 14px;
     word-break: break-word;
@@ -12043,11 +12043,14 @@ td {
     /* white-space: pre-wrap;   */
 }
 
+.my-custom-modal-body .userMessage p{
+    margin-bottom: 5px;
+}
 .my-custom-modal-body .adminMessage {
     background-color: #ff3c5fc9;
     color: white;
     padding: 12px 15px;
-    border-radius: 15px;
+    border-radius: 18px;
     position: relative;
     font-size: 14px;
     word-break: break-word;
@@ -12068,35 +12071,61 @@ td {
 }
 
 .reply-wrapper {
-    border-top: 1px solid var(--primary-color);
+    border-top: 1px solid var(--border-color);
+    background-color: #f4f4f4;
 }
 
 .reply-message-box {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    /* flex-wrap: wrap; */
-    /* optional, better on small screens */
+    gap: 20px;    
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 8px;
+    background: #fff;
 }
 
 .reply-message-box .messageBox {
-    border-radius: 5px;
     flex: 1 1 auto;
-    /* allow it to grow and shrink */
     width: 100%;
     min-width: 0;
-    /* override the default min-width */
     resize: vertical;
-    /* optional, lets user resize height */
+    border: none;
+    border-radius: 0px !important;
+    background: transparent;
+    field-sizing: content;
+    resize: none;
+    padding: 10px;
+    border-right: 1px solid var(--border-color);
 }
-
+.reply-message-box .messageBox::placeholder {
+  color: gray;
+  font-size: 14px;
+  font-style: italic;
+  opacity: 1; 
+}
+.reply-message-box .messageBox:focus {
+    border: none;
+    outline: none;
+}
+.reply-message-box:focus-within{
+    border-color: #333;
+}
 .reply-message-box .send-btn {
     padding: 14px 25px;
     background: var(--secondary-color);
     border: none;
     white-space: nowrap;
-    /* keeps button text in one line */
+}
+
+.reply-message-box #submit_message{
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 10px !important;
+    margin: 0px;
+    border-radius: 10px;
 }
 
 

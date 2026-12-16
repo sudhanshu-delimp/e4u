@@ -23,7 +23,7 @@
 
     <!-- Custom styles for this template-->
     <link href="{{ asset('assets/dashboard/css/sb-admin-2.min.css?v1.8') }}" rel="stylesheet">
-    <link href="{{ asset('assets/dashboard/css/dk-style.css?v2.08') }}" rel="stylesheet">
+    <link href="{{ asset('assets/dashboard/css/dk-style.css?v2.09') }}" rel="stylesheet">
     <link href="{{ asset('assets/dashboard/css/dk-responsive.css?v2.04') }}" rel="stylesheet">
     <link href="{{ asset('assets/dashboard/css/common-style/style.css?v2.07') }}" rel="stylesheet" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -195,6 +195,14 @@
         min-width: unset !important;
     }
 }   
+
+
+.nav-item.dropdown.show .esc-tooltip,
+.nav-item.dropdown .dropdown-menu.show ~ .esc-tooltip {
+    display: none !important;
+}
+
+
  </style>
 
     @section('style')

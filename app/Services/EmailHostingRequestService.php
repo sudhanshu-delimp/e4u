@@ -204,8 +204,10 @@ class EmailHostingRequestService
         'user_id'              => auth()->user()->id ?? null,
         'order_id'              => $orderId ?? null,
         'email'                 => $data['email'],
-        'first_name'            => $data['first_name'],
-        'last_name'             => $data['last_name'],
+        'business_name'            => $data['business_name'] ?? null,
+        'p_contact'            => $data['p_contact'] ?? null,
+        'first_name'            => $data['first_name'] ?? null,
+        'last_name'             => $data['last_name'] ?? null,
         'mobile'                => $data['mobile'] ?? null,
         'contact_preference'     => $data['contact_pref'] ?? [],
         'term_condition' => filter_var($data['term_condition'] ?? false, FILTER_VALIDATE_BOOLEAN),
@@ -272,7 +274,7 @@ class EmailHostingRequestService
         'period_required'            => (string) $duration,
         'payment_type'               => 'one_time',
         'type' => 'email-hosting',
-        'console' => 'EC',
+        'console' => $data['console'],
       ];
 
 
@@ -329,8 +331,8 @@ class EmailHostingRequestService
 
       $transactionId = $chargeData['token'] ?? $chargeData['id']  ?? $chargeData['transaction_id']  ?? null;
       $user = User::where('id', $metadata['user_id'])->first();
-      $request = EmailHostingRequest::where('id', $requestId)->first();
-      $request->update([
+      $emailHostingRequest = EmailHostingRequest::where('id', $requestId)->first();
+      $emailHostingRequest->update([
         'request_status'         => 'active',
         'payment_status'         => 'paid',
         'amount_paid'            => (float) ($metadata['paid_amount'] ?? 0),
@@ -373,36 +375,32 @@ class EmailHostingRequestService
 
 
       // Create payment item
-      $request->paymentItems()->create([
+      $emailHostingRequest->paymentItems()->create([
         'payment_history_id' => $paymentHistory->id,
         'amount'             => $paymentHistory->amount,
       ]);
 
       // Send confirmation email
       $mailData = [
-        'ref'         => $request->ref_number,
+        'ref'         => $emailHostingRequest->ref_number,
         'member_id'   => $user->member_id,
         'member_name' => $user->name,
         'payment' => $paymentHistory,
         'console'     => $metadata['console'] ?? 'EC',
       ];
 
-      // $invoicePdf = Pdf::loadView('emails.escort.email-hosting-invoice', [
-      //   'metadata'    => $metadata,
-      //   'chargeData'  => $chargeData,
-      //   'paymentHistory'  => $paymentHistory,
-      //   'user' => $user,
-      //   'paymentDate' => now()->format('d-m-Y'),
-      // ])->output();
+   
 
-    $invoicePdf = PDF::loadView(
-        'partials.common.tax-invoice',[
-            'payment' => $paymentHistory,
-            'print' => true]
-    )->output();
+      $invoicePdf = PDF::loadView(
+        'partials.common.tax-invoice',
+        [
+          'payment' => $paymentHistory,
+          'print' => true
+        ]
+      )->output();
 
 
-      $this->sendEmailHostingMail($request, $mailData, $invoicePdf);
+      $this->sendEmailHostingMail($emailHostingRequest, $mailData, $invoicePdf);
     });
   }
 
@@ -410,6 +408,7 @@ class EmailHostingRequestService
   public function sendEmailHostingMail(object $emailHosting, array $mailData, $invoicePdf)
   {
     try {
+      
       $agent = null;
 
       if ($emailHosting->user->is_agent_assign == 1)
@@ -427,6 +426,7 @@ class EmailHostingRequestService
         $mail->send(new EmailHostingRequestMail($mailData, $invoicePdf));
       }
 
+
       $contactPreferences = $emailHosting->contact_preference;
       $preferredContactMethod = collect($contactPreferences)->map(fn($method) => ucfirst($method))->implode(' and ');
 
@@ -441,6 +441,9 @@ class EmailHostingRequestService
       if ($mailData['console'] == 'EC') {
         $mailData['first_name'] = $emailHosting->first_name;
         $mailData['last_name'] = $emailHosting->last_name;
+      }else{
+         $mailData['first_name'] = $emailHosting->business_name;
+
       }
 
       $e4uEmail = config('app.e4u_mail') ? [config('app.e4u_mail')] : [];

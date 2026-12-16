@@ -322,16 +322,8 @@
 <script src="{{ asset('js/escort/progress_bar.js') }}"></script>
 
 <script type="text/javascript">
-    let profileCount = {
-        {
-            count($profiles)
-        }
-    };
-    let live_profiles = {
-        {
-            count($live_profiles)
-        }
-    };
+    let profileCount = "{{ count($profiles) }}";
+    let live_profiles = "{{ count($live_profiles) }}";
     var plandata = {};
     var updatedPlanSummary = {};
     const secretKey = "{{ config('app.aes_key') }}";

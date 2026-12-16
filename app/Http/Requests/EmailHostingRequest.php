@@ -37,20 +37,7 @@ class EmailHostingRequest extends FormRequest
       'mobile' => ['required', 'string', 'max:20',],
       'comments' => ['nullable',   'string', 'max:2000',],
       
-      'monthly_fee',
-      'total_subscription_cost',
-      'gst_rate',
-      'total_gst',
-      'currency',
-      'start_date',
-      'end_date',
-      'next_payment_date',
-      'payment_gateway',
-      'gateway_customer_id',
-      'payment_method_id',
-      'request_status',
-      'subscription_status',
-      'auto_renew',
+   
     ];
   }
 

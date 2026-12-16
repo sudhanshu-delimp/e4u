@@ -23,6 +23,8 @@ class EmailHostingRequest extends Model
     'email',
     'first_name',
     'last_name',
+    'business_name',
+    'p_contact',
     'mobile',
     'contact_preference',
 
