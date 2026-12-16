@@ -391,13 +391,20 @@ class LoginController extends BaseController
 
                 ########### Only For Massage To Massage #################
                 session()->forget(['parent_massage_id','is_impersonated','switch_for']);
-
                 session()->forget(['parent_user_id','is_impersonated','switch_for']);
             }
             if ($type == 5) {
                 ########### Only For Agent To Massage #################
                 session()->forget(['parent_agent_id','is_impersonated','switch_for']);
-                 session()->forget(['parent_user_id','is_impersonated','switch_for']);
+                session()->forget(['parent_user_id','is_impersonated','switch_for']);
+                session()->forget(['parent_operator_id','is_impersonated','switch_for']);
+            }
+
+            if ($type == 9) {
+                ########### Only For Agent To Massage #################
+                session()->forget(['parent_agent_id','is_impersonated','switch_for']);
+                session()->forget(['parent_user_id','is_impersonated','switch_for']);
+                session()->forget(['parent_operator_id','is_impersonated','switch_for']);
             }
 
             $result = $this->attemptlogin->findby(auth()->user()->id);

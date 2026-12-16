@@ -47,6 +47,7 @@ class ImpersonateController extends Controller
                 'parent_user_id',
                 'is_impersonated',
                 'switch_for',
+                'parent_operator_id'
             ]);
 
             return redirect('/admin-dashboard/dashboard')->with('success', 'Successfully switched back to your account.');

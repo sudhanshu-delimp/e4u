@@ -281,7 +281,8 @@ class OtherCenterController extends Controller
             session([
                 'parent_user_id' => session('impersonatedId'),
                 'switch_for' => 'admin_to_any',
-                'is_impersonated' => true
+                'is_impersonated' => true,
+                 'operatorId' => (session()->has('parent_operator_id') && session('parent_operator_id') > 0) ? session('parent_operator_id') : 0,
             ]);
         }
 

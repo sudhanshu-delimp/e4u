@@ -119,6 +119,10 @@ class AgentController extends BaseController
             $suspend_html = "";
             $activate_html = "";
             $updatePassword = "";
+            $switch_account_route =  "'" . route('operator.switch-to-child', $item->id) . "'";
+
+            $switch_confirm_message =  "'" . "Are you sure you want to switch to the Agent account?" . "'";
+            $switch = '<a class="dropdown-item d-flex align-items-center gap-10 toggle-report"   href="javascript:void(0)" onclick="return switchAccount(' . $switch_account_route . ', ' . $switch_confirm_message . ')" ><i class="fa fa-random"></i> Switch To</a><div class="dropdown-divider"></div>';
 
             $view = '<a class="dropdown-item view-account-btn view-agent-btn d-flex justify-content-start gap-10 align-items-center" href="javascript:void(0)" data-id=' . $item->id . '>  
                 <i class="fa fa-eye "></i> View Account</a>';
@@ -127,7 +131,7 @@ class AgentController extends BaseController
                 <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" data-boundary="window" aria-haspopup="true"  aria-expanded="false"><i class="fas fa-ellipsis fa-ellipsis-v fa-sm fa-fw text-gray-400"></i></a>
                 <div class="dot-dropdown dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink" style="">';
 
-            $dropdown .= $view;
+            $dropdown .= $switch.$view;
             $dropdown .= '</div></div>';
 
             $item->status_text = "<span class='custom_badge {$badgeClass}'>{$statusText}</span>";
@@ -166,7 +170,7 @@ class AgentController extends BaseController
     {
         try {
             $userId  = $request->user_id;
-           
+
             $agent = User::with('state', 'agent_detail', 'account_setting')->where("id", $userId)->first();
             if ($agent) {
                 $memberId = $agent->member_id;
@@ -177,12 +181,12 @@ class AgentController extends BaseController
                 )->setOption(['isRemoteEnabled' => true]);
                 return $pdf->stream($fileName);
             } else {
-     
-               return redirect()->back()->with('error', 'Agent not found.');
+
+                return redirect()->back()->with('error', 'Agent not found.');
             }
         } catch (Exception $e) {
-        Log::info( "Error in print agent detail: ". $e->getMessage());
-           return redirect()->back()->with('error', 'Agent not found.');
+            Log::info("Error in print agent detail: " . $e->getMessage());
+            return redirect()->back()->with('error', 'Agent not found.');
         }
     }
 }

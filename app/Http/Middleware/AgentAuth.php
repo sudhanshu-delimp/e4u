@@ -21,10 +21,19 @@ class AgentAuth
             'impersonatedId' => 0,
             'isImpersonated' => false,
         ]);
+        //dd( session('impersonatedId'));
 
         if (session()->has('parent_user_id') && session('switch_for') == 'admin_to_any' && session('is_impersonated') === true) {
             $request->merge([
                 'impersonatedId' => session('parent_user_id'),
+                'isImpersonated' => true,
+
+            ]);
+        }
+
+        if (session()->has('parent_operator_id') && session('switch_for') == 'operato_to_agent' && session('is_impersonated') === true) {
+            $request->merge([
+                'impersonatedId' => session('parent_operator_id'),
                 'isImpersonated' => true,
 
             ]);
