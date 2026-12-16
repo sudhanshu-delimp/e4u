@@ -6,6 +6,7 @@ use App\Http\Controllers\User\Dashboard\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Operator\AgentMonthlyReportController;
+use App\Http\Controllers\Operator\AgentController;
 
 //Route::get('operator-login', [App\Http\Controllers\Admin\AuthController::class,'showOperatorLoginForm'])->name('operator.login');
 Route::get('/', [OperatorController::class, 'index'])->name('operator.index');
@@ -76,4 +77,9 @@ Route::get('operator-messages', function () {
             return view('admin.management.operator.messages');
         })->name('operator.operator-messages');
 
-Route::get('test-tax-invoice', [App\Http\Controllers\MonthlyReportQueryController::class, 'viewMonthlyTaxInvoiceTest'])->name('web.tesr.monthly.report.tax.invoice');        
+Route::get('test-tax-invoice', [App\Http\Controllers\MonthlyReportQueryController::class, 'viewMonthlyTaxInvoiceTest'])->name('web.tesr.monthly.report.tax.invoice');
+/** Agents management */
+Route::get('/management/agent', [AgentController::class, 'agent_list'])->name('operator.management.agent.list');
+Route::get('/management/agent-data-list', [AgentController::class, 'agent_data_list'])->name('operator.management.agent.data.list');
+Route::post('/management/view-agent', [AgentController::class, 'viewAgent'])->name('operator.management.agent.view');
+Route::post('/management/print-agent', [AgentController::class, 'printAgent'])->name('operator.management.agent.print');

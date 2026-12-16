@@ -10,7 +10,13 @@
     <meta name="author" content="">
 
     <link rel="shortcut icon" href="{{ asset('assets/dashboard/img/operator/favicon.ico') }}" />
-    <title>Operator Console</title>
+
+     <title>
+        @hasSection('page_title')
+            @yield('page_title')
+        @else  Operator Console   
+        @endif
+    </title>
 
     <!-- Custom fonts for this template-->
 
@@ -41,6 +47,7 @@
     width: auto !important;
     padding: 18px !important;
 }
+.swal2-title{min-width: 400px;}
 
 .swal2-styled.swal2-confirm, .swal2-styled.swal2-cancel{
     background-color: var(--primary-color) !important;
