@@ -97,7 +97,11 @@
             {{-- {{ route('escort.upload.gallery') }} --}}
             <div class="modal-content border-0">
                 <div class="modal-header">
-                    <span class="custom-pop-wrapper"><img src="/assets/app/img/history.png" class="custompopicon" alt="cross"><h5 class="modal-title" id="ticket_name">Support Ticket</h5></span>
+                    <span class="custom-pop-wrapper">
+                        <span class="pr-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="30px" height="30px" class="icon" style="vertical-align: middle; fill: currentcolor; overflow: hidden;" version="1.1" viewBox="-307.2 -307.2 1638.4 1638.4" fill="#ffffff" stroke="#ffffff" stroke-width="51.2" color="rgb(255, 255, 255)"><g id="SVGRepo_bgCarrier" stroke-width="0"><rect x="-307.2" y="-307.2" width="1638.4" height="1638.4" rx="819.2" fill="#ff3c5f" strokewidth="0"></rect></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M884.0704 351.8464a390.2464 390.2464 0 0 0-749.568 0.5632A139.0592 139.0592 0 0 0 24.7808 488.192v101.9392A139.008 139.008 0 0 0 163.84 728.9856h22.528a59.0848 59.0848 0 0 0 59.0336-59.0336V408.3712A59.136 59.136 0 0 0 199.68 350.9248a328.8064 328.8064 0 0 1 619.9296 0.6144 59.136 59.136 0 0 0-43.1616 56.832v261.5808a59.136 59.136 0 0 0 31.1808 51.968c-25.6 47.3088-88.4224 130.7648-221.44 143.36a49.7152 49.7152 0 0 0-38.5536-18.2272h-41.984a49.92 49.92 0 0 0-49.9712 50.2784v1.4848a49.8688 49.8688 0 0 0 49.92 49.92H547.84a49.8688 49.8688 0 0 0 40.96-21.5552c113.4592-9.8816 184.6784-63.0784 225.5872-108.4416a337.92 337.92 0 0 0 58.5728-90.5728 139.0592 139.0592 0 0 0 123.8016-138.24V488.192a139.008 139.008 0 0 0-112.6912-136.3456zM183.7568 667.5456H163.84a77.5168 77.5168 0 0 1-77.4144-77.4144V488.192A77.5168 77.5168 0 0 1 163.84 410.7776h20.1216z m751.4624-77.4144a77.4656 77.4656 0 0 1-77.4144 77.4144h-20.0704V410.7776h20.0704a77.4656 77.4656 0 0 1 77.4144 77.4144z" fill="#ffffff"></path></g></svg>
+                        </span>
+                        <h5 class="modal-title" id="ticket_name">Support Ticket</h5></span>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true"><img src="{{ asset('assets/app/img/newcross.png')}}"
                                                       class="img-fluid img_resize_in_smscreen"></span>
@@ -115,7 +119,24 @@
                        <div class="reply-message-box">
                         <textarea class="messageBox" name="message" id="message" rows="4" required></textarea>
                         <input type="hidden" name="ticketId"  id="ticketId" value="">
-                        <button class="btn-cancel-modal py-3" id="submit_message">Send</button>
+                        <button class="btn-cancel-modal py-3" id="submit_message">
+                            <svg version="1.1" id="Icons" width="20px" height="20px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 32 32" xml:space="preserve" fill="#ffffff" stroke="#ffffff" color="rgb(255, 255, 255)">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                                        <style type="text/css">
+                                            .st0 {
+                                                fill: none;
+                                                stroke: #ffffff;
+                                                stroke-width: 2;
+                                                stroke-linecap: round;
+                                                stroke-linejoin: round;
+                                                stroke-miterlimit: 10;
+                                            }
+                                        </style>
+                                        <path d="M29,2.9c0-0.1,0-0.2,0-0.3c0,0,0-0.1,0-0.1c0-0.1-0.1-0.2-0.2-0.2c0,0,0,0,0-0.1c0,0,0,0,0,0c0,0,0,0,0,0 c-0.1-0.1-0.2-0.1-0.3-0.2c0,0-0.1,0-0.1,0c-0.1,0-0.2,0-0.3-0.1c0,0-0.1,0-0.1,0c-0.1,0-0.2,0-0.3,0c0,0-0.1,0-0.1,0c0,0,0,0,0,0 l-25,12C2.3,14.3,2,14.6,2,14.9s0.1,0.7,0.4,0.9l5.2,3.9l6.8-5.5c0.4-0.3,1.1-0.3,1.4,0.2c0.3,0.4,0.3,1.1-0.2,1.4L9,21.1V29 c0,0.4,0.3,0.8,0.7,0.9C9.8,30,9.9,30,10,30c0.3,0,0.6-0.1,0.8-0.4l3.7-4.8l3.9,2.9c0.2,0.1,0.4,0.2,0.6,0.2c0.1,0,0.2,0,0.3,0 c0.3-0.1,0.5-0.3,0.7-0.6l9-24C29,3.2,29,3.1,29,2.9C29,3,29,3,29,2.9z"></path>
+                                    </g>
+                                </svg>Send</button>
                        </div>
                     </form>
                 </div>
