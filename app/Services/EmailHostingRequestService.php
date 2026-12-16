@@ -331,8 +331,8 @@ class EmailHostingRequestService
 
       $transactionId = $chargeData['token'] ?? $chargeData['id']  ?? $chargeData['transaction_id']  ?? null;
       $user = User::where('id', $metadata['user_id'])->first();
-      $request = EmailHostingRequest::where('id', $requestId)->first();
-      $request->update([
+      $emailHostingRequest = EmailHostingRequest::where('id', $requestId)->first();
+      $emailHostingRequest->update([
         'request_status'         => 'active',
         'payment_status'         => 'paid',
         'amount_paid'            => (float) ($metadata['paid_amount'] ?? 0),
@@ -375,14 +375,14 @@ class EmailHostingRequestService
 
 
       // Create payment item
-      $request->paymentItems()->create([
+      $emailHostingRequest->paymentItems()->create([
         'payment_history_id' => $paymentHistory->id,
         'amount'             => $paymentHistory->amount,
       ]);
 
       // Send confirmation email
       $mailData = [
-        'ref'         => $request->ref_number,
+        'ref'         => $emailHostingRequest->ref_number,
         'member_id'   => $user->member_id,
         'member_name' => $user->name,
         'payment' => $paymentHistory,
@@ -400,7 +400,7 @@ class EmailHostingRequestService
       )->output();
 
 
-      $this->sendEmailHostingMail($request, $mailData, $invoicePdf);
+      $this->sendEmailHostingMail($emailHostingRequest, $mailData, $invoicePdf);
     });
   }
 
@@ -441,6 +441,9 @@ class EmailHostingRequestService
       if ($mailData['console'] == 'EC') {
         $mailData['first_name'] = $emailHosting->first_name;
         $mailData['last_name'] = $emailHosting->last_name;
+      }else{
+         $mailData['first_name'] = $emailHosting->business_name;
+
       }
 
       $e4uEmail = config('app.e4u_mail') ? [config('app.e4u_mail')] : [];
