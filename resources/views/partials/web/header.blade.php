@@ -45,7 +45,7 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/plugins/select2/select2.min.css') }}">
 
     <link href="{{ asset('assets/dashboard/css/sb-admin-2.min.css?v1.02') }}" rel="stylesheet">
-    <link href="{{ asset('assets/dashboard/css/dk-style.css?v3.06') }}" rel="stylesheet">
+    <link href="{{ asset('assets/dashboard/css/dk-style.css?v3.07') }}" rel="stylesheet">
     <!-- jquery ui cdn -->
 
     <!-- google fonts -->
@@ -72,7 +72,7 @@
     <!-- font awsome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />
 
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/app/css/style.css?v4.9') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/app/css/style.css?v5.01') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/app/css/responsive-style.css?v4.03') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/app/css/footer.css?v2.08') }}">
 
