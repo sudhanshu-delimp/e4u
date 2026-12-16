@@ -118,7 +118,9 @@ class MassageController extends Controller
             },
             'activeBumpup',
             'user:id,status',
-            'activeUpcomingSuspend'
+            'activeUpcomingSuspend',
+            'latestExtend'
+
         ])
             ->where('user_id', auth()->user()->id)
             ->where('default_setting', 0);
@@ -239,6 +241,8 @@ class MassageController extends Controller
              $slug = isset($row->slug) ? $row->slug : $row->id;
             return [
                 'slug' => $slug,
+                'is_extended' => $row->latestExtend,
+                'statusText' => $listingStatus,
                 'is_live' => $is_live ? 1 : 0,
                 'id' => $row->id,
                 'profile_name' => $profile_name,
@@ -249,7 +253,6 @@ class MassageController extends Controller
                 'thumbnail' => "<a href='' class='ec_listing_thumb' data-target='#viewThumbnail' data-toggle='modal' data-advertiser-type='massage'  data-advertiser-id='".$row->id."'><img src='".asset($row->imagePosition(1))."' alt='Thumbnail'></a>",
                 'status' => "<span class='custom_badge {$listingStatusClass}'>{$listingStatus}</span>",
                 'action' => $action
-
             ];
         });
 
