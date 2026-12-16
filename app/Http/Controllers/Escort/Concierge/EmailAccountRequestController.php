@@ -30,9 +30,10 @@ class EmailAccountRequestController extends Controller
   public function emailHostingRequestPayment(EmailHostingRequest $request)
   {
     try {
-
-
-      $result = $this->service->createRequest($request->all());
+      $data = $request->all();
+      $data['console'] = 'MC';
+      
+      $result = $this->service->createRequest($data);
       if ($result['status'] == false) {
         return response()->json([
           'status' => false,
@@ -93,7 +94,7 @@ class EmailAccountRequestController extends Controller
 
       $totalGstAmount = getGSTAmount($totalSubscriptionCost);
       $amountDue = $totalSubscriptionCost + $totalGstAmount;
-      $totalFee=$amountDue;
+      $totalFee = $amountDue;
       $view = "";
       $walletAmount = 0;
       if ($request->type == "order_details") {
@@ -130,14 +131,14 @@ class EmailAccountRequestController extends Controller
         $amountDue = round($amountDue - $walletAmount, 2);
         $view = 'escort.dashboard.Concierge.email-request-payment-summery';
       }
-    $type=  $request->type;
+      $type =  $request->type;
       // dd($amountDue);
-      $html = view($view, compact('duration','type', 'amountDue', 'walletAmount', 'monthlyFee', 'totalSubscriptionCost', 'gstAmount', 'totalFee', 'totalGstAmount', 'amountDue'))->render();
+      $html = view($view, compact('duration', 'type', 'amountDue', 'walletAmount', 'monthlyFee', 'totalSubscriptionCost', 'gstAmount', 'totalFee', 'totalGstAmount', 'amountDue'))->render();
 
 
       return response()->json([
         'success' => true,
-        'html' => $html, 
+        'html' => $html,
       ]);
     } catch (\Exception $e) {
 

@@ -9,6 +9,7 @@ use Yajra\DataTables\DataTables;
 
 class EmailServiceController extends Controller
 {
+  
   /**
    * Admin email requests page
    */
@@ -54,7 +55,7 @@ class EmailServiceController extends Controller
 
       // Member name
       ->addColumn('member_name', function ($row) {
-        return trim(($row->first_name ?? '') . ' ' . ($row->last_name ?? ''));
+        return  $row->user?$row->user->name:'';
       })
 
       // Order date

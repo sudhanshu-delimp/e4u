@@ -103,7 +103,7 @@
                 <table id="myReportListTable" class="table w-100">
                     <thead class="bg-first">
                         <tr>
-                            <th>REF</th>
+                            <th>REF ID</th>
                             <th>Member ID </th>
                             <th>Member </th>
                             <th>Incident Date</th>

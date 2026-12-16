@@ -51,7 +51,7 @@
                     <table class="table" id="legBoxNotificationforEscortTable">
                         <thead class="table-bg">
                             <tr>
-                                <th scope="col">Ref</th>
+                                <th scope="col">Ref ID</th>
                                 <th scope="col">Start</th>
                                 <th scope="col">End</th>
                                 <th scope="col">Type</th>

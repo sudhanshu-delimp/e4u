@@ -1495,7 +1495,7 @@ if (!function_exists('getListingRefundAmount')) {
     {
         $refundAmount = 0.00;
         $escortDetail = is_object($profile) ? $profile : getEscortDetail($profile);
-        $purchase = $escortDetail->mainPurchase;
+        $purchase = $escortDetail->currentPurchase;
         if (!empty($purchase)) {
             $membership = $purchase->membership;
             $total_days = $purchase->days_number;
@@ -1515,14 +1515,14 @@ if (!function_exists('getListingCancelAmount')) {
         $response = new stdClass();
         $netCreditAmount = 0.00;
         $refundAmount = getListingRefundAmount($profile);
-        $mainPurchase = $profile->mainPurchase;
-        $previousCreditedAmount = $mainPurchase->upcomingSuspends()->sum('credit');
+        $currentPurchase = $profile->currentPurchase;
+        $previousCreditedAmount = $currentPurchase->upcomingSuspends()->sum('credit');
         $response->credit_amount = $refundAmount;
         $response->suspend_credited_amount = $previousCreditedAmount;
         $response->listing_adjusted_credit_amount = number_format(($refundAmount - $previousCreditedAmount), 2, '.', '');
         $netCreditAmount = $response->listing_adjusted_credit_amount;
 
-        $isExtended = $mainPurchase->isListingExtended();
+        $isExtended = $currentPurchase->isListingExtended();
         if ($isExtended && $isExtended->count) {
             $otherPurchase = $isExtended->data;
             $otherPurchaseCredit = $otherPurchase->refund_amount;
@@ -1531,7 +1531,7 @@ if (!function_exists('getListingCancelAmount')) {
             $response->other_purchase = $otherPurchase;
         }
         $response->net_credit_amount = number_format(($netCreditAmount), 2, '.', '');
-        $response->main_purchase = $mainPurchase;
+        $response->main_purchase = $currentPurchase;
         return $response;
     }
 }
@@ -3573,6 +3573,20 @@ if (!function_exists('stateWalletCredit')) {
         $walletService = app(\App\Services\WalletService::class);
 
         return $walletService->getStateCredit(
+            $startDate,
+            $endDate,
+            $stateId,
+            $advertiserType
+        );
+    }
+}
+
+if (!function_exists('getStateTransaction')) {
+    function getStateTransaction($startDate, $endDate, $stateId = null, $advertiserType = null)
+    {
+        $pinPaymentService = app(\App\Services\PinPaymentService::class);
+
+        return $pinPaymentService->getStateTransaction(
             $startDate,
             $endDate,
             $stateId,

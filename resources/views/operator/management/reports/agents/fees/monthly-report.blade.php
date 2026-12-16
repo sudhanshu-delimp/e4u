@@ -49,7 +49,7 @@
                             </ol>
                         </li>
                         <li>All Fees paid to the Agent under the Agent Agreement will be paid into your nominated
-                            Bank Account, @if(config('constants.bbt_pay_enabled')) by the E4U Accounts @else as the Operator @endif. Fees are inclusive of GST.</li>
+                            Bank Account, @if(config('constants.bbt_pay_enabled')) as the Operator @else by the E4U Accounts @endif. Fees are inclusive of GST.</li>
                     </ol>
                     </div>
                 </div>
