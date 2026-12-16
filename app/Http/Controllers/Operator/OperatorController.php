@@ -656,7 +656,7 @@ class OperatorController extends BaseController
                         if (!empty($sentTo)) {
                             $mail = Mail::to($sentTo);
                             if (!empty($sentToCC)) {
-                                $mail->cc($sentTo);
+                                $mail->cc($sentToCC);
                             }
                             $mailResp = $mail->queue(new MonthlyTaxInvoiceEmail($report, 'operator', 'operator'));
                         }

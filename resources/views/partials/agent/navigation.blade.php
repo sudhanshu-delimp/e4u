@@ -160,7 +160,7 @@
 
                         </li>
 
-                        <li class="nav-item dropdown no-arrow esc-tooltip-wrap">
+                        <!-- <li class="nav-item dropdown no-arrow esc-tooltip-wrap">
                              <span class="esc-tooltip esc-tooltip-support">Alert Centre</span>
                             <a class="nav-link dropdown-toggle alert_notify_bell" href="#" id="alertsDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -177,7 +177,127 @@
 
                                     </div>
                                 </div>
-                        </li>
+                        </li> -->
+
+
+
+                        <!--- Latest Notification -->
+                        
+                        <li class="nav-item dropdown no-arrow esc-tooltip-wrap">
+    <span class="esc-tooltip esc-tooltip-support">Alert Centre</span>
+    <a class="nav-link dropdown-toggle alert_notify_bell" href="#" id="alertsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <i class="top-icon-bg fas fa-bell fa-fw"></i>
+        <span class="badge badge-danger badge-counter">2</span>
+    </a>
+
+    <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="alertsDropdown">
+        <!-- HEADER + CLEAR LIST BUTTON -->
+        <div class="dropdown-header d-flex justify-content-between align-items-center">
+            <span>Alert Centre - Notifications</span>
+            <a href="javascript:void(0)" class="text-white small font-weight-bold clear_list_btn">Clear List</a>
+        </div>
+
+        <!-- CURRENT NOTIFICATIONS (By default sirf yahi dikhenge) -->
+        <div class="alert_notify_html">
+            <span class="dropdown-item d-flex align-items-center alert_notify_li" id="123">
+                <div class="mr-3">
+                    <div class="icon-circle bg-success">
+                        <i class="fas fa-exclamation-triangle text-white"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="small text-gray-800">January 19, 2026</div>
+                    A request to appoint an Agent in your Territory remains outstanding. Please visit
+                    <a href="http://e4udev2.perth-cake1.powerwebhosting.com.au/agent-dashboard/Advertisers/new-requests">New Requests</a> to acknowledge.
+                </div>
+            </span>
+
+            <span class="dropdown-item d-flex align-items-center alert_notify_li" id="119">
+                <div class="mr-3">
+                    <div class="icon-circle bg-success">
+                        <i class="fas fa-exclamation-triangle text-white"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="small text-gray-800">January 14, 2026</div>
+                    A request to appoint an Agent in your Territory remains outstanding. Please visit
+                    <a href="http://e4udev2.perth-cake1.powerwebhosting.com.au/agent-dashboard/Advertisers/new-requests">New Requests</a> to acknowledge.
+                </div>
+            </span>
+        </div>
+
+        <!-- EMPTY STATE MESSAGE (Jab koi current notification na ho tab dikhayein) -->
+        <div class="d-none text-center py-4 px-3 small text-gray-600 empty_alerts_msg">
+            You have no current Notifications.
+        </div>
+
+        <!-- CURRENT LIST PAGINATION (Sirf jab current count > 5 ho tab show karein) -->
+        <div class="d-none justify-content-between align-items-center px-3 py-1 small border-top bg-white current_pagination">
+            <a href="javascript:void(0)" class="text-primary curr-prev">Previous</a>
+            <a href="javascript:void(0)" class="text-primary curr-next">Next</a>
+        </div>
+
+        <!-- SHOW ALL ALERTS LINK -->
+        <a class="dropdown-item text-center small text-gray-800 border-top show_all_alerts" href="javascript:void(0)">
+            Show All Alerts
+        </a>
+
+        <!-- HISTORICAL SECTION (By default hidden - sirf "Show All Alerts" click par khulega) -->
+        <div id="historicalSection" class="historical_section d-none">
+            <hr class="my-0 border-secondary">
+            <div class="small font-weight-bold text-gray-700 px-3 py-1 bg-gray-200">
+                Historical Notifications
+            </div>
+
+            <div class="historical_alerts_html bg-light">
+                <span class="dropdown-item d-flex align-items-center bg-light">
+                    <div class="mr-3">
+                        <div class="icon-circle bg-secondary">
+                            <i class="fas fa-info-circle text-white"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="small text-gray-600">January 10, 2026</div>
+                        Your Monthly Report for December is ready for your checking.
+                    </div>
+                </span>
+
+                <span class="dropdown-item d-flex align-items-center bg-light">
+                    <div class="mr-3">
+                        <div class="icon-circle bg-secondary">
+                            <i class="fas fa-key text-white"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="small text-gray-600">January 05, 2026</div>
+                        Your Password is about to expire. Click here to renew your Password.
+                    </div>
+                </span>
+
+                <span class="dropdown-item d-flex align-items-center bg-light">
+                    <div class="mr-3">
+                        <div class="icon-circle bg-secondary">
+                            <i class="fas fa-database text-white"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="small text-gray-600">January 02, 2026</div>
+                        Your Massage Centre database has been updated.
+                    </div>
+                </span>
+            </div>
+
+            <!-- NAVIGATION BAR (Previous | Close | Next) -->
+            <div class="d-flex justify-content-between align-items-center px-3 py-2 small border-top bg-gray-100 historical_nav">
+                <a href="javascript:void(0)" class="font-weight-bold text-primary hist-prev">Previous</a>
+                <a href="javascript:void(0)" class="font-weight-bold text-danger hist-close">Close</a>
+                <a href="javascript:void(0)" class="font-weight-bold text-primary hist-next">Next</a>
+            </div>
+        </div>
+    </div>
+</li>
+
+                        <!---- End Lates Notification --->
 
 
 

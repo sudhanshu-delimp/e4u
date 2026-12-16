@@ -26,6 +26,7 @@ use App\Http\Controllers\NotificationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Center\CenterReviewsController;
+use App\Http\Controllers\Center\Concierge\EmailAccountRequestController;
 use App\Http\Controllers\Center\Concierge\VisaMigrationController;
 use App\Http\Controllers\Center\MassageCenterDashboardController;
 use App\Http\Controllers\Center\WalletController;
@@ -504,9 +505,14 @@ Route::get('accommodation', function () {
   return view('center.dashboard.Concierge.accommodation');
 })->name('center.accommodation');
 
-Route::get('email-hosting', function () {
-  return view('center.dashboard.Concierge.email-hosting');
-})->name('center.email-hosting');
+// Route::get('email-hosting', function () {
+//   return view('center.dashboard.Concierge.email-hosting');
+// })->name('center.email-hosting');
+
+Route::get('email-hosting', [EmailAccountRequestController::class, 'index'])->name('email.account');
+Route::post('email-hosting-request', [EmailAccountRequestController::class, 'emailHostingRequestPayment'])->name('center.email.hosting.request');
+
+Route::post('/email-hosting/payment-summary',[EmailAccountRequestController::class, 'paymentSummary'])->name('center.email.hosting.payment.summary');
 
 Route::get('mobile-read-sim', function () {
   return view('center.dashboard.Concierge.mobile-read-sim');

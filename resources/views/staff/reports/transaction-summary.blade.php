@@ -51,7 +51,7 @@
             <table class="table table-bordered text-center" id="transactionSummaryTable">
                  <thead class="table-bg">
                    <tr>
-                    <th>Ref</th>
+                    <th>Ref ID</th>
                     <th>Member ID</th>
                     <th>Completed By</th>
                     <th>Service Type</th>

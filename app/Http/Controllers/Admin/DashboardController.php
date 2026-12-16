@@ -92,7 +92,19 @@ class DashboardController extends BaseController
     {
         $escorts = $this->escort->all();
         $userEscort = $this->user->all();
-        return view('admin.dashboard', compact('escorts', 'userEscort'));
+        $types = ['0', '2', '3', '4', '5', '8', '9'];
+        $today = Carbon::parse(convert_aus_date_time_format(Carbon::now('UTC')));
+
+        $countUsers = function ($start, $end) use ($types) {
+            return User::whereBetween('created_at', [
+                $start->copy()->setTimezone('UTC'),
+                $end->copy()->setTimezone('UTC')
+            ])->whereIn('type', $types)->count();
+        };
+
+        $allTimeCount = User::whereIn('type', $types)->count();
+
+        return view('admin.dashboard', compact('escorts', 'userEscort','allTimeCount'));
     }
     public function edit()
     {

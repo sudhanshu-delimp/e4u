@@ -45,7 +45,7 @@
                         <table class="table w-100" id="noteboxReportTable" width="100%">
                             <thead class="table-bg">
                                 <tr>
-                                    <th>Ref</th>
+                                    <th>Ref ID</th>
                                     <th>Viewer ID</th>
                                     <th>Home State</th>
                                     <th>Mobile</th>

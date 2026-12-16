@@ -10,7 +10,13 @@
     <meta name="author" content="">
 
     <link rel="shortcut icon" href="{{ asset('assets/dashboard/img/operator/favicon.ico') }}" />
-    <title>Operator Console</title>
+
+     <title>
+        @hasSection('page_title')
+            @yield('page_title')
+        @else  Operator Console   
+        @endif
+    </title>
 
     <!-- Custom fonts for this template-->
 
@@ -25,7 +31,7 @@
 
     <!-- Custom styles for this template-->
     <link href="{{ asset('assets/dashboard/css/sb-admin-2.min.css?v1.6') }}" rel="stylesheet">
-    <link href="{{ asset('assets/dashboard/css/dk-style.css?v2.01') }}" rel="stylesheet">
+    <link href="{{ asset('assets/dashboard/css/dk-style.css?v2.02') }}" rel="stylesheet">
     <link href="{{ asset('assets/dashboard/css/dk-responsive.css?v1.6') }}" rel="stylesheet">
     <link href="{{ asset('assets/dashboard/css/operator-style.css?v2.02') }}" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -41,6 +47,7 @@
     width: auto !important;
     padding: 18px !important;
 }
+.swal2-title{min-width: 400px;}
 
 .swal2-styled.swal2-confirm, .swal2-styled.swal2-cancel{
     background-color: var(--primary-color) !important;
