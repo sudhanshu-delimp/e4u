@@ -16,7 +16,9 @@ class VisaMigrationService
   {
     try {
 
-      Mail::to($visaMigration->email)->send(new VisaMigrationRequestMail($mailData));
+      $response = Mail::to($visaMigration->email)->send(new VisaMigrationRequestMail($mailData));
+      Log::info("visa request customer mail: ", [$response]);
+      
       $contactPreferences = json_decode($visaMigration->contact_preference, true) ?? [];
 
       $preferredContactMethod = collect($contactPreferences)
