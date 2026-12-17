@@ -908,6 +908,7 @@ class EscortController extends BaseController
             'left_listing_days' => $profileDetail->left_listing_days,
             'newAmount' => $newAmount,
             'net_paid_amount' => $net_paid_amount,
+            'current_purchase' => $profileDetail->currentPurchase,
             ]);
 
             return response()->json([
