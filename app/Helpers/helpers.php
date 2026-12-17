@@ -1505,6 +1505,13 @@ if (!function_exists('getListingRefundAmount')) {
             $gstAmount = 0;
             $refundAmount = $refundAmount + $gstAmount;
         }
+        dd([
+            'refundAmount' => $refundAmount,
+            'usedAmount' => $usedAmount,
+            'total_days' => $purchase->days_number,
+            'remaining_days' => $purchase->left_listing_days,
+            'purchase' => $purchase,
+            ]);
         return number_format($refundAmount, 2, '.', '');
     }
 }
