@@ -7362,7 +7362,7 @@ align-items: center;*/
 .custom-img-filter-header {
     background-color: var(--primary-color);
     border-top: 1px solid var(--white);
-    padding: 15px 20px;
+    padding: 15px;
     border-radius: 10px 10px 0px 0px;
 }
 
