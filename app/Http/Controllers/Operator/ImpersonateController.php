@@ -61,7 +61,8 @@ class ImpersonateController extends Controller
                 session([
                     'parent_user_id' => session('impersonatedId'),
                     'switch_for' => 'admin_to_any',
-                    'is_impersonated' => true
+                    'is_impersonated' => true,
+                    'success2' =>  'Successfully switched back to your account.',
                 ]);
             }
 
