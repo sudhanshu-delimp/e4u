@@ -1500,7 +1500,7 @@ if (!function_exists('getListingRefundAmount')) {
             $membership = $purchase->membership;
             $total_days = $purchase->days_number;
             $remaining_days = $purchase->left_listing_days;
-            list($usedDicount, $usedAmount) = calculateTotalFee($membership, ($total_days - $remaining_days), $escortDetail->user, $purchase);
+            list($usedDicount, $usedAmount) = calculateTotalFee(membership_id: $membership, days: ($total_days - $remaining_days), userObject: $escortDetail->user, purchaseObject: $purchase);
             $refundAmount = $purchase->paid_rate - $usedAmount;
             $gstAmount = 0;
             $refundAmount = $refundAmount + $gstAmount;

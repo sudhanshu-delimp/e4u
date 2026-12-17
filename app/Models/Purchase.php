@@ -214,9 +214,12 @@ class Purchase extends Model
 
     public function getLeftListingDaysAttribute()
     {
-        $todayDate = $this->escort->today;
         $listEndDate = getEscortLocalTime($this->utc_end_time, $this->escort->timezone);
-        return $todayDate->diffInDays($listEndDate);
+        if ($this->status === 'pending') {
+            $listStartDate = getEscortLocalTime($this->utc_start_time, $this->escort->timezone);
+            return $listStartDate->diffInDays($listEndDate) + 1;
+        }
+        return $this->escort->today->diffInDays($listEndDate);
     }
 
     public function getRefundAmountAttribute()
