@@ -83,7 +83,7 @@ $addAccessEnabled = isset($addAccess['yesNo']) && $addAccess['yesNo'] == 'yes';
                 <table class="table w-100" id="supportTicketsTable">
                     <thead id="table-sec" class="table-bg">
                         <tr>
-                            <th> ID</th>
+                            <th>ID</th>
                             <th>Ticket ID</th>
                             <th>Member ID</th>
                             <th>Department</th>
