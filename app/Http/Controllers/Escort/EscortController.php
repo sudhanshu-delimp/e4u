@@ -899,9 +899,16 @@ class EscortController extends BaseController
             $membershipId = $request->membershipId;
             $profileDetail = getEscortDetail($profileId);
             $refundAmount = getListingRefundAmount($profileDetail);
-            dd($refundAmount);
+            
             list($newDicount, $newAmount) = calculateTotalFee(membership_id: $membershipId, days: $profileDetail->left_listing_days, userObject: $this->account, applyDiscount: false);
             $net_paid_amount = number_format($newAmount - $refundAmount, 2, '.', '');
+
+            dd([
+            'refundAmount' => $refundAmount,
+            'left_listing_days' => $profileDetail->left_listing_days,
+            'newAmount' => $newAmount,
+            'net_paid_amount' => $net_paid_amount,
+            ]);
 
             return response()->json([
                 'success' => true,
