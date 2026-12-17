@@ -456,6 +456,7 @@
                 "zeroRecords": "There is no record of the search criteria you entered.",
                 searchPlaceholder: "Search by ID or Profile Name"
             },
+            info: true,
             processing: true,
             serverSide: true,
             lengthChange: true,
