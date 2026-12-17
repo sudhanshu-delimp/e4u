@@ -291,6 +291,8 @@
                 <input type="hidden" name="total_rate" id="total_rate">
                 <input type="hidden" name="discountRate" id="discountRate">
                 <input type="hidden" name="applied_discount" id="applied_discount">
+                <input type="hidden" name="applied_discount" id="applied_discount">
+                <input type="hidden" name="purchase_type" id="purchase_type" value="listing">
 
 
 

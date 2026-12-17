@@ -1114,6 +1114,7 @@ class MassageController extends Controller
         try {
             $user = auth()->user();
             $mess = "";
+            $refundAmount = 0;
             $totalRefundAmount = 0;
             $totalRefundAmountWithGst = 0;
             $userId = auth()->user()->id;
@@ -1187,22 +1188,29 @@ class MassageController extends Controller
                     $massage->save();
                     $totalRefundAmountWithGst += $refundAmountWithGst;
 
-                    $transaction = $this->walletService->credit(
-                        $user,
-                        $refundAmountWithGst,
-                        $purchase,
-                        $credit_tag,
-                        [
-                            'user_id' => $user->id,
-                            'purchase_id' => $purchase->id,
-                            'massage_profile_id' => $request->profile_id,
-                            'start_date' => $refundStartDate,
-                            'end_date' => $refundEndDate,
-                        ]
-                    );
+
+                    if ($refundAmount > 0) 
+                    {
+                        $transaction = $this->walletService->credit(
+                            $user,
+                            $refundAmountWithGst,
+                            $purchase,
+                            $credit_tag,
+                            [
+                                'user_id' => $user->id,
+                                'purchase_id' => $purchase->id,
+                                'massage_profile_id' => $request->profile_id,
+                                'start_date' => $refundStartDate,
+                                'end_date' => $refundEndDate,
+                            ]
+                        );
+                    }
                 }
 
+                if ($refundAmount > 0) 
                 $mess = "Your Profile has been successfully cancelled, and a total refund of $" . number_format($totalRefundAmountWithGst, 2) . " has been added to your wallet.";
+                else
+                $mess = "Your profile has been successfully cancelled. No refund is applicable, as the calculated refund amount is $0.00. Therefore, no amount will be credited to your wallet.";    
 
                 $data = [
                     'user' => $user,
@@ -1253,6 +1261,7 @@ class MassageController extends Controller
             $purchases = MassagePurchase::where('massage_centre_id', $userId)
                 ->where('massage_profile_id', $profileId)
                 ->whereIn('status', ['pending', 'listed'])
+                ->orderBy('id','desc')
                 ->get();
 
             if ($purchases->isEmpty()) {
@@ -1277,6 +1286,9 @@ class MassageController extends Controller
 
                 $refundAmount = getRefundAmountForCancelProfile($purchase, $refundStartDate, $refundEndDate);
 
+                // Log::info('refundAmount');
+                // Log::info($refundAmount);
+
                 if ($refundAmount > 0) {
                     //$gstAmount = getGSTAmount($refundAmount);
                     $gstAmount = 0;
@@ -1286,6 +1298,9 @@ class MassageController extends Controller
                 }
 
                 $totalRefundAmountWithGst += $refundAmountWithGst;
+
+                // Log::info('refundAmountWithGst');
+                // Log::info($refundAmountWithGst);
             }
 
             return response()->json([
@@ -1494,6 +1509,9 @@ class MassageController extends Controller
         $payload_end_date = $request->listing_end_date;
 
         $home_state = auth()->user()->state_id;
+        $purchase_type = isset($request->purchase_type) ? $request->purchase_type : "listing"; 
+
+        
 
         $profileTimezone = config("escorts.profile.states.$home_state.timeZone");
 
@@ -1562,6 +1580,7 @@ class MassageController extends Controller
             'total_rate'         => $total_rate,
             'paid_rate'          => $paid_rate,
             'final_amount'       => $final_amount,
+            
         ];
         session()->forget('MassagePurchase');
         session(['MassagePurchase' => $purchase]);

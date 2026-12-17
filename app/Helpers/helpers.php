@@ -1500,11 +1500,18 @@ if (!function_exists('getListingRefundAmount')) {
             $membership = $purchase->membership;
             $total_days = $purchase->days_number;
             $remaining_days = $purchase->left_listing_days;
-            list($usedDicount, $usedAmount) = calculateTotalFee($membership, ($total_days - $remaining_days), $escortDetail->user, $purchase);
+            list($usedDicount, $usedAmount) = calculateTotalFee(membership_id: $membership, days: ($total_days - $remaining_days), userObject: $escortDetail->user, purchaseObject: $purchase);
             $refundAmount = $purchase->paid_rate - $usedAmount;
             $gstAmount = 0;
             $refundAmount = $refundAmount + $gstAmount;
         }
+        dd([
+            'refundAmount' => $refundAmount,
+            'usedAmount' => $usedAmount,
+            'total_days' => $purchase->days_number,
+            'remaining_days' => $purchase->left_listing_days,
+            'purchase' => $purchase,
+            ]);
         return number_format($refundAmount, 2, '.', '');
     }
 }
@@ -2112,12 +2119,19 @@ if (!function_exists('getMassageSuspendRefundAmount')) {
 
             $currentDay = $startDayNumber + $i;
 
-            if ($currentDay <= $discountDay) {
-                $refundAmount += $normalRate;
-            } else {
-                $discountedRate = $purchase->discount_rate;
-                $refundAmount += $discountedRate;
+            if ($purchase->total_discount > 0) 
+            { 
+                if ($currentDay <= $discountDay) {
+                    $refundAmount += $normalRate;
+                } else {
+                    $discountedRate = $purchase->discount_rate;
+                    $refundAmount += $discountedRate;
+                }
             }
+            else 
+            {
+               $refundAmount += $normalRate;
+            }   
         }
 
 
@@ -2142,6 +2156,14 @@ if (!function_exists('getRefundAmountForCancelProfile')) {
 
         $refundStart = Carbon::parse($refundStartDate);
         $refundEnd   = Carbon::parse($refundEndDate);
+
+        // Log::info('refundStart => ' . $refundStart);
+        // Log::info('refundEnd => ' . $refundEnd);
+
+
+        if ($refundStart->lt($purchaseStart) ||  $refundEnd->gt($purchaseEnd) ||$refundStart->gt($refundEnd)){
+            return 0;
+        }
 
         // Refund dates should be within purchase dates
         if ($refundStart->lt($purchaseStart) || $refundEnd->gt($purchaseEnd)) {
@@ -2175,15 +2197,26 @@ if (!function_exists('getRefundAmountForCancelProfile')) {
             }
             ######## End Check whether this date was already refunded/suspended. 
 
+            // Log::info('purchase_id => ' . $purchase->id);
 
-            if ($currentDay <= $discountDay) {
-                $refundAmount += $normalRate;
-            } else {
-                $discountedRate = $purchase->discount_rate;
-                $refundAmount += $discountedRate;
+            if ($purchase->total_discount > 0) 
+            {  
+                    if ($currentDay <= $discountDay) {
+                        $refundAmount += $normalRate;
+                    } else {
+                        $discountedRate = $purchase->discount_rate;
+                        $refundAmount += $discountedRate;
+                    }
             }
+            else 
+            {
+                $refundAmount += $normalRate;
+            }  
+          
+          
         }
 
+        // Log::info('refundAmount => ' . $refundAmount);
 
         return number_format((float) $refundAmount, 2, '.', '');
     }

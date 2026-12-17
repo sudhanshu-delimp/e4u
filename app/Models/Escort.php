@@ -828,10 +828,14 @@ class Escort extends Model
 
     public function getLeftListingDaysAttribute()
     {
-        $escortTimeZone = $this->time_zone;
-        $todayDate = getEscortLocalTime(now(), $escortTimeZone);
-        $listEndDate = getEscortLocalTime($this->utc_end_time, $escortTimeZone);
-        return $todayDate->diffInDays($listEndDate);
+        
+        $currentPurchase = $this->currentPurchase;
+        $listEndDate = getEscortLocalTime($currentPurchase->utc_end_time, $this->time_zone);
+        if ($currentPurchase->status === 'pending') {
+            $listStartDate = getEscortLocalTime($currentPurchase->utc_start_time, $this->time_zone);
+            return $listStartDate->diffInDays($listEndDate) + 1;
+        }
+        return $this->today->diffInDays($listEndDate);
     }
 
     /**

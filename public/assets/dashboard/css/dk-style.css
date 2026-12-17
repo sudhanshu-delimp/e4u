@@ -6271,9 +6271,9 @@ span.nvainside_nav_font {
     z-index: 9999;
 }
 
-.upload-banner {
-    padding: 10px 15px;
+.upload-banner {    
     box-shadow: 0px 0px 4px rgb(0 0 0 / 25%);
+    border-radius: 10px;
 }
 
 .rate-tooltip img:hover+.tooltip-info {
@@ -7289,11 +7289,11 @@ padding-bottom:80px;
 }
 
 .archive-photo-sec {
-    box-shadow: 0px 4px 4px rgb(0 0 0 / 25%);
-    /*padding: 5px 6px 12px 0px;*/
+    box-shadow: 0px 2px 4px rgb(0 0 0 / 25%);
     padding-left: 2.5px;
     padding-right: 2.5px;
     padding-bottom: 90px;
+    border-radius: 0px 0px 10px 10px;
 }
 
 .thumb {
@@ -7345,16 +7345,25 @@ img.img-thumbnail.defult-image-3 {
     /*display: flex;
 align-items: center;*/
 }
+#js_profile_media_gallery 
+.custom-img-filter-header {
+    background-color: #fff;
+    padding: 13px 10px;
+    border-radius: 10px 10px 0px 0px;
+    border-bottom: 1px solid #f3f3f3;
+}
 
 .custom-photo-header {
     height: unset !important;
-    padding: 20px 15px 0px;
+    padding: 13px 20px;
+    border-radius: 10px 10px 0px 0px;
 }
 
 .custom-img-filter-header {
     background-color: var(--primary-color);
     border-top: 1px solid var(--white);
-    padding: 10px 8px 0px 7px;
+    padding: 15px 20px;
+    border-radius: 10px 10px 0px 0px;
 }
 
 .custom-img-filter-header .nav.nav-tabs {
@@ -7368,25 +7377,33 @@ align-items: center;*/
 .custom-img-filter-header .nav.nav-tabs .nav-item a {
     color: var(--white);
     font-weight: 500;
-    font-size: 18px;
+    font-size: 16px;
 }
 
 .custom-img-filter-header .nav.nav-tabs .nav-item:hover a {
     color: var(--secondary-color);
 }
-
-.custom-img-filter-header .nav.nav-tabs .nav-item .nav-link.active {
-    color: var(--secondary-color);
-    background-color: #fff !important;
+.custom-img-filter-header .nav.nav-tabs .nav-item .nav-link {
+    color: var(--primary-color);
+    background-color: var(--white);
     font-weight: bold;
+}
+.custom-img-filter-header .nav.nav-tabs .nav-item .nav-link.active {
+    color: var(--white);
+    background-color: var(--secondry-color);
+    font-weight: bold;
+    border-radius: 5px !important;
 }
 
 .custom-img-filter-header .gallery-head {
     color: var(--white);
-    text-align: center;
+    text-align: left;
     font-size: 18px;
-    padding: 10px;
     font-weight: 500;
+    margin-bottom: 0px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
 .video-header {
@@ -7401,12 +7418,15 @@ align-items: center;*/
     font-weight: 500;
     margin-bottom: 0px;
 }
-
+.custom-photo-header .nav-tabs .nav-item{
+    margin-bottom: 0px;
+}
 .photo-header .nav-tabs .nav-link {
-    padding: 0 25px;
+    padding: 5px 25px;
+    border-radius: 5px;
     border: 0 !important;
     font-family: Poppins;
-    font-size: 18px;
+    font-size: 16px;
     font-style: normal;
     font-weight: 500;
     line-height: 27px;
@@ -7424,7 +7444,8 @@ div#exampleModal .nav-tabs .nav-item.show .nav-link {
 }
 
 .photo-top-header {
-    box-shadow: 0px 0px 6px rgb(0 0 0 / 25%);
+    box-shadow: 0px -2px 4px rgb(0 0 0 / 25%);
+    border-radius: 10px 10px 0px 0px;
 }
 
 .file-upload-2 {
@@ -7447,6 +7468,7 @@ div#exampleModal .nav-tabs .nav-item.show .nav-link {
 
 .upload-photo-sec {
     padding-bottom: 25px;
+    border-radius: var(--radius-md);
     box-shadow: 0px 0px 4px rgb(0 0 0 / 25%);
 }
 
@@ -9393,12 +9415,23 @@ ul.prof-sec {
 
 .banner-sub-heading {
     font-family: Poppins;
+    position: relative;
     font-size: 14px;
     font-style: normal;
     font-weight: 600;
-    line-height: 27px;
     letter-spacing: 0.01em;
     color: var(--primary-color);
+    padding-left: 12px;
+}
+.banner-sub-heading::before{
+    position: absolute;
+    content: '';
+    left: 0px;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background-color: var(--secondary-color);
+    border-radius: 5px;
 }
 
 .dvDest img {
@@ -14461,7 +14494,22 @@ details[open]>summary:first-of-type {
 .grid-container {
     margin-bottom: 25px;
 }
-
+.grid-container .item4{
+    border-radius: 7px;
+}
+.grid-container .item4 img{
+    border-radius: 7px;
+}
+#defaultImage .plate{
+    border-radius: 7px;
+}
+#defaultImage .plate img{
+    border-radius: 7px;
+}
+.newbtn img{
+    
+    border-radius: 7px; 
+}
 .mass_sm_icon .mass_sm_tooltip::after {
     position: absolute;
     right: 0%;

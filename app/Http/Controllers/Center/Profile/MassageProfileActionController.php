@@ -269,6 +269,14 @@ class MassageProfileActionController extends BaseController
         $membership = isset($request->membership) ? $request->membership : ""; 
         $start_date = isset($request->start_date) ? $request->start_date : ""; 
         $end_date = isset($request->end_date) ? $request->end_date : ""; 
+        $purchase_type = isset($request->purchase_type) ? $request->purchase_type : ""; 
+
+        $purchaseObject = null;
+        $applyDiscount = true;
+
+        if($purchase_type=='extend')
+        $applyDiscount = false;    
+
         $loginAccount = $this->account;
         $massage = MassageProfile::where('id', $profile_id)->first();
         $resposne_data = [];
@@ -277,7 +285,7 @@ class MassageProfileActionController extends BaseController
         {
             if(!empty(($start_date)))
             $daysDiff = Carbon::parse($end_date)->diffInDays(Carbon::parse($start_date))+1;
-            list($discount, $rate) = calculateTotalFee($membership, $daysDiff, $loginAccount);
+            list($discount, $rate) = calculateTotalFee($membership, $daysDiff, $loginAccount,$purchaseObject, $applyDiscount);
             $fullFee = $rate + $discount;
             //$totalAmount = $rate;
             $resposne_data = 
@@ -293,6 +301,7 @@ class MassageProfileActionController extends BaseController
                 'full_fee' => number_format($fullFee, 2),
                 'discount' => number_format($discount, 2),
                 'discount_fee' =>  number_format($rate, 2),
+                'purchase_type'=> $purchase_type,
             ];
 
 
