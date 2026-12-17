@@ -3825,3 +3825,25 @@ if (! function_exists('buildUserNotificationPayload')) {
     }
 }
 
+if (!function_exists('redirectToValidDashboard')) {
+    /**
+     * Redirect an authenticated user to their valid dashboard based on user type.
+     */
+    function redirectToValidDashboard($userType)
+    {
+        $userType = (int)$userType;
+        $dashboards = [
+            0 => '/user-dashboard',
+            1 => '/admin-dashboard/dashboard',
+            3 => '/escort-dashboard',
+            4 => '/center-dashboard',
+            5 => '/agent-dashboard',
+            8 => '/shareholder-dashboard',
+            9 => '/operator-dashboard',
+        ];
+
+        return redirect($dashboards[(int) $userType] ?? '/');
+    }
+}
+
+

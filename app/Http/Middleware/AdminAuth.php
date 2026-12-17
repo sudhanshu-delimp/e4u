@@ -30,7 +30,7 @@ class AdminAuth
 
         //if ($user->type != 1 &&  $user->type != 2) {
         if ($user->type != 1) {
-            return redirect('/');
+            return redirectToValidDashboard($user->type);
         }
 
         

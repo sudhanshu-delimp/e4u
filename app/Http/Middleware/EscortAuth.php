@@ -51,7 +51,7 @@ class EscortAuth
         }
 
         if($user->type != 3) {
-            return redirect('/');
+            return redirectToValidDashboard($user->type);
         }
         $response = $next($request);
 

@@ -67,7 +67,7 @@ class CenterAuth
         }
 
         if ($user->type != 4) {
-            return redirect('/');
+            return redirectToValidDashboard($user->type);
         }
 
         $response = $next($request);

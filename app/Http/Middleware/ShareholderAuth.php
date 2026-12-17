@@ -36,7 +36,7 @@ class ShareholderAuth
         }
 
         if($user->type != 8) {
-            return redirect('/');
+            return redirectToValidDashboard($user->type);
         }
         $response = $next($request);
         return $response;

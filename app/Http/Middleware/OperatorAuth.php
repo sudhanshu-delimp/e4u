@@ -46,7 +46,7 @@ class OperatorAuth
          // dd($user->type);
 
         if($user->type != 9) {
-            return redirect('/');
+            return redirectToValidDashboard($user->type);
         }
        
         return $response;

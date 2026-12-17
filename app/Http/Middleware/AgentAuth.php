@@ -50,7 +50,7 @@ class AgentAuth
         }
 
         if($user->type != 5) {
-            return redirect('/');
+            return redirectToValidDashboard($user->type);
         }
 
         return $response;

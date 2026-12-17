@@ -38,8 +38,8 @@ class UserAuth
         }
 
         if($user->type != 0) {
-            
-            return redirect('/');
+            //return redirect('/');
+            return redirectToValidDashboard($user->type);
         }
         return $response;
     }
