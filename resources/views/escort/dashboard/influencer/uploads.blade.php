@@ -1,10 +1,10 @@
 @extends('layouts.escort')
 @section('style')
-   <style>
-    .table td{
-        vertical-align: middle;
-    }
-    </style> 
+    <style>
+        .table td {
+            vertical-align: middle;
+        }
+    </style>
 @endsection
 @section('content')
     <div class="container-fluid pl-3 pl-lg-4 pr-3 pr-lg-4">
@@ -17,7 +17,7 @@
             <div class="col-md-12 ">
                 <div class="card collapse" id="notes" style="">
                     <div class="card-body">
-                       <h3 class="NotesHeader"><b>Notes:</b></h3>
+                        <h3 class="NotesHeader"><b>Notes:</b></h3>
                         <ol>
                             <li>Download the E4U Influencer icon from here and store it on your computer.</li>
                             <li>Click the link to activate the download.</li>
@@ -29,34 +29,18 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="table-responsive">
-                    <table class="table" id="FormsTable" style="width: 100%">
+                    <table class="table table-bordered table-striped" id="influencerUploadTable" width="100%">
+
                         <thead class="table-bg">
                             <tr>
                                 <th>Description</th>
+
                                 <th>Platform</th>
                                 <th>Year</th>
+                                <th>Logo</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>
-                                    <div class="guide-document">
-                                        <img src="{{ asset('assets/dashboard/forms-pdf/E4U_Coin_2026.png') }}" alt="" style="width: 100px">
-                                        <div>
-                                            <a href="{{ asset('assets/dashboard/forms-pdf/E4U_Coin_2026.png') }}"
-                                                target="_blank" class="custom_links_design"
-                                                download="E4U_Coin_2026.png">E4U Influencer</a>
-                                            <p>Click to download the icon in PNG format. Use
-                                                this Icon for your Social Media platforms.</p>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>All Platforms </td>
-                                <td>2026</td>
 
-                            </tr>
-
-                        </tbody>
                     </table>
                 </div>
             </div>
@@ -64,4 +48,38 @@
     </div>
 @endsection
 @section('script')
+    <script>
+        $(document).ready(function() {
+            $('#influencerUploadTable').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('influencer-uploads.index') }}",
+                ordering: false,
+                searching: false,
+                paging: false,
+                lengthChange: false,
+                columns: [
+
+                    {
+                        data: 'description',
+                        name: 'description'
+                    },
+
+                    {
+                        data: 'platform',
+                        name: 'platform'
+                    },
+                    {
+                        data: 'year',
+                        name: 'year'
+                    },
+                    {
+                        data: 'logo',
+                        name: 'logo'
+                    }
+                ],
+
+            });
+        });
+    </script>
 @endsection

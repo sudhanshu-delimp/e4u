@@ -40,6 +40,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Escort\LegboxNotificationforEscortController;
 use App\Http\Controllers\Escort\AnalyticsController;
 use App\Http\Controllers\Escort\Concierge\EmailAccountRequestController;
+use App\Http\Controllers\Escort\InfluencerUploadController;
 
 //remove before prod
 Route::post('/test-paymentUrl', [EscortController::class, 'pinup_test_payment'])->name('escort.payment');
@@ -454,11 +455,10 @@ Route::get('my-reports', [NumController::class, 'showMyReportByAjax'])->name('es
 Route::get('edit-my-reports/{id}', [NumController::class, 'editMyReport'])->name('escort.edit-my-reports');
 Route::post('update-my-reports', [NumController::class, 'updateMyReportByAjax'])->name('escort.update-my-reports');
 
-
-Route::get('/influencer/uploads', function () {
-  return view('escort.dashboard.influencer.uploads');
-})->name('escort.uploads');
-
+ 
+Route::get('/influencer/uploads', [InfluencerUploadController::class, 'index'])
+    ->name('influencer-uploads.index');
+    
 Route::get('/influencer/guidelines', function () {
   return view('escort.dashboard.influencer.guidelines');
 })->name('escort.guidelines');
