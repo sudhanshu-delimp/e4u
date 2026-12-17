@@ -2112,12 +2112,19 @@ if (!function_exists('getMassageSuspendRefundAmount')) {
 
             $currentDay = $startDayNumber + $i;
 
-            if ($currentDay <= $discountDay) {
-                $refundAmount += $normalRate;
-            } else {
-                $discountedRate = $purchase->discount_rate;
-                $refundAmount += $discountedRate;
+            if ($purchase->total_discount > 0) 
+            { 
+                if ($currentDay <= $discountDay) {
+                    $refundAmount += $normalRate;
+                } else {
+                    $discountedRate = $purchase->discount_rate;
+                    $refundAmount += $discountedRate;
+                }
             }
+            else 
+            {
+               $refundAmount += $normalRate;
+            }   
         }
 
 
@@ -2142,6 +2149,14 @@ if (!function_exists('getRefundAmountForCancelProfile')) {
 
         $refundStart = Carbon::parse($refundStartDate);
         $refundEnd   = Carbon::parse($refundEndDate);
+
+        // Log::info('refundStart => ' . $refundStart);
+        // Log::info('refundEnd => ' . $refundEnd);
+
+
+        if ($refundStart->lt($purchaseStart) ||  $refundEnd->gt($purchaseEnd) ||$refundStart->gt($refundEnd)){
+            return 0;
+        }
 
         // Refund dates should be within purchase dates
         if ($refundStart->lt($purchaseStart) || $refundEnd->gt($purchaseEnd)) {
@@ -2175,15 +2190,26 @@ if (!function_exists('getRefundAmountForCancelProfile')) {
             }
             ######## End Check whether this date was already refunded/suspended. 
 
+            // Log::info('purchase_id => ' . $purchase->id);
 
-            if ($currentDay <= $discountDay) {
-                $refundAmount += $normalRate;
-            } else {
-                $discountedRate = $purchase->discount_rate;
-                $refundAmount += $discountedRate;
+            if ($purchase->total_discount > 0) 
+            {  
+                    if ($currentDay <= $discountDay) {
+                        $refundAmount += $normalRate;
+                    } else {
+                        $discountedRate = $purchase->discount_rate;
+                        $refundAmount += $discountedRate;
+                    }
             }
+            else 
+            {
+                $refundAmount += $normalRate;
+            }  
+          
+          
         }
 
+        // Log::info('refundAmount => ' . $refundAmount);
 
         return number_format((float) $refundAmount, 2, '.', '');
     }

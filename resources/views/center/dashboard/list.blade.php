@@ -288,6 +288,7 @@
                <input type="hidden" name="listing_end_date" id="listing_end_date">
                <input type="hidden" name="membership_id" id="membership_id">
                <input type="hidden" name="massage_profile_id" id="massage_profile_id">
+               <input type="hidden" name="purchase_type" id="purchase_type">
                <button type="button" class="close-btn">Close</button>
                <button type="button" class="pay-btn">Pay</button>
             </div>
@@ -1037,6 +1038,7 @@
             membership: $('#extendMembership').val(),
             start_date: $('#extendStartDate').val(),
             end_date: $('#extendEndDate').val(),
+            purchase_type:'extend'
          }
 
          if (!profile_data.profile_id || !profile_data.membership || !profile_data.start_date || !profile_data.end_date) {
@@ -1069,6 +1071,7 @@
                      'discountRate': resposne_data.discount_fee,
                      'start_date': resposne_data.start_date,
                      'end_date': resposne_data.end_date,
+                     'purchase_type':'extend'
 
                   }
 
@@ -1200,7 +1203,10 @@
          $('#massage_profile_id').val('');
          $('#rate').val('');
          $('#total_rate').val('');
+         $('#purchase_type').val('');
 
+
+         let purchase_type = frm_values.purchase_type;
          let days = frm_values.days;
          let finalFee = parseFloat(frm_values.discount_fee.replace(/,/g, ''));
          let start = frm_values.start_date;
@@ -1210,6 +1216,7 @@
          let rate = parseFloat(frm_values.rate.replace(/,/g, ''));
          let total_rate = parseFloat(frm_values.discount_fee.replace(/,/g, ''));
 
+         $('#purchase_type').val(purchase_type);
          $('#no_of_days').val(days);
          $('#total_fee').val(finalFee);
          $('#listing_start_date').val(formatDate(start));
@@ -1440,10 +1447,10 @@
                return false;
             }
 
-            if (creditAmount <= 0) {
-               swal_error_popup('Cancellation cannot be processed because the refundable credit amount is $0.00.');
-               return false;
-            }
+            // if (creditAmount <= 0) {
+            //    swal_error_popup('Cancellation cannot be processed because the refundable credit amount is $0.00.');
+            //    return false;
+            // }
 
 
             var formData = {

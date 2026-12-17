@@ -469,8 +469,8 @@
 
     async function openCameraModal(event) {
 
-        // alert('Camera Verification will start here');
-        // return false;
+        alert('Camera Verification will start here');
+        return false;
                     
         if (event) {
             event.preventDefault();
