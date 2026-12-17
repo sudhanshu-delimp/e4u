@@ -89,7 +89,7 @@
                                         <th style="width: 7%">Territory</th>
                                         <th>Mobile</th>
                                         <th>Email</th>
-                                        <th style="width: 4%">Clients</th>
+                                        <th style="width: 4%">Advertisers</th>
                                         <th style="width: 180px">Last Login</th>
                                         <th>Status</th>
                                         <th>Action</th>

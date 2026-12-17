@@ -222,13 +222,22 @@
                 return Swal.fire(options);
 
             }
-        </script>  
+        </script> 
+        @php 
+        $sessionSuccess = 'success';
+        $sessionSuccessMsg = Session::get('success');
+        if (Session::has('success2')) {
+            $sessionSuccess = 'success2';
+            $sessionSuccessMsg = Session::get('success2');
+        }
 
-             @if (Session::has('success'))
+        @endphp
+
+        @if (Session::has($sessionSuccess))
             <script>
                 Swal.fire({
                     title: '{{ Session::get('title') }}',
-                    text: '{{ Session::get('success') }}',
+                    text: '{{ $sessionSuccessMsg }}',
                     icon: 'success',
                     confirmButtonText: 'OK'
                 });
@@ -247,6 +256,10 @@
                 </script>
             @endif
         @endforeach 
+
+        @php
+         session()->forget('success2');
+        @endphp
          <x-chat.notifier :url="url('/operator-dashboard/operator-messages')" />   
 </body>
 </html>
