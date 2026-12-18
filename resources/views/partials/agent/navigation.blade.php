@@ -187,7 +187,7 @@
 
                         </li>
 
-                        <!-- <li class="nav-item dropdown no-arrow esc-tooltip-wrap">
+                        <li class="nav-item dropdown no-arrow esc-tooltip-wrap">
                              <span class="esc-tooltip esc-tooltip-support">Alert Centre</span>
                             <a class="nav-link dropdown-toggle alert_notify_bell" href="#" id="alertsDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -204,13 +204,13 @@
 
                                     </div>
                                 </div>
-                        </li> -->
+                        </li>
 
 
 
                         <!--- Latest Notification -->
                         
-                        <li class="nav-item dropdown no-arrow esc-tooltip-wrap">
+                  {{--       <li class="nav-item dropdown no-arrow esc-tooltip-wrap">
     <span class="esc-tooltip esc-tooltip-support">Alert Centre</span>
     <a class="nav-link dropdown-toggle alert_notify_bell" href="#" id="alertsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
         <i class="top-icon-bg fas fa-bell fa-fw"></i>
@@ -322,7 +322,7 @@
             </div>
         </div>
     </div>
-</li>
+</li>  --}}
 
                         <!---- End Lates Notification --->
 

@@ -114,7 +114,7 @@
                                             </span>`;
                                 });
 
-                                //alert_notifications_html+=`<a class="dropdown-item text-center small text-gray-800" href="show-ALL">Show All Alerts</a>`;
+                                alert_notifications_html+=`<a class="dropdown-item text-center small text-gray-800" href="show-ALL">Show All Alerts</a>`;
                                 $('.alert_notify_html').html(alert_notifications_html);
                             } else if (fee_report_notifications?.data?.length > 0) {   
                                 if(fee_report_notifications.is_new)
