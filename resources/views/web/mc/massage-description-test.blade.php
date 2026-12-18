@@ -258,6 +258,10 @@ margin-right: 5px;
         }
     }
     }
+
+
+
+    $unverified_img = "https://img.magnific.com/premium-vector/adults-only-18-plus-sensitive-content-explicit-video-vector-stock-illustration_100456-10148.jpg";
     @endphp
 
   
@@ -2399,14 +2403,14 @@ margin-right: 5px;
 
                                             <div class="main-photo img-box">
                                                     <a  
-                                                    href="{{ session('age_verified', false) ? $image['url'] : 'javascript:void(0)' }}"
+                                                    href="{{ session('age_verified', false) ? $image['url'] : $unverified_img }}"
                                                     @if(!session('age_verified', false))
                                                         onclick="openAgeVerificationModal(event)"
                                                     @endif 
-                                                    class="glightbox image-wrapper"
+                                                    class="image-wrapper {{ session('age_verified', false) ? glightbox : '' }}"
                                                     data-gallery="escort-gallery">
 
-                                                    <img src="{{ $image['url'] }}" alt="main" >
+                                                    <img src="{{ session('age_verified', false) ? $image['url'] : $unverified_img  }}" alt="main" >
 
                                                    
 
@@ -2441,11 +2445,11 @@ margin-right: 5px;
 
                                             <div class="img-box">
 
-                                                <a href="{{ $image['url'] }}"
+                                                <a href="{{ session('age_verified', false) ? $image['url'] : $unverified_img  }}"
                                                 class="glightbox image-wrapper"
                                                 data-gallery="escort-gallery">
 
-                                                    <img src="{{ $image['url'] }}"
+                                                    <img src="{{ session('age_verified', false) ? $image['url'] : $unverified_img  }}"
                                                         alt="gallery image"
                                                         >
 
@@ -2627,7 +2631,7 @@ margin-right: 5px;
                             class="video-thumbnail d-block position-relative"
                         >
                             <img
-                                src="https://img.magnific.com/premium-vector/adults-only-18-plus-sensitive-content-explicit-video-vector-stock-illustration_100456-10148.jpg"
+                                src="{{ $unverified_img }}"
                                 alt="18+ Restricted Video"
                                 class="w-100"
                             >
@@ -2762,6 +2766,7 @@ margin-right: 5px;
 <script src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_map.api_key') }}&libraries=places&callback=initMap" async defer></script>
 
 <script src="{{ asset('assets/app/lightbox/js/glightbox.min.js') }}"> </script>
+<script src="{{ asset('assets/app/lightbox/js/script.js') }}"> </script>
 
 
 <script>

@@ -2390,10 +2390,8 @@ margin-right: 5px;
 
                                             <div class="main-photo img-box">
                                                     <a  
-                                                    href="{{ session('age_verified', false) ? $image['url'] : 'javascript:void(0)' }}"
-                                                    @if(!session('age_verified', false))
-                                                        onclick="openAgeVerificationModal(event)"
-                                                    @endif 
+                                                    href="{{ $image['url'] }}"
+                                                    
                                                     class="glightbox image-wrapper"
                                                     data-gallery="escort-gallery">
 
@@ -2731,6 +2729,7 @@ margin-right: 5px;
 <script src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_map.api_key') }}&libraries=places&callback=initMap" async defer></script>
 
 <script src="{{ asset('assets/app/lightbox/js/glightbox.min.js') }}"> </script>
+<script src="{{ asset('assets/app/lightbox/js/script.js') }}"> </script>
 
 
 <script>
